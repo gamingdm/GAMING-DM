@@ -33,7 +33,33 @@ input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;backgr
 @media(max-width:600px){.players{grid-template-columns:1fr}.stats{flex-direction:column}}
 </style>
 </head>
-<body>
+<body><script>
+async function searchPlayer(){
+let uid = document.getElementById('uidInput').value.trim();
+let res = document.getElementById('result');
+if(!uid){ res.style.display="block"; res.innerHTML="UID එක දාන්න බං!"; return; }
+res.style.display="block";
+res.innerHTML = "⏳ Live Data ගන්නවා... ටිකක් ඉන්න... (පළවෙනි පාර 30s යන්න පුළුවන්)";
+
+try{
+let api = `https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${uid}`;
+let r = await fetch(api);
+let data = await r.json();
+let p = data.player || data.data || data;
+
+let name = p.nickname || p.name || p.basicInfo?.nickname || "නොදනී";
+let lv = p.level || p.basicInfo?.level || p.accountInfo?.level || "-";
+let rank = p.csRank || p.rank || p.basicInfo?.rank || p.brRank || "-";
+let guild = p.guildName || p.clanName || p.guild?.name || p.clan?.name || "GUILD නෑ";
+let likes = p.likes || p.like || p.basicInfo?.likes || "-";
+let region = p.region || p.server || "SG";
+
+res.innerHTML = `<p><b>NAME:</b> ${name}</p><p><b>UID:</b> ${uid}</p><p><b>LV:</b> ${lv}</p><p><b>RANK:</b> ${rank}</p><p><b>GUILD:</b> ${guild}</p><p><b>LIKES:</b> ${likes}</p><p><b>SERVER:</b> ${region}</p><p style="font-size:12px;color:#aaa">LIVE API එකෙන් ගත්තේ ✅</p>`;
+} catch(e){
+res.innerHTML = `<p style="color:#ff5555">❌ Live API එක දැන් Off වෙලා. ටිකකින් ආයෙත් Try කරන්න.</p><p>PIYATH: 13719962381<br>SUDDA: 11888321772</p>`;
+}
+}
+</script>
 <div class="nav"><b>👻 RIDERZ GHOST</b><div><a href="#about">About</a><a href="#team">Team</a><a href="#join">Join</a></div></div>
 <div class="hero"><img src="photo.jpg" alt="GAMING DM"><h1>GAMING DM</h1><p>UTHEJA | RIDERZ GHOST TEAM 🔥</p><div class="uid">UID: 11651961016</div><br><a class="btn" href="https://wa.me/94700000000">💬 WhatsApp Me</a><a class="btn btn2" href="#join">🎮 Join My Team</a></div>
 <div class="section"><div class="stats"><div class="stat"><b>100+</b>Wins</div><div class="stat"><b>Heroic</b>Rank</div><div class="stat"><b>3</b>Players</div></div></div>
