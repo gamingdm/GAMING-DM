@@ -91,7 +91,7 @@ textarea{height:90px;resize:none}
 <a class="btn like" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Like%20ekak%20danna%20ona%20mage%20UID%20eka%3A%20">❤️ Like එකක් දාන්න</a>
 <a class="btn guild" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Guild%20ekata%20join%20wenna%20ona%20mage%20UID%20eka%3A%20">👻 Guild එකට Join වෙන්න</a>
 <button class="btn share" id="shareBtn" onclick="shareWeb()">🔗 Web එක Share කරන්න</button>
-<button class="btn" id="installBtn" style="background:linear-gradient(90deg,#ffcc00,#ff6600);color:black;display:none" onclick="installApp()">📱 App එක Install කරන්න</button>
+<button class="btn" id="installBtn" style="background:linear-gradient(90deg,#ffcc00,#ff6600);color:black" onclick="installApp()">📱 App එක Install කරන්න</button>
 <button class="btn music" id="musicBtn" onclick="toggleMusic()">🎵 MONTAGEM ALQUIMIA Play කරන්න</button>
 <div id="musicPlayer" style="display:none;margin-top:12px;border-radius:15px;overflow:hidden">
 <iframe id="ytFrame" width="100%" height="200" src="" title="MONTAGEM ALQUIMIA" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
@@ -257,6 +257,7 @@ textarea{height:90px;resize:none}
 <span style="font-size:34px;background:linear-gradient(45deg,#ff00ff,#7b2ff7,#00c6ff,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent;animation:spin 4s linear infinite;display:inline-block">✿</span>
 </button>
 <script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 const MY_UID="11651961016";const WA="94775581666";
 const API="https://auraffxserverinfocheckerapi.onrender.com";
 const SAVED={
