@@ -6,10 +6,11 @@
 <title>GAMING DM - Official</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+html{scroll-behavior:smooth}
 body{background:linear-gradient(135deg,#0f0f1a,#1a0033,#001a1a);background-size:300% 300%;animation:bgMove 8s ease infinite;color:white;text-align:center;padding:15px}
 @keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
 #stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.card,.box,.footer{position:relative;z-index:2}
+.card,.box,.footer{position:relative;z-index:2;scroll-margin-top:75px}
 #enterScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.96);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
 #enterScreen img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #ffcc00;box-shadow:0 0 30px #ffcc00}
 #enterScreen h1{font-size:38px}
@@ -49,6 +50,22 @@ textarea{height:90px;resize:none}
 </style>
 </head>
 <body>
+<div style="position:sticky;top:0;z-index:996;background:rgba(10,10,20,0.95);padding:10px 5px;border-bottom:2px solid #ffcc00;overflow-x:auto;white-space:nowrap;margin:-15px -15px 15px">
+<a href="#home" style="display:inline-block;background:#ffcc00;color:black;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🏠 Home</a>
+<a href="#news" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">📰 News</a>
+<a href="#screenshots" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">📸 Photos</a>
+<a href="#uid" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🔍 UID</a>
+<a href="#sensi" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🎯 Sensitivity</a>
+<a href="#name" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">✨ Name</a>
+<a href="#quiz" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">❓ Quiz</a>
+<a href="#room" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🏆 Room</a>
+<a href="#bio" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">📝 Bio</a>
+<a href="#wallpaper" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🖼️ Wallpaper</a>
+<a href="#codes" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🎟️ Codes</a>
+<a href="#combo" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">👤 Combo</a>
+<a href="#gun" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">🔫 Gun</a>
+<a href="#comment" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">💬 අදහස</a>
+</div>
 <canvas id="stars"></canvas>
 <div id="enterScreen">
 <img src="photo.jpg">
@@ -58,7 +75,7 @@ textarea{height:90px;resize:none}
 <p style="color:#aaa;margin-top:15px;font-size:13px">🎵 Song එකත් එක්කම ඇතුල් වෙන්න</p>
 </div>
 <div id="bigPhoto" onclick="this.style.display='none'"><img id="bigImg"><p>❌ වහන්න මෙතන ඔබන්න</p></div>
-<div class="card">
+<div class="card" id="home">
 <div class="photo-wrap"><img src="photo.jpg"></div>
 <h1>GAMING DM</h1>
 <p class="sub">👻 RIDERZ GHOST LEADER</p>
@@ -75,13 +92,13 @@ textarea{height:90px;resize:none}
 <iframe id="ytFrame" width="100%" height="200" src="" title="MONTAGEM ALQUIMIA" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
 </div>
 </div>
-<div class="box" style="border-color:#ff3333">
+<div class="box" id="news" style="border-color:#ff3333">
 <h2 style="color:#ff3333">📰 FF අලුත්ම News</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">🔴 Auto Update වෙනවා, අලුත්ම Events සහ Updates</p>
 <div id="ffNews" style="text-align:left">⏳ අලුත්ම News ගන්නවා...</div>
 <button class="search-btn" style="background:#ff3333;color:white;margin-top:12px" onclick="loadNews()">🔄 News Refresh කරන්න</button>
 </div>
-<div class="box" style="border-color:#ffcc00">
+<div class="box" id="screenshots" style="border-color:#ffcc00">
 <h2 style="color:#ffcc00">📸 මගේ FF Screenshots</h2>
 <p style="font-size:13px;color:#aaa">Photo එකක් ඔබපු ගමන් ලොකුවට පෙන්නනවා</p>
 <div class="gallery">
@@ -91,7 +108,7 @@ textarea{height:90px;resize:none}
 <img src="screenshot4.jpg" onclick="openPhoto(this.src)">
 </div>
 </div>
-<div class="box">
+<div class="box" id="uid">
 <h2>🔍 UID SEARCH</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:10px">Server එක තෝරලා UID එක දාන්න</p>
 <select id="regionSelect">
@@ -103,27 +120,27 @@ textarea{height:90px;resize:none}
 <button class="ban-btn" onclick="checkBan()">🚫 BAN ද කියලා බලන්න</button>
 <div id="result"></div><div id="banResult"></div>
 </div>
-<div class="box" style="border-color:#ff6600">
+<div class="box" id="sensi" style="border-color:#ff6600">
 <h2 style="color:#ff6600">🎯 Sensitivity හදාගන්න</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයාගේ Phone එකේ නම ගහන්න, Headshot Sensitivity එක හදලා දෙන්නම්</p>
 <input type="text" id="phoneInput" placeholder="Ex: Redmi Note 13, Samsung A15, iPhone 11">
 <button class="search-btn" style="background:#ff6600;color:white" onclick="makeSensitivity()">🎯 SENSITIVITY හදන්න</button>
 <div id="sensiResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
 </div>
-<div class="box" style="border-color:#00c6ff">
+<div class="box" id="name" style="border-color:#00c6ff">
 <h2 style="color:#00c6ff">✨ Stylish Name හදාගන්න</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයාගේ නම ගහන්න, FF Style එකට හදලා දෙන්නම්</p>
 <input type="text" id="nameInput" placeholder="Ex: GAMING DM">
 <button class="search-btn" style="background:#00c6ff;color:white" onclick="makeNames()">✨ නම් හදන්න</button>
 <div id="nameResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
 </div>
-<div class="box" style="border-color:#ff416c">
+<div class="box" id="quiz" style="border-color:#ff416c">
 <h2 style="color:#ff416c">❓ FF Quiz එක</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">ප්‍රශ්න 5ටම උත්තර දීලා ලකුණු බලන්න</p>
 <div id="quizBox"></div>
 <button class="search-btn" id="quizStartBtn" style="background:#ff416c;color:white" onclick="startQuiz()">🎮 QUIZ එක පටන් ගන්න</button>
 </div>
-<div class="box" style="border-color:#ffcc00">
+<div class="box" id="room" style="border-color:#ffcc00">
 <h2 style="color:#ffcc00">🏆 Custom Room Register</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">නමයි UID එකයි දාලා Register වෙන්න</p>
 <input type="text" id="regName" placeholder="ඔයාගේ FF නම">
@@ -131,14 +148,14 @@ textarea{height:90px;resize:none}
 <select id="regMode"><option value="Solo">👤 Solo</option><option value="Duo">👥 Duo</option><option value="Squad">👨‍👩‍👦‍👦 Squad</option></select>
 <button class="search-btn" style="background:#ffcc00;color:black" onclick="registerRoom()">🏆 REGISTER වෙන්න</button>
 </div>
-<div class="box" style="border-color:#00ff88">
+<div class="box" id="bio" style="border-color:#00ff88">
 <h2 style="color:#00ff88">📝 FF Bio හදාගන්න</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයාගේ නම ගහන්න, ලස්සන Bio හදලා දෙන්නම්</p>
 <input type="text" id="bioName" placeholder="Ex: GAMING DM">
 <button class="search-btn" onclick="makeBios()">📝 BIO හදන්න</button>
 <div id="bioResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
 </div>
-<div class="box" style="border-color:#7b2ff7">
+<div class="box" id="wallpaper" style="border-color:#7b2ff7">
 <h2 style="color:#b388ff">🖼️ FF Wallpapers</h2>
 <p style="font-size:13px;color:#aaa">Photo එකක් ඔබපු ගමන් Download වෙනවා</p>
 <div class="gallery">
@@ -148,13 +165,13 @@ textarea{height:90px;resize:none}
 <a href="wallpaper4.jpg" download><img src="wallpaper4.jpg"></a>
 </div>
 </div>
-<div class="box" style="border-color:#00ff88">
+<div class="box" id="codes" style="border-color:#00ff88">
 <h2 style="color:#00ff88">🎟️ Redeem Codes</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">Code එක ඔබපු ගමන් Copy වෙනවා</p>
 <div id="codeList"></div>
 <a href="https://reward.ff.garena.com" target="_blank" style="display:block;text-align:center;background:#ffcc00;color:black;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:12px">🎁 Garena Site එකෙන් Redeem කරන්න</a>
 </div>
-<div class="box" style="border-color:#ff00ff">
+<div class="box" id="combo" style="border-color:#ff00ff">
 <h2 style="color:#ff00ff">👤 Character Combo එක</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයා Play කරන විදිහ තෝරන්න</p>
 <select id="comboMode">
@@ -166,7 +183,7 @@ textarea{height:90px;resize:none}
 <button class="search-btn" style="background:#ff00ff;color:white" onclick="makeCombo()">👤 COMBO එක දෙන්න</button>
 <div id="comboResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
 </div>
-<div class="box" style="border-color:#ff6600">
+<div class="box" id="gun" style="border-color:#ff6600">
 <h2 style="color:#ff6600">🔫 Gun Sensitivity එක</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයාගේ Gun එක තෝරන්න</p>
 <select id="gunSelect">
@@ -182,16 +199,7 @@ textarea{height:90px;resize:none}
 <button class="search-btn" style="background:#ff6600;color:white" onclick="makeGunSensi()">🔫 SETTINGS දෙන්න</button>
 <div id="gunResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
 </div>
-<div class="box" style="border-color:#00c6ff">
-<h2 style="color:#00c6ff">🤖 DM AI එකෙන් අහන්න</h2>
-<p style="font-size:13px;color:#aaa;margin-bottom:12px">ප්‍රශ්නය ගහන්න, AI එක උත්තර දෙයි</p>
-<div id="aiChat" style="background:#111;border-radius:12px;padding:12px;height:260px;overflow-y:auto;text-align:left;margin-bottom:12px">
-<div style="background:#222;padding:10px;border-radius:12px;margin-bottom:8px">🤖 <b>DM AI:</b> Hi බං! මම GAMING DM ගේ AI එක 👻 මොකක්ද දැනගන්න ඕන?</div>
-</div>
-<input type="text" id="aiInput" placeholder="Ex: Guild එකට join වෙන්නේ කොහොමද?" onkeydown="if(event.key=='Enter')askAI()">
-<button class="search-btn" style="background:#00c6ff;color:white" onclick="askAI()">🤖 අහන්න</button>
-</div>
-<div class="box" style="border-color:#ff00ff">
+<div class="box" id="comment" style="border-color:#ff00ff">
 <h2 style="color:#ff00ff">💬 ඔයාගේ අදහස දාන්න</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">නමයි අදහසයි දාලා එබුවම WhatsApp එකෙන් DM ට යනවා</p>
 <input type="text" id="commentName" placeholder="ඔයාගේ නම">
@@ -200,6 +208,27 @@ textarea{height:90px;resize:none}
 </div>
 <p class="footer">👁️ Web එකට ආපු ගාණ: <b id="visitorCount" style="color:#00ff88">...</b></p>
 <p class="footer">© GAMING DM Official</p>
+<div id="aiPopup" style="display:none;position:fixed;bottom:95px;right:15px;width:330px;max-width:92vw;background:#1a1a2e;border:2px solid #00c6ff;border-radius:20px;padding:15px;z-index:997;box-shadow:0 0 30px rgba(0,198,255,0.5)">
+<p style="color:#00c6ff;font-size:18px;margin-bottom:10px"><b>🤖 DM AI Pro</b></p>
+<div id="aiChat2" style="background:#111;border-radius:12px;padding:10px;height:230px;overflow-y:auto;text-align:left;margin-bottom:10px">
+<div style="background:#222;padding:10px;border-radius:12px;margin-bottom:8px">🤖 <b>DM AI:</b> Hi බං! 👻 මම DM AI Pro. මොකක්ද දැනගන්න ඕන?</div>
+</div>
+<div style="overflow-x:auto;white-space:nowrap;margin-bottom:10px;text-align:left">
+<button onclick="quickAsk('Guild එකට join වෙන්නේ කොහොමද?')" style="background:#333;color:white;border:none;padding:7px 12px;border-radius:20px;margin-right:5px">👻 Guild</button>
+<button onclick="quickAsk('Booyah ගන්නේ කොහොමද?')" style="background:#333;color:white;border:none;padding:7px 12px;border-radius:20px;margin-right:5px">🏆 Booyah</button>
+<button onclick="quickAsk('Joke එකක් කියන්න')" style="background:#333;color:white;border:none;padding:7px 12px;border-radius:20px;margin-right:5px">😂 Joke</button>
+<button onclick="quickAsk('Tip එකක් දෙන්න')" style="background:#333;color:white;border:none;padding:7px 12px;border-radius:20px;margin-right:5px">💡 Tip</button>
+<button onclick="quickAsk('වෙලාව කීයද?')" style="background:#333;color:white;border:none;padding:7px 12px;border-radius:20px;margin-right:5px">🕐 වෙලාව</button>
+<button onclick="quickAsk('Coin එකක් දාන්න')" style="background:#333;color:white;border:none;padding:7px 12px;border-radius:20px">🪙 Coin</button>
+</div>
+<input type="text" id="aiInput2" placeholder="ප්‍රශ්නය ගහන්න..." onkeydown="if(event.key=='Enter')askAI2()">
+<button class="search-btn" style="background:#00c6ff;color:white" onclick="askAI2()">🤖 අහන්න</button>
+<button class="search-btn" style="background:#ff416c;color:white" onclick="voiceAsk()">🎤 කටහඬින් අහන්න</button>
+<button class="search-btn" style="background:linear-gradient(90deg,#10a37f,#00c6ff);color:white" onclick="askChatGPT()">🧠 ChatGPT එකෙන් අහන්න</button>
+</div>
+<button id="aiLogo" onclick="toggleAI()" style="position:fixed;bottom:20px;right:15px;width:62px;height:62px;border-radius:18px;border:none;background:#222;z-index:998;box-shadow:0 0 20px rgba(160,0,255,0.7);display:flex;align-items:center;justify-content:center">
+<span style="font-size:34px;background:linear-gradient(45deg,#ff00ff,#7b2ff7,#00c6ff,#00ff88);-webkit-background-clip:text;background-clip:text;color:transparent;animation:spin 4s linear infinite;display:inline-block">✿</span>
+</button>
 <script>
 const MY_UID="11651961016";const WA="94775581666";
 const API="https://auraffxserverinfocheckerapi.onrender.com";
@@ -211,27 +240,55 @@ const SAVED={
 let musicOn=false;
 function enterSite(){document.getElementById('enterScreen').style.display='none';if(!musicOn)toggleMusic();}
 function toggleMusic(){let player=document.getElementById('musicPlayer');let frame=document.getElementById('ytFrame');let btn=document.getElementById('musicBtn');if(!musicOn){frame.src="https://www.youtube.com/embed/CQZ-XIgyEUg?autoplay=1&loop=1&playlist=CQZ-XIgyEUg";player.style.display="block";btn.innerHTML="⏸️ Song එක නවත්තන්න";musicOn=true;}else{frame.src="";player.style.display="none";btn.innerHTML="🎵 MONTAGEM ALQUIMIA Play කරන්න";musicOn=false;}}
-function addChat(who,text,color){let chat=document.getElementById('aiChat');let div=document.createElement('div');div.style.cssText=`background:${color};padding:10px;border-radius:12px;margin-bottom:8px`;div.innerHTML=`<b>${who}:</b> ${text}`;chat.appendChild(div);chat.scrollTop=chat.scrollHeight;}
-function askAI(){let input=document.getElementById('aiInput');let q=input.value.trim();if(!q)return;addChat("🧑 ඔයා",q,"#003d2b");input.value="";let s=q.toLowerCase();let ans="😅 ඒක මට තේරුණේ නෑ බං. මේවා අහලා බලන්න: Guild, Diamond, UID, Sensitivity, Custom Room, Like, TikTok, Song, Redeem Code";
-if(s.includes("hi")||s.includes("hello")||s.includes("හායි")||s.includes("ආයුබෝවන්"))ans="Hi බං! 👻 මම GAMING DM ගේ AI එක. මොකක්ද දැනගන්න ඕන?";
-else if(s.includes("guild")||s.includes("ගිල්ඩ්"))ans="👻 Guild එකට join වෙන්න උඩ තියෙන <b>Guild එකට Join වෙන්න</b> Button එක ඔබන්න. නැත්තන් WhatsApp එකෙන් DM ට ඔයාගේ UID එක එවන්න.";
-else if(s.includes("diamond")||s.includes("ඩයමන්ඩ්"))ans="💎 Diamond ගන්න උඩ තියෙන <b>Diamond ගන්න</b> Button එක ඔබන්න. DM ඔයාට ගණන් ටික කියයි.";
-else if(s.includes("uid"))ans="🆔 GAMING DM ගේ UID එක: <b>11651961016</b> උඩ Button එකෙන් Copy කරන්නත් පුළුවන්.";
-else if(s.includes("sensitivity")||s.includes("sensi")||s.includes("headshot"))ans="🎯 යට තියෙන <b>Sensitivity හදාගන්න</b> කොටසේ ඔයාගේ Phone එකේ නම ගහන්න. Headshot Settings ටික Auto හදලා දෙයි.";
-else if(s.includes("custom")||s.includes("room")||s.includes("tournament"))ans="🏆 යට තියෙන <b>Custom Room Register</b> කොටසේ නමයි UID එකයි දාලා Register වෙන්න.";
-else if(s.includes("like"))ans="❤️ Like එකක් දාන්න උඩ තියෙන <b>Like එකක් දාන්න</b> Button එක ඔබලා ඔයාගේ UID එක එවන්න.";
-else if(s.includes("tiktok"))ans="🎵 DM ගේ TikTok එක: <b>@gaming__dm</b> උඩ Button එකෙන් Follow කරන්න.";
-else if(s.includes("song")||s.includes("music")||s.includes("සින්දුව"))ans="🎵 Web එකේ Song එක <b>MONTAGEM ALQUIMIA</b>. උඩ Button එක එබුවම වදිනවා.";
-else if(s.includes("redeem")||s.includes("code"))ans="🎟️ යට තියෙන <b>Redeem Codes</b> කොටසේ Code එක ඔබලා Copy කරලා, Garena Site එකෙන් Redeem කරන්න.";
-else if(s.includes("ban"))ans="🚫 යට තියෙන <b>UID SEARCH</b> කොටසේ UID එක දාලා <b>BAN ද කියලා බලන්න</b> ඔබන්න.";
-else if(s.includes("dm")||s.includes("leader"))ans="👑 GAMING DM තමයි <b>RIDERZ GHOST</b> Guild එකේ Leader. LV 58, Prime 4, Heroic 🔥";
-else if(s.includes("name")||s.includes("නම"))ans="✨ යට තියෙන <b>Stylish Name</b> කොටසේ ඔයාගේ නම ගහන්න, FF Style නම් හදලා දෙයි.";
-else if(s.includes("bio"))ans="📝 යට තියෙන <b>FF Bio</b> කොටසේ නම ගහන්න, ලස්සන Bio හදලා දෙයි.";
-else if(s.includes("news")||s.includes("update")||s.includes("event"))ans="📰 උඩ තියෙන <b>FF අලුත්ම News</b> කොටස බලන්න, ඒක Auto Update වෙනවා.";
-else if(s.includes("wallpaper"))ans="🖼️ යට තියෙන <b>FF Wallpapers</b> කොටසේ Photo එකක් ඔබපු ගමන් Download වෙනවා.";
-else if(s.includes("quiz"))ans="❓ යට තියෙන <b>FF Quiz</b> එක කරලා ලකුණු බලන්න, 5ට 5ක් ගන්න පුළුවන්ද?";
-else if(s.includes("thank")||s.includes("ස්තූතියි")||s.includes("ela")||s.includes("එල"))ans="එල බං! 🔥 තව මොනවාහරි දැනගන්න ඕනද?";
-setTimeout(()=>addChat("🤖 DM AI",ans,"#222"),600);}
+function toggleAI(){let p=document.getElementById('aiPopup');p.style.display=p.style.display=="none"?"block":"none";}
+function addChat2(who,text,color){let chat=document.getElementById('aiChat2');let div=document.createElement('div');div.style.cssText=`background:${color};padding:10px;border-radius:12px;margin-bottom:8px`;div.innerHTML=`<b>${who}:</b> ${text}`;chat.appendChild(div);chat.scrollTop=chat.scrollHeight;}
+function askChatGPT(){let q=document.getElementById('aiInput2').value.trim();if(!q){alert("මුලින් ප්‍රශ්නය ගහන්න බං!");return;}window.open("https://chatgpt.com/?q="+encodeURIComponent(q),'_blank');}
+let myName=localStorage.getItem('dmName')||"";
+const jokes=["😂 ඇයි FF Player කෙනෙක් ඉස්කෝලේ ගියේ නැත්තේ? Zone එකෙන් එලියට යන්න බය නිසා!","😂 Gloo Wall එකක් නැති Player කෙනෙක්ට කියන්නේ මොකක්ද? විවෘත පොතක්!","😂 ඇයි Sniper කෙනෙක්ට යාළුවෝ නැත්තේ? එයා හැමෝවම දුරින් තියන නිසා!","😂 Booyah එකක් ගත්තම මොකද වෙන්නේ? අම්මා කෑමට කතා කරනවා!"];
+const tips=["💡 Gloo Wall එක හැමවෙලේම අතේ තියාගන්න","💡 Zone එක මැදට කලින් යන්න","💡 Headshot වලට Fire Button එක උඩට අදින්න","💡 Squad එකේ යාළුවා වැටුණම මුලින්ම වටේ බලන්න","💡 අන්තිම Zone එකේ Rush කරන්න එපා","💡 Sensitivity එක හැමදාම මාරු කරන්න එපා, එකකට හුරු වෙන්න"];
+function quickAsk(q){document.getElementById('aiInput2').value=q;askAI2();}
+function voiceAsk(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("මේ Phone එකේ කටහඬ වැඩ නෑ බං, ගහලා අහන්න");return;}let r=new SR();r.lang="si-LK";r.onresult=function(e){document.getElementById('aiInput2').value=e.results[0][0].transcript;askAI2();};r.onerror=function(){alert("ඇහුණේ නෑ බං, ආයෙත් කියන්න");};r.start();alert("🎤 කතා කරන්න...");}
+function speakAI(text){try{let clean=text.replace(/<[^>]*>/g,"").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,"");let u=new SpeechSynthesisUtterance(clean);u.lang="si-LK";u.rate=1;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function typeAI(text){let chat=document.getElementById('aiChat2');let div=document.createElement('div');div.style.cssText="background:#222;padding:10px;border-radius:12px;margin-bottom:8px";div.innerHTML="🤖 <b>DM AI:</b> <span>...</span>";chat.appendChild(div);chat.scrollTop=chat.scrollHeight;setTimeout(()=>{div.innerHTML=`🤖 <b>DM AI:</b> ${text} <button onclick="speakAI(this.parentNode.innerText)" style="background:none;border:none;font-size:16px">🔊</button>`;chat.scrollTop=chat.scrollHeight;},700);}
+function askAI2(){let input=document.getElementById('aiInput2');let q=input.value.trim();if(!q)return;addChat2("🧑 ඔයා",q,"#003d2b");input.value="";let s=q.toLowerCase();let who=myName?" "+myName:" බං";let ans=null;
+if(s.startsWith("මගේ නම ")||s.startsWith("mage nama ")){myName=q.replace(/මගේ නම |mage nama /i,"").trim();localStorage.setItem('dmName',myName);ans=`එල ${myName}! 🔥 මම ඔයාගේ නම මතක තියාගත්තා.`;}
+else if(/^[0-9+\-*/(). ]+$/.test(s)&&/[+\-*/]/.test(s)){try{ans=`🧮 උත්තරේ: <b>${eval(s)}</b>`;}catch(e){ans="🧮 ඒ ගණන හදන්න බෑ බං";}}
+else if(s.includes("වෙලාව")||s.includes("time")||s.includes("කීයද"))ans=`🕐 දැන් වෙලාව: <b>${new Date().toLocaleTimeString()}</b>`;
+else if(s.includes("දිනය")||s.includes("date")||s.includes("අද"))ans=`📅 අද: <b>${new Date().toLocaleDateString()}</b>`;
+else if(s.includes("joke")||s.includes("හිනා"))ans=jokes[Math.floor(Math.random()*jokes.length)];
+else if(s.includes("tip")||s.includes("උපදෙස"))ans=tips[Math.floor(Math.random()*tips.length)];
+else if(s.includes("coin"))ans=Math.random()<0.5?"🪙 <b>Heads!</b>":"🪙 <b>Tails!</b>";
+else if(s.includes("dice")||s.includes("දාදු"))ans=`🎲 වැටුණේ: <b>${Math.floor(Math.random()*6)+1}</b>`;
+else if(s.includes("hi")||s.includes("hello")||s.includes("හායි"))ans=`Hi${who}! 👻 මම DM AI Pro. මොකක්ද දැනගන්න ඕන?`;
+else if(s.includes("kohomada")||s.includes("කොහොමද"))ans=`මම හොඳින්${who}! 🔥 උඹ කොහොමද?`;
+else if(s.includes("booyah"))ans="🏆 Booyah ගන්න: Zone එක මැදට කලින් යන්න, Gloo Wall තියාගන්න, අන්තිමට Rush කරන්න එපා.";
+else if(s.includes("best character")||s.includes("හොඳම character"))ans="👤 හොඳම Character එක Alok හරි K හරි. <b>Character Combo</b> කොටස බලන්න.";
+else if(s.includes("best gun")||s.includes("හොඳම gun"))ans="🔫 ලඟට MP40 / M1887, දුරට M4A1, Sniper වලට AWM.";
+else if(s.includes("pet"))ans="🐶 හොඳම Pet එක Mr. Waggor, Gloo Wall හදලා දෙනවා.";
+else if(s.includes("rank")||s.includes("heroic"))ans="🏆 Rank Push: Squad එකක් එක්ක ගහන්න, Top 10 වෙනකන් ඉන්න.";
+else if(s.includes("lag")||s.includes("slow"))ans="📱 Lag අඩු කරන්න: Graphics Smooth, High FPS, අනිත් App වහන්න.";
+else if(s.includes("free diamond"))ans="⚠️ Free Diamond Site වලට Password දෙන්න එපා බං! Account එක හොරකම් කරනවා.";
+else if(s.includes("guild")||s.includes("ගිල්ඩ්"))ans="👻 Guild එකට join වෙන්න උඩ <b>Guild එකට Join වෙන්න</b> Button එක ඔබන්න.";
+else if(s.includes("diamond"))ans="💎 Diamond ගන්න උඩ <b>Diamond ගන්න</b> Button එක ඔබන්න.";
+else if(s.includes("uid"))ans="🆔 GAMING DM ගේ UID එක: <b>11651961016</b>";
+else if(s.includes("sensitivity")||s.includes("sensi")||s.includes("headshot"))ans="🎯 <b>Sensitivity හදාගන්න</b> කොටසේ Phone එකේ නම ගහන්න.";
+else if(s.includes("custom")||s.includes("room"))ans="🏆 <b>Custom Room Register</b> කොටසේ නමයි UID එකයි දාන්න.";
+else if(s.includes("like"))ans="❤️ උඩ <b>Like එකක් දාන්න</b> Button එක ඔබන්න.";
+else if(s.includes("tiktok"))ans="🎵 DM ගේ TikTok එක: <b>@gaming__dm</b>";
+else if(s.includes("song")||s.includes("music"))ans="🎵 Song එක <b>MONTAGEM ALQUIMIA</b>.";
+else if(s.includes("redeem")||s.includes("code"))ans="🎟️ <b>Redeem Codes</b> කොටසේ Code එක Copy කරන්න.";
+else if(s.includes("ban"))ans="🚫 <b>UID SEARCH</b> කොටසේ UID එක දාලා BAN ද බලන්න.";
+else if(s.includes("dm")||s.includes("leader"))ans="👑 GAMING DM තමයි <b>RIDERZ GHOST</b> Leader. LV 58, Prime 4, Heroic 🔥";
+else if(s.includes("name")||s.includes("නම"))ans="✨ <b>Stylish Name</b> කොටසේ නම ගහන්න.";
+else if(s.includes("bio"))ans="📝 <b>FF Bio</b> කොටසේ නම ගහන්න.";
+else if(s.includes("news")||s.includes("update")||s.includes("event"))ans="📰 <b>FF අලුත්ම News</b> කොටස බලන්න, Auto Update වෙනවා.";
+else if(s.includes("wallpaper"))ans="🖼️ <b>FF Wallpapers</b> කොටසේ Photo එකක් ඔබපු ගමන් Download වෙනවා.";
+else if(s.includes("quiz"))ans="❓ <b>FF Quiz</b> එක කරලා ලකුණු බලන්න.";
+else if(s.includes("chatgpt"))ans="🧠 ප්‍රශ්නය ගහලා <b>ChatGPT එකෙන් අහන්න</b> Button එක ඔබන්න.";
+else if(s.includes("thank")||s.includes("ela")||s.includes("එල"))ans=`එල${who}! 🔥 තව මොනවාහරි ඕනද?`;
+else if(s.includes("bye")||s.includes("යන්නම්"))ans=`හරි${who}, ආයෙත් එන්න! 👻 Booyah!`;
+else ans="😅 ඒක මට තේරුණේ නෑ බං. ප්‍රශ්නය ආයෙත් ගහලා <b>🧠 ChatGPT එකෙන් අහන්න</b> ඔබන්න.";
+typeAI(ans);}
 async function loadNews(){let box=document.getElementById('ffNews');box.innerHTML="⏳ අලුත්ම News ගන්නවා...";try{let rss="https://news.google.com/rss/search?q=Garena+Free+Fire+update+event&hl=en&gl=US&ceid=US:en";let r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));let data=await r.json();if(!data.items||data.items.length==0)throw new Error("no news");box.innerHTML=data.items.slice(0,5).map(item=>{let date=new Date(item.pubDate).toLocaleDateString();return `<a href="${item.link}" target="_blank" style="display:block;background:#222;padding:13px;border-radius:12px;margin-bottom:10px;text-decoration:none;color:white;border-left:4px solid #ff3333"><b style="font-size:15px">📰 ${item.title}</b><br><span style="color:#aaa;font-size:12px">📅 ${date} | ඔබලා සම්පූර්ණයෙන්ම බලන්න</span></a>`;}).join('');}catch(e){box.innerHTML=`<p style="color:#ff5555;text-align:center">❌ News ගන්න බැරි වුණා.<br>ආයෙත් Refresh ඔබන්න.</p>`;}}
 const redeemCodes=["FFR4G3HM5YJN","F7F9A3B2K6G8","BR43FMAPYEZZ","H8YC4TN6VKQ9","6KWMFJVMQQYG"];
 function showCodes(){let box=document.getElementById('codeList');box.innerHTML=redeemCodes.map(code=>`<button onclick="navigator.clipboard.writeText('${code}');alert('✅ Copy වුණා: ${code}')" style="width:100%;padding:13px;background:#222;color:#00ff88;border:2px dashed #00ff88;border-radius:12px;font-size:16px;font-weight:bold;margin-bottom:10px;letter-spacing:1px">🎟️ ${code}</button>`).join('');}
