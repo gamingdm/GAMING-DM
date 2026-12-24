@@ -148,6 +148,49 @@ textarea{height:90px;resize:none}
 <a href="wallpaper4.jpg" download><img src="wallpaper4.jpg"></a>
 </div>
 </div>
+<div class="box" style="border-color:#00ff88">
+<h2 style="color:#00ff88">🎟️ Redeem Codes</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:12px">Code එක ඔබපු ගමන් Copy වෙනවා</p>
+<div id="codeList"></div>
+<a href="https://reward.ff.garena.com" target="_blank" style="display:block;text-align:center;background:#ffcc00;color:black;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:12px">🎁 Garena Site එකෙන් Redeem කරන්න</a>
+</div>
+<div class="box" style="border-color:#ff00ff">
+<h2 style="color:#ff00ff">👤 Character Combo එක</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයා Play කරන විදිහ තෝරන්න</p>
+<select id="comboMode">
+<option value="rush">⚡ Rush කරන කෙනෙක්</option>
+<option value="sniper">🎯 Sniper ගහන කෙනෙක්</option>
+<option value="support">❤️ Team එකට උදව් කරන කෙනෙක්</option>
+<option value="solo">👤 Solo Play කරන කෙනෙක්</option>
+</select>
+<button class="search-btn" style="background:#ff00ff;color:white" onclick="makeCombo()">👤 COMBO එක දෙන්න</button>
+<div id="comboResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
+</div>
+<div class="box" style="border-color:#ff6600">
+<h2 style="color:#ff6600">🔫 Gun Sensitivity එක</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයාගේ Gun එක තෝරන්න</p>
+<select id="gunSelect">
+<option value="MP40">🔫 MP40</option>
+<option value="M1887">💥 M1887 (Shotgun)</option>
+<option value="UMP">🔫 UMP</option>
+<option value="M1014">💥 M1014 (Shotgun)</option>
+<option value="AWM">🎯 AWM (Sniper)</option>
+<option value="M4A1">🔫 M4A1</option>
+<option value="AK47">🔫 AK47</option>
+<option value="Desert Eagle">🦅 Desert Eagle</option>
+</select>
+<button class="search-btn" style="background:#ff6600;color:white" onclick="makeGunSensi()">🔫 SETTINGS දෙන්න</button>
+<div id="gunResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
+</div>
+<div class="box" style="border-color:#00c6ff">
+<h2 style="color:#00c6ff">🤖 DM AI එකෙන් අහන්න</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:12px">ප්‍රශ්නය ගහන්න, AI එක උත්තර දෙයි</p>
+<div id="aiChat" style="background:#111;border-radius:12px;padding:12px;height:260px;overflow-y:auto;text-align:left;margin-bottom:12px">
+<div style="background:#222;padding:10px;border-radius:12px;margin-bottom:8px">🤖 <b>DM AI:</b> Hi බං! මම GAMING DM ගේ AI එක 👻 මොකක්ද දැනගන්න ඕන?</div>
+</div>
+<input type="text" id="aiInput" placeholder="Ex: Guild එකට join වෙන්නේ කොහොමද?" onkeydown="if(event.key=='Enter')askAI()">
+<button class="search-btn" style="background:#00c6ff;color:white" onclick="askAI()">🤖 අහන්න</button>
+</div>
 <div class="box" style="border-color:#ff00ff">
 <h2 style="color:#ff00ff">💬 ඔයාගේ අදහස දාන්න</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:12px">නමයි අදහසයි දාලා එබුවම WhatsApp එකෙන් DM ට යනවා</p>
@@ -168,7 +211,33 @@ const SAVED={
 let musicOn=false;
 function enterSite(){document.getElementById('enterScreen').style.display='none';if(!musicOn)toggleMusic();}
 function toggleMusic(){let player=document.getElementById('musicPlayer');let frame=document.getElementById('ytFrame');let btn=document.getElementById('musicBtn');if(!musicOn){frame.src="https://www.youtube.com/embed/CQZ-XIgyEUg?autoplay=1&loop=1&playlist=CQZ-XIgyEUg";player.style.display="block";btn.innerHTML="⏸️ Song එක නවත්තන්න";musicOn=true;}else{frame.src="";player.style.display="none";btn.innerHTML="🎵 MONTAGEM ALQUIMIA Play කරන්න";musicOn=false;}}
+function addChat(who,text,color){let chat=document.getElementById('aiChat');let div=document.createElement('div');div.style.cssText=`background:${color};padding:10px;border-radius:12px;margin-bottom:8px`;div.innerHTML=`<b>${who}:</b> ${text}`;chat.appendChild(div);chat.scrollTop=chat.scrollHeight;}
+function askAI(){let input=document.getElementById('aiInput');let q=input.value.trim();if(!q)return;addChat("🧑 ඔයා",q,"#003d2b");input.value="";let s=q.toLowerCase();let ans="😅 ඒක මට තේරුණේ නෑ බං. මේවා අහලා බලන්න: Guild, Diamond, UID, Sensitivity, Custom Room, Like, TikTok, Song, Redeem Code";
+if(s.includes("hi")||s.includes("hello")||s.includes("හායි")||s.includes("ආයුබෝවන්"))ans="Hi බං! 👻 මම GAMING DM ගේ AI එක. මොකක්ද දැනගන්න ඕන?";
+else if(s.includes("guild")||s.includes("ගිල්ඩ්"))ans="👻 Guild එකට join වෙන්න උඩ තියෙන <b>Guild එකට Join වෙන්න</b> Button එක ඔබන්න. නැත්තන් WhatsApp එකෙන් DM ට ඔයාගේ UID එක එවන්න.";
+else if(s.includes("diamond")||s.includes("ඩයමන්ඩ්"))ans="💎 Diamond ගන්න උඩ තියෙන <b>Diamond ගන්න</b> Button එක ඔබන්න. DM ඔයාට ගණන් ටික කියයි.";
+else if(s.includes("uid"))ans="🆔 GAMING DM ගේ UID එක: <b>11651961016</b> උඩ Button එකෙන් Copy කරන්නත් පුළුවන්.";
+else if(s.includes("sensitivity")||s.includes("sensi")||s.includes("headshot"))ans="🎯 යට තියෙන <b>Sensitivity හදාගන්න</b> කොටසේ ඔයාගේ Phone එකේ නම ගහන්න. Headshot Settings ටික Auto හදලා දෙයි.";
+else if(s.includes("custom")||s.includes("room")||s.includes("tournament"))ans="🏆 යට තියෙන <b>Custom Room Register</b> කොටසේ නමයි UID එකයි දාලා Register වෙන්න.";
+else if(s.includes("like"))ans="❤️ Like එකක් දාන්න උඩ තියෙන <b>Like එකක් දාන්න</b> Button එක ඔබලා ඔයාගේ UID එක එවන්න.";
+else if(s.includes("tiktok"))ans="🎵 DM ගේ TikTok එක: <b>@gaming__dm</b> උඩ Button එකෙන් Follow කරන්න.";
+else if(s.includes("song")||s.includes("music")||s.includes("සින්දුව"))ans="🎵 Web එකේ Song එක <b>MONTAGEM ALQUIMIA</b>. උඩ Button එක එබුවම වදිනවා.";
+else if(s.includes("redeem")||s.includes("code"))ans="🎟️ යට තියෙන <b>Redeem Codes</b> කොටසේ Code එක ඔබලා Copy කරලා, Garena Site එකෙන් Redeem කරන්න.";
+else if(s.includes("ban"))ans="🚫 යට තියෙන <b>UID SEARCH</b> කොටසේ UID එක දාලා <b>BAN ද කියලා බලන්න</b> ඔබන්න.";
+else if(s.includes("dm")||s.includes("leader"))ans="👑 GAMING DM තමයි <b>RIDERZ GHOST</b> Guild එකේ Leader. LV 58, Prime 4, Heroic 🔥";
+else if(s.includes("name")||s.includes("නම"))ans="✨ යට තියෙන <b>Stylish Name</b> කොටසේ ඔයාගේ නම ගහන්න, FF Style නම් හදලා දෙයි.";
+else if(s.includes("bio"))ans="📝 යට තියෙන <b>FF Bio</b> කොටසේ නම ගහන්න, ලස්සන Bio හදලා දෙයි.";
+else if(s.includes("news")||s.includes("update")||s.includes("event"))ans="📰 උඩ තියෙන <b>FF අලුත්ම News</b> කොටස බලන්න, ඒක Auto Update වෙනවා.";
+else if(s.includes("wallpaper"))ans="🖼️ යට තියෙන <b>FF Wallpapers</b> කොටසේ Photo එකක් ඔබපු ගමන් Download වෙනවා.";
+else if(s.includes("quiz"))ans="❓ යට තියෙන <b>FF Quiz</b> එක කරලා ලකුණු බලන්න, 5ට 5ක් ගන්න පුළුවන්ද?";
+else if(s.includes("thank")||s.includes("ස්තූතියි")||s.includes("ela")||s.includes("එල"))ans="එල බං! 🔥 තව මොනවාහරි දැනගන්න ඕනද?";
+setTimeout(()=>addChat("🤖 DM AI",ans,"#222"),600);}
 async function loadNews(){let box=document.getElementById('ffNews');box.innerHTML="⏳ අලුත්ම News ගන්නවා...";try{let rss="https://news.google.com/rss/search?q=Garena+Free+Fire+update+event&hl=en&gl=US&ceid=US:en";let r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));let data=await r.json();if(!data.items||data.items.length==0)throw new Error("no news");box.innerHTML=data.items.slice(0,5).map(item=>{let date=new Date(item.pubDate).toLocaleDateString();return `<a href="${item.link}" target="_blank" style="display:block;background:#222;padding:13px;border-radius:12px;margin-bottom:10px;text-decoration:none;color:white;border-left:4px solid #ff3333"><b style="font-size:15px">📰 ${item.title}</b><br><span style="color:#aaa;font-size:12px">📅 ${date} | ඔබලා සම්පූර්ණයෙන්ම බලන්න</span></a>`;}).join('');}catch(e){box.innerHTML=`<p style="color:#ff5555;text-align:center">❌ News ගන්න බැරි වුණා.<br>ආයෙත් Refresh ඔබන්න.</p>`;}}
+const redeemCodes=["FFR4G3HM5YJN","F7F9A3B2K6G8","BR43FMAPYEZZ","H8YC4TN6VKQ9","6KWMFJVMQQYG"];
+function showCodes(){let box=document.getElementById('codeList');box.innerHTML=redeemCodes.map(code=>`<button onclick="navigator.clipboard.writeText('${code}');alert('✅ Copy වුණා: ${code}')" style="width:100%;padding:13px;background:#222;color:#00ff88;border:2px dashed #00ff88;border-radius:12px;font-size:16px;font-weight:bold;margin-bottom:10px;letter-spacing:1px">🎟️ ${code}</button>`).join('');}
+showCodes();
+function makeCombo(){let mode=document.getElementById('comboMode').value;let box=document.getElementById('comboResult');let combos={rush:{title:"⚡ Rush Combo එක",list:["👤 Alok - ලේ පිරෙනවා, වේගෙත් වැඩියි","👤 Kelly - දුවන වේගය වැඩියි","👤 Hayato - ලේ අඩු වෙද්දී Damage වැඩියි","👤 Jota - Kill එකක් ගත්තම ලේ පිරෙනවා"],tip:"💡 ඉස්සරහට පැනලා ගහන්න මේක සුපිරි"},sniper:{title:"🎯 Sniper Combo එක",list:["👤 Rafael - Sniper සද්දේ ඇහෙන්නේ නෑ","👤 Laura - Scope එකෙන් ගහද්දී හරියටම වදිනවා","👤 Moco - ගහපු කෙනා කොහෙද කියලා පේනවා","👤 Maro - දුර ඉඳන් ගහද්දී Damage වැඩියි"],tip:"💡 දුර ඉඳන් හිමීට ගහන්න මේක හොඳයි"},support:{title:"❤️ Support Combo එක",list:["👤 Dimitri - වැටුණු යාළුවා නැගිට්ටවන්න පුළුවන්","👤 Kapella - බෙහෙත් ගහද්දී ලේ ඉක්මනට පිරෙනවා","👤 Olivia - නැගිට්ටවපු යාළුවට ලේ වැඩියි","👤 Alok - හැමෝටම ලේ පිරෙනවා"],tip:"💡 Squad එකේ යාළුවෝ බේරගන්න මේක සුපිරි"},solo:{title:"👤 Solo Combo එක",list:["👤 K - ලේ තනියම පිරෙනවා","👤 Kelly - දුවන වේගය වැඩියි","👤 Hayato - ලේ අඩු වෙද්දී Damage වැඩියි","👤 Jota - Kill එකක් ගත්තම ලේ පිරෙනවා"],tip:"💡 තනියම Booyah ගන්න මේක හොඳයි"}};let c=combos[mode];box.style.display="block";box.innerHTML=`<p style="text-align:center;font-size:18px;color:#ff00ff"><b>${c.title}</b></p><br>`+c.list.map(x=>`<p style="margin:8px 0">${x}</p>`).join('')+`<hr style="border-color:#333;margin:12px 0"><p style="color:#00ff88">${c.tip}</p>`;}
+function makeGunSensi(){let gun=document.getElementById('gunSelect').value;let box=document.getElementById('gunResult');let guns={"MP40":{general:100,redDot:98,scope2:95,tip:"💡 ලඟ ඉඳන් Spray කරන්න, ඔලුවට අදින්න"},"M1887":{general:100,redDot:100,scope2:96,tip:"💡 එක පාරින් Headshot, Button එක ලොකු කරන්න"},"UMP":{general:99,redDot:97,scope2:94,tip:"💡 MP40 එකට වඩා දුරටත් වදිනවා"},"M1014":{general:100,redDot:99,scope2:95,tip:"💡 ලඟට ගිහින් ගහන්න, දෙපාරක් ගහන්න පුළුවන්"},"AWM":{general:85,redDot:80,scope2:75,tip:"💡 හිමීට Scope කරලා ඔලුවටම ගහන්න"},"M4A1":{general:97,redDot:95,scope2:92,tip:"💡 දුරට Spray කරන්න හොඳයි, Recoil අඩුයි"},"AK47":{general:96,redDot:94,scope2:90,tip:"💡 Damage වැඩියි, හැබැයි උඩට යනවා, හිමීට අදින්න"},"Desert Eagle":{general:100,redDot:100,scope2:98,tip:"💡 One Tap Headshot වලට සුපිරි"}};let g=guns[gun];box.style.display="block";box.innerHTML=`<p style="text-align:center;font-size:18px;color:#ff6600"><b>🔫 ${gun}</b></p><br><p><b style="color:#ffcc00">General:</b> ${g.general}</p><p><b style="color:#ffcc00">Red Dot:</b> ${g.redDot}</p><p><b style="color:#ffcc00">2x Scope:</b> ${g.scope2}</p><hr style="border-color:#333;margin:12px 0"><p style="color:#00ff88">${g.tip}</p>`;}
 function registerRoom(){let name=document.getElementById('regName').value.trim();let uid=document.getElementById('regUID').value.trim();let mode=document.getElementById('regMode').value;if(!name||!uid){alert("නමයි UID එකයි දෙකම දාන්න බං!");return;}window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hi DM! 🏆 Custom Room Register\nනම: ${name}\nUID: ${uid}\nMode: ${mode}`)}`,'_blank');}
 function makeBios(){let name=document.getElementById('bioName').value.trim();let box=document.getElementById('bioResult');if(!name){box.style.display="block";box.innerHTML="නම ගහන්න බං!";return;}let bios=[`👑 ${name} 👑\n🔥 Headshot King 🔥\n👻 RIDERZ GHOST`,`⚡ ${name} ⚡\n🎯 One Tap, One Kill\n💀 Don't Mess With Me`,`꧁${name}꧂\n🏆 Booyah Is My Habit\n❤️ FF Lover`,`☠ ${name} ☠\n🔫 MP40 Lover\n👻 Ghost Mode ON`,`★ ${name} ★\n💎 Diamond Player\n🔥 Pro Player Loading...`];box.style.display="block";box.innerHTML="";bios.forEach(b=>{let row=document.createElement('div');row.style.cssText="background:#333;padding:12px;border-radius:10px;margin-bottom:10px;white-space:pre-line";let text=document.createElement('div');text.textContent=b;let btn=document.createElement('button');btn.textContent="📋 Copy කරන්න";btn.style.cssText="background:#00ff88;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;margin-top:10px";btn.onclick=function(){navigator.clipboard.writeText(b).then(()=>alert("✅ Copy වුණා!"));};row.appendChild(text);row.appendChild(btn);box.appendChild(row);});}
 function makeNames(){let name=document.getElementById('nameInput').value.trim();let box=document.getElementById('nameResult');if(!name){box.style.display="block";box.innerHTML="නම ගහන්න බං!";return;}let styles=[`꧁${name}꧂`,`亗${name}亗`,`༺${name}༻`,`『${name}』`,`★${name}★`,`乂${name}乂`,`⚡${name}⚡`,`👑${name}👑`,`×͜×${name}×͜×`,`☠${name}☠`];box.style.display="block";box.innerHTML="";styles.forEach(n=>{let row=document.createElement('div');row.style.cssText="display:flex;justify-content:space-between;align-items:center;background:#333;padding:10px;border-radius:10px;margin-bottom:8px";let span=document.createElement('span');span.textContent=n;let btn=document.createElement('button');btn.textContent="Copy";btn.style.cssText="background:#ffcc00;border:none;padding:8px 12px;border-radius:20px;font-weight:bold";btn.onclick=function(){navigator.clipboard.writeText(n).then(()=>alert("✅ Copy වුණා!"));};row.appendChild(span);row.appendChild(btn);box.appendChild(row);});}
