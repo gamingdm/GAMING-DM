@@ -8,6 +8,13 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
 body{background:linear-gradient(135deg,#0f0f1a,#1a0033,#001a1a);background-size:300% 300%;animation:bgMove 8s ease infinite;color:white;text-align:center;padding:15px}
 @keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.card,.box,.footer{position:relative;z-index:2}
+#enterScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.96);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+#enterScreen img{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid #ffcc00;box-shadow:0 0 30px #ffcc00}
+#enterScreen h1{font-size:38px}
+.enter-btn{margin-top:25px;padding:16px 35px;background:linear-gradient(90deg,#ffcc00,#ff6600);color:black;border:none;border-radius:40px;font-size:20px;font-weight:bold;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .card{background:#1a1a2e;max-width:400px;margin:20px auto;padding:25px;border-radius:20px;border:2px solid #ffcc00;animation:float 3s ease-in-out infinite;box-shadow:0 0 30px rgba(255,204,0,0.4)}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .photo-wrap{width:140px;height:140px;margin:0 auto;border-radius:50%;padding:5px;background:conic-gradient(#ffcc00,#00ff88,#ff00ff,#ffcc00);animation:spin 3s linear infinite}
@@ -20,18 +27,22 @@ h1{color:#ffcc00;margin:15px 0 5px;font-size:32px;animation:glow 1.5s ease-in-ou
 #myDetails{background:#222;padding:15px;border-radius:12px;text-align:left;margin:15px 0}
 #myDetails p{margin:6px 0}#myDetails b{color:#ffcc00}
 .btn{display:block;width:100%;padding:14px;border:none;border-radius:30px;text-decoration:none;font-weight:bold;font-size:17px;margin-top:12px;color:white}
-.copy-btn{background:#ffcc00;color:black}
-.wa{background:#25D366}
-.tiktok{background:#000;border:2px solid #ff0050}
-.diamond{background:linear-gradient(90deg,#00c6ff,#0072ff)}
-.like{background:linear-gradient(90deg,#ff416c,#ff4b2b)}
-.guild{background:linear-gradient(90deg,#7b2ff7,#f107a3)}
-.share{background:#333;border:2px solid #00ff88;color:#00ff88}
-.search-box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:400px;margin:0 auto 20px;border:2px solid #00ff88}
-.search-box h2{color:#00ff88;margin-bottom:10px}
-input,select{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;text-align:center;margin-bottom:10px}
+.copy-btn{background:#ffcc00;color:black}.wa{background:#25D366}.tiktok{background:#000;border:2px solid #ff0050}
+.diamond{background:linear-gradient(90deg,#00c6ff,#0072ff)}.like{background:linear-gradient(90deg,#ff416c,#ff4b2b)}
+.guild{background:linear-gradient(90deg,#7b2ff7,#f107a3)}.share{background:#333;border:2px solid #00ff88;color:#00ff88}
+.music{background:linear-gradient(90deg,#ff00ff,#7b2ff7)}
+.box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:400px;margin:0 auto 20px;border:2px solid #00ff88}
+.box h2{color:#00ff88;margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.gallery img{width:100%;height:110px;object-fit:cover;border-radius:12px;border:2px solid #ffcc00}
+#bigPhoto{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.95);z-index:998;padding:20px}
+#bigPhoto img{width:100%;max-height:85%;object-fit:contain;margin-top:30px;border-radius:12px}
+#bigPhoto p{color:white;margin-top:15px;font-size:18px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;text-align:center;margin-bottom:10px}
+textarea{height:90px;resize:none}
 .search-btn{width:100%;padding:12px;background:#00ff88;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-bottom:10px}
 .ban-btn{width:100%;padding:12px;background:#ff3333;color:white;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+.comment-btn{width:100%;padding:14px;background:#25D366;color:white;border:none;border-radius:30px;font-weight:bold;font-size:17px}
 #result,#banResult{display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left}
 #result p{margin:6px 0}#result b{color:#ffcc00}
 .footer{color:#aaa;font-size:14px;margin-top:20px}
@@ -39,74 +50,172 @@ input,select{width:100%;padding:12px;border-radius:10px;border:none;font-size:16
 </head>
 <body>
 
+<canvas id="stars"></canvas>
+
+<div id="enterScreen">
+<img src="photo.jpg">
+<h1>GAMING DM</h1>
+<p class="sub">👻 RIDERZ GHOST LEADER</p>
+<button class="enter-btn" onclick="enterSite()">🚪 TAP TO ENTER</button>
+<p style="color:#aaa;margin-top:15px;font-size:13px">🎵 Song එකත් එක්කම ඇතුල් වෙන්න</p>
+</div>
+
+<div id="bigPhoto" onclick="this.style.display='none'">
+<img id="bigImg">
+<p>❌ වහන්න මෙතන ඔබන්න</p>
+</div>
+
 <div class="card">
 <div class="photo-wrap"><img src="photo.jpg"></div>
 <h1>GAMING DM</h1>
 <p class="sub">👻 RIDERZ GHOST LEADER</p>
-<div id="myDetails">⏳ මගේ Live විස්තරේ ගන්නවා...</div>
-
+<div id="myDetails">⏳ මගේ Live විස්තරේ ගන්නවා...<br><span style="color:#aaa;font-size:13px">Server එක නිදි නම් විනාඩියක් යන්න පුළුවන්</span></div>
 <button class="btn copy-btn" id="copyBtn" onclick="copyUID()">📋 මගේ UID එක Copy කරන්න</button>
 <a class="btn wa" href="https://wa.me/94775581666?text=Hi%20DM%20mama%20join%20wenna%20kamathi">📱 WhatsApp එකෙන් JOIN වෙන්න</a>
 <a class="btn tiktok" href="https://www.tiktok.com/@gaming__dm" target="_blank">🎵 TikTok එක Follow කරන්න</a>
-
 <a class="btn diamond" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Diamond%20ganna%20ona">💎 Diamond ගන්න</a>
 <a class="btn like" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Like%20ekak%20danna%20ona%20mage%20UID%20eka%3A%20">❤️ Like එකක් දාන්න</a>
 <a class="btn guild" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Guild%20ekata%20join%20wenna%20ona%20mage%20UID%20eka%3A%20">👻 Guild එකට Join වෙන්න</a>
-
 <button class="btn share" id="shareBtn" onclick="shareWeb()">🔗 Web එක Share කරන්න</button>
+<button class="btn music" id="musicBtn" onclick="toggleMusic()">🎵 MONTAGEM ALQUIMIA Play කරන්න</button>
+<div id="musicPlayer" style="display:none;margin-top:12px;border-radius:15px;overflow:hidden">
+<iframe id="ytFrame" width="100%" height="200" src="" title="MONTAGEM ALQUIMIA" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+</div>
 </div>
 
-<div class="search-box">
+<div class="box" style="border-color:#ffcc00">
+<h2 style="color:#ffcc00">📸 මගේ FF Screenshots</h2>
+<p style="font-size:13px;color:#aaa">Photo එකක් ඔබපු ගමන් ලොකුවට පෙන්නනවා</p>
+<div class="gallery">
+<img src="screenshot1.jpg" onclick="openPhoto(this.src)">
+<img src="screenshot2.jpg" onclick="openPhoto(this.src)">
+<img src="screenshot3.jpg" onclick="openPhoto(this.src)">
+<img src="screenshot4.jpg" onclick="openPhoto(this.src)">
+</div>
+</div>
+
+<div class="box">
 <h2>🔍 UID SEARCH</h2>
 <p style="font-size:13px;color:#aaa;margin-bottom:10px">Server එක තෝරලා UID එක දාන්න</p>
 <select id="regionSelect">
-<option value="SG">🌍 SG Server</option>
-<option value="IND">🇮🇳 IND Server</option>
-<option value="BD">🇧🇩 BD Server</option>
-<option value="BR">🇧🇷 BR Server</option>
+<option value="SG">🌍 SG Server</option><option value="IND">🇮🇳 IND Server</option>
+<option value="BD">🇧🇩 BD Server</option><option value="BR">🇧🇷 BR Server</option>
 </select>
 <input type="number" id="uidInput" placeholder="Ex: 13719962381">
 <button class="search-btn" onclick="searchPlayer()">SEARCH PLAYER</button>
 <button class="ban-btn" onclick="checkBan()">🚫 BAN ද කියලා බලන්න</button>
-<div id="result"></div>
-<div id="banResult"></div>
+<div id="result"></div><div id="banResult"></div>
+</div>
+
+<div class="box" style="border-color:#ff6600">
+<h2 style="color:#ff6600">🎯 Sensitivity හදාගන්න</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:12px">ඔයාගේ Phone එකේ නම ගහන්න, Headshot Sensitivity එක හදලා දෙන්නම්</p>
+<input type="text" id="phoneInput" placeholder="Ex: Redmi Note 13, Samsung A15, iPhone 11">
+<button class="search-btn" style="background:#ff6600;color:white" onclick="makeSensitivity()">🎯 SENSITIVITY හදන්න</button>
+<div id="sensiResult" style="display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left"></div>
+</div>
+
+<div class="box" style="border-color:#ff00ff">
+<h2 style="color:#ff00ff">💬 ඔයාගේ අදහස දාන්න</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:12px">නමයි අදහසයි දාලා එබුවම WhatsApp එකෙන් DM ට යනවා</p>
+<input type="text" id="commentName" placeholder="ඔයාගේ නම">
+<textarea id="commentText" placeholder="ඔයාගේ අදහස ලියන්න..."></textarea>
+<button class="comment-btn" onclick="sendComment()">📱 WhatsApp එකෙන් එවන්න</button>
 </div>
 
 <p class="footer">👁️ Web එකට ආපු ගාණ: <b id="visitorCount" style="color:#00ff88">...</b></p>
 <p class="footer">© GAMING DM Official</p>
 
 <script>
-const MY_UID="11651961016";
-const WA="94775581666";
-function copyUID(){navigator.clipboard.writeText(MY_UID).then(()=>{let b=document.getElementById('copyBtn');b.innerHTML="✅ Copy වුණා! "+MY_UID;b.style.background="#00ff88";setTimeout(()=>{b.innerHTML="📋 මගේ UID එක Copy කරන්න";b.style.background="#ffcc00";},2000);});}
-async function shareWeb(){
-  let btn=document.getElementById('shareBtn');
-  if(navigator.share){
-    try{await navigator.share({title:"GAMING DM Official",text:"👻 GAMING DM ගේ Web එක බලන්න! UID Search, Guild Join ඔක්කොම තියෙනවා 🔥",url:window.location.href});}catch(e){}
-  }else{
-    await navigator.clipboard.writeText(window.location.href);
-    btn.innerHTML="✅ Link එක Copy වුණා!";
-    setTimeout(()=>{btn.innerHTML="🔗 Web එක Share කරන්න";},2000);
-  }
+const MY_UID="11651961016";const WA="94775581666";
+const API="https://auraffxserverinfocheckerapi.onrender.com";
+const SAVED={
+"11651961016":{name:"GAMING DM",lv:"-",likes:"-",region:"SG",brRank:"-",brPoints:"",csRank:"-",csPoints:"",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"},
+"13719962381":{name:"GAMING PIYATH",lv:"65",likes:"-",region:"SG",brRank:"HEROIC",brPoints:"",csRank:"-",csPoints:"",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"},
+"11888321772":{name:"GAMING SUDDA",lv:"68",likes:"-",region:"SG",brRank:"HEROIC",brPoints:"",csRank:"-",csPoints:"",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"}
+};
+let musicOn=false;
+function enterSite(){document.getElementById('enterScreen').style.display='none';if(!musicOn)toggleMusic();}
+function toggleMusic(){
+  let player=document.getElementById('musicPlayer');let frame=document.getElementById('ytFrame');let btn=document.getElementById('musicBtn');
+  if(!musicOn){frame.src="https://www.youtube.com/embed/CQZ-XIgyEUg?autoplay=1&loop=1&playlist=CQZ-XIgyEUg";player.style.display="block";btn.innerHTML="⏸️ Song එක නවත්තන්න";musicOn=true;}
+  else{frame.src="";player.style.display="none";btn.innerHTML="🎵 MONTAGEM ALQUIMIA Play කරන්න";musicOn=false;}
 }
+function makeSensitivity(){
+  let phone=document.getElementById('phoneInput').value.trim();let box=document.getElementById('sensiResult');
+  if(!phone){box.style.display="block";box.innerHTML="Phone එකේ නම ගහන්න බං!";return;}
+  let p=phone.toLowerCase();let tier="mid";
+  if(p.includes("iphone")||p.includes("s23")||p.includes("s24")||p.includes("s25")||p.includes("poco x")||p.includes("poco f")||p.includes("rog")||p.includes("pro max"))tier="high";
+  else if(p.includes("tecno spark")||p.includes("infinix hot")||p.includes("redmi a")||p.includes("redmi 9")||p.includes("redmi 10")||p.includes("samsung a0")||p.includes("samsung a1")||p.includes("vivo y")||p.includes("oppo a"))tier="low";
+  let s;
+  if(tier=="high")s={general:98,redDot:95,scope2:92,scope4:88,sniper:65,freeLook:85,dpi:"සාමාන්‍ය DPI එකම තියන්න",button:"45%"};
+  else if(tier=="low")s={general:100,redDot:98,scope2:95,scope4:92,sniper:70,freeLook:90,dpi:"DPI 480 - 520 අතර දාන්න",button:"52%"};
+  else s={general:99,redDot:97,scope2:94,scope4:90,sniper:68,freeLook:88,dpi:"DPI 420 - 480 අතර දාන්න",button:"48%"};
+  box.style.display="block";
+  box.innerHTML=`<p style="text-align:center;font-size:18px;color:#ff6600"><b>📱 ${phone}</b></p><p style="text-align:center;color:#aaa;font-size:12px;margin-bottom:10px">GAMING DM Headshot Settings 🎯</p><p><b style="color:#ffcc00">General:</b> ${s.general}</p><p><b style="color:#ffcc00">Red Dot:</b> ${s.redDot}</p><p><b style="color:#ffcc00">2x Scope:</b> ${s.scope2}</p><p><b style="color:#ffcc00">4x Scope:</b> ${s.scope4}</p><p><b style="color:#ffcc00">Sniper Scope:</b> ${s.sniper}</p><p><b style="color:#ffcc00">Free Look:</b> ${s.freeLook}</p><hr style="border-color:#333;margin:10px 0"><p><b style="color:#00ff88">DPI:</b> ${s.dpi}</p><p><b style="color:#00ff88">Fire Button Size:</b> ${s.button}</p><button onclick="copySensi('${phone.replace(/'/g,"")}',${s.general},${s.redDot},${s.scope2},${s.scope4},${s.sniper},${s.freeLook})" style="width:100%;padding:12px;background:#ffcc00;border:none;border-radius:25px;font-weight:bold;margin-top:15px">📋 Sensitivity එක Copy කරන්න</button><a href="https://wa.me/${WA}?text=${encodeURIComponent('Hi DM mage phone eka '+phone+' mata thawa hodata sensitivity eka hadala denna')}" style="display:block;text-align:center;background:#25D366;color:white;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px">📱 DM ගෙන්ම අහන්න</a>`;
+}
+function copySensi(phone,g,r,s2,s4,sn,f){
+  let text=`🎯 GAMING DM Sensitivity\n📱 ${phone}\nGeneral: ${g}\nRed Dot: ${r}\n2x: ${s2}\n4x: ${s4}\nSniper: ${sn}\nFree Look: ${f}`;
+  navigator.clipboard.writeText(text).then(()=>alert("✅ Copy වුණා බං!"));
+}
+function sendComment(){
+  let name=document.getElementById('commentName').value.trim();let text=document.getElementById('commentText').value.trim();
+  if(!name||!text){alert("නමයි අදහසයි දෙකම දාන්න බං!");return;}
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hi DM! 💬\nනම: ${name}\nඅදහස: ${text}`)}`,'_blank');
+}
+let canvas=document.getElementById('stars');let ctx=canvas.getContext('2d');let stars=[];
+function resizeStars(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+resizeStars();window.addEventListener('resize',resizeStars);
+for(let i=0;i<90;i++){stars.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*2+0.5,s:Math.random()*1.2+0.3,o:Math.random()*0.7+0.3});}
+function drawStars(){ctx.clearRect(0,0,canvas.width,canvas.height);stars.forEach(st=>{ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,220,100,${st.o})`;ctx.fill();st.y+=st.s;st.x+=Math.sin(st.y*0.02)*0.3;if(st.y>canvas.height){st.y=-5;st.x=Math.random()*canvas.width;}});requestAnimationFrame(drawStars);}
+drawStars();
+function openPhoto(src){document.getElementById('bigImg').src=src;document.getElementById('bigPhoto').style.display='block';}
+function copyUID(){navigator.clipboard.writeText(MY_UID).then(()=>{let b=document.getElementById('copyBtn');b.innerHTML="✅ Copy වුණා! "+MY_UID;b.style.background="#00ff88";setTimeout(()=>{b.innerHTML="📋 මගේ UID එක Copy කරන්න";b.style.background="#ffcc00";},2000);});}
+async function shareWeb(){let btn=document.getElementById('shareBtn');if(navigator.share){try{await navigator.share({title:"GAMING DM Official",text:"👻 GAMING DM ගේ Web එක බලන්න! 🔥",url:window.location.href});}catch(e){}}else{await navigator.clipboard.writeText(window.location.href);btn.innerHTML="✅ Link එක Copy වුණා!";setTimeout(()=>{btn.innerHTML="🔗 Web එක Share කරන්න";},2000);}}
 function rankName(r){let x={1:"BRONZE",2:"SILVER",3:"GOLD",4:"PLATINUM",5:"DIAMOND",6:"HEROIC",7:"MASTER",8:"GRANDMASTER"};return x[r]||r||"-";}
 function formatDate(t){if(!t)return "-";return new Date(t>9999999999?t:t*1000).toLocaleDateString();}
-async function getPlayer(uid,region="SG"){
-  let r=await fetch(`https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${uid}&region=${region}`);
-  let data=await r.json();let p=data.player||data.data||data;let b=p.basicInfo||p;let g=p.clanBasicInfo||p.guildInfo||p.guild||p.clan||{};
-  return{name:b.nickname||"නොදනී",lv:b.level||"-",likes:b.liked||b.likes||"-",region:b.region||region,brRank:rankName(b.rank),brPoints:b.rankingPoints||"",csRank:rankName(b.csRank),csPoints:b.csRankingPoints||"",guild:g.clanName||g.name||"GUILD නෑ",guildLv:g.clanLevel||"-",created:formatDate(b.createAt),lastLogin:formatDate(b.lastLoginAt),raw:data};
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+async function getPlayer(uid,region="SG",onWait){
+  let lastErr;
+  for(let i=1;i<=3;i++){
+    try{
+      if(onWait&&i>1)onWait(i);
+      let c=new AbortController();setTimeout(()=>c.abort(),45000);
+      let r=await fetch(`${API}/api/player?uid=${uid}&region=${region}`,{signal:c.signal});
+      if(!r.ok)throw new Error("err");
+      let data=await r.json();let p=data.player||data.data||data;let b=p.basicInfo||p;let g=p.clanBasicInfo||p.guildInfo||p.guild||p.clan||{};
+      if(!b.nickname)throw new Error("no");
+      return{name:b.nickname,lv:b.level||"-",likes:b.liked||b.likes||"-",region:b.region||region,brRank:rankName(b.rank),brPoints:b.rankingPoints||"",csRank:rankName(b.csRank),csPoints:b.csRankingPoints||"",guild:g.clanName||g.name||"GUILD නෑ",guildLv:g.clanLevel||"-",created:formatDate(b.createAt),lastLogin:formatDate(b.lastLoginAt),raw:data};
+    }catch(e){lastErr=e;await sleep(5000);}
+  }
+  throw lastErr;
 }
-function showPlayer(el,uid,d){
-  el.innerHTML=`<p style="text-align:center;font-size:20px;color:#ffcc00"><b>${d.name}</b></p><p><b>UID:</b> ${uid}</p><p><b>LV:</b> ${d.lv}</p><p><b>LIKES:</b> ❤️ ${d.likes}</p><p><b>SERVER:</b> ${d.region}</p><hr style="border-color:#333;margin:10px 0"><p><b>BR RANK:</b> ${d.brRank} ${d.brPoints?"("+d.brPoints+" pts)":""}</p><p><b>CS RANK:</b> ${d.csRank} ${d.csPoints?"("+d.csPoints+" pts)":""}</p><hr style="border-color:#333;margin:10px 0"><p><b>GUILD:</b> ${d.guild}</p><p><b>GUILD LV:</b> ${d.guildLv}</p><p><b>ACCOUNT හැදුවේ:</b> ${d.created}</p><p><b>LAST LOGIN:</b> ${d.lastLogin}</p>`;
+function showPlayer(el,uid,d,saved){
+  el.innerHTML=`<p style="text-align:center;font-size:20px;color:#ffcc00"><b>${d.name}</b></p>${saved?'<p style="text-align:center;color:#ffcc00;font-size:12px">⚠️ Live Server එක නිදි, Save කරපු විස්තරේ</p>':''}<p><b>UID:</b> ${uid}</p><p><b>LV:</b> ${d.lv}</p><p><b>LIKES:</b> ❤️ ${d.likes}</p><p><b>SERVER:</b> ${d.region}</p><hr style="border-color:#333;margin:10px 0"><p><b>BR RANK:</b> ${d.brRank} ${d.brPoints?"("+d.brPoints+" pts)":""}</p><p><b>CS RANK:</b> ${d.csRank} ${d.csPoints?"("+d.csPoints+" pts)":""}</p><hr style="border-color:#333;margin:10px 0"><p><b>GUILD:</b> ${d.guild}</p><p><b>GUILD LV:</b> ${d.guildLv}</p><p><b>ACCOUNT හැදුවේ:</b> ${d.created}</p><p><b>LAST LOGIN:</b> ${d.lastLogin}</p>`;
 }
 window.onload=async function(){
+  fetch(API+"/health").catch(()=>{});
   try{let v=await fetch("https://api.counterapi.dev/v1/gaming-dm-official/visits/up");let vd=await v.json();document.getElementById('visitorCount').innerText=vd.count||vd.value||"1";}catch(e){document.getElementById('visitorCount').innerText="-";}
   let box=document.getElementById('myDetails');
-  try{showPlayer(box,MY_UID,await getPlayer(MY_UID,"SG"));}
-  catch(e){try{showPlayer(box,MY_UID,await getPlayer(MY_UID,"SG"));}catch(e2){box.innerHTML=`<p><b>UID:</b> ${MY_UID}</p><p style="color:#ff5555">Live Server එක නිදි, ටිකකින් Refresh කරන්න</p>`;}}
+  try{showPlayer(box,MY_UID,await getPlayer(MY_UID,"SG",i=>{box.innerHTML=`⏳ Server එක නැගිටිනකන් ඉන්නවා... Try ${i}/3`;}));}
+  catch(e){showPlayer(box,MY_UID,SAVED[MY_UID],true);}
 };
 async function searchPlayer(){
   let uid=document.getElementById('uidInput').value.trim();let region=document.getElementById('regionSelect').value;let res=document.getElementById('result');
   if(!uid){res.style.display="block";res.innerHTML="UID එක දාන්න බං!";return;}
-  res.style.display="block";res.innerHTML="⏳ Live Data ගන්නවා... ටිකක් ඉන්න...";
-  try{let d=await getPlayer(uid,region);showPlayer(res,uid,d);res.innerHTML+=`<a href="https://wa.me/${WA}?text=Hi%20DM%20mage%20UID%20eka%20${uid}%20mama%20join%20wenna%20kam
+  res.style.display="block";res.innerHTML="⏳ Live Data ගන්නවා...<br><span style='color:#aaa;font-size:13px'>Server එක නිදි නම් විනාඩියක් යන්න පුළුවන්</span>";
+  try{let d=await getPlayer(uid,region,i=>{res.innerHTML=`⏳ Server එක නැගිටිනකන් ඉන්නවා... Try ${i}/3`;});showPlayer(res,uid,d);res.innerHTML+=`<a href="https://wa.me/${WA}?text=Hi%20DM%20mage%20UID%20eka%20${uid}%20mama%20join%20wenna%20kamathi" style="display:block;text-align:center;background:#25D366;color:white;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px">📱 WhatsApp එකෙන් JOIN වෙන්න</a>`;}
+  catch(e){if(SAVED[uid])showPlayer(res,uid,SAVED[uid],true);else res.innerHTML=`<p style="color:#ff5555;text-align:center">❌ Live Server එක තාම නිදි.<br>විනාඩියකින් ආයෙත් SEARCH ඔබන්න.</p>`;}
+}
+async function checkBan(){
+  let uid=document.getElementById('uidInput').value.trim();let region=document.getElementById('regionSelect').value;let box=document.getElementById('banResult');
+  if(!uid){box.style.display="block";box.innerHTML="මුලින් UID එක දාන්න බං!";return;}
+  box.style.display="block";box.innerHTML="⏳ BAN ද කියලා බලනවා...";
+  try{let d=await getPlayer(uid,region);let s=JSON.stringify(d.raw).toLowerCase();
+    if(s.includes('"isbanned":true')||s.includes('"banned":true'))box.innerHTML=`<p style="text-align:center;color:#ff3333;font-size:18px"><b>❌ මේ Account එක BAN වෙලා</b></p>`;
+    else box.innerHTML=`<p style="text-align:center;color:#00ff88;font-size:18px"><b>✅ මේ Account එක BAN නෑ</b></p><p style="text-align:center">${d.name} | UID: ${uid} | LV: ${d.lv}</p>`;
+  }catch(e){box.innerHTML=`<p style="color:#ff5555;text-align:center">❌ Live Server එක නිදි. විනාඩියකින් Try කරන්න.</p>`;}
+}
+</script>
+</body>
+</html>
