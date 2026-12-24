@@ -1,0 +1,11 @@
+{
+  "name": "GAMING DM Official",
+  "short_name": "GAMING DM",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f1a",
+  "theme_color": "#ffcc00",
+  "icons": [
+    { "src": "photo.jpg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
