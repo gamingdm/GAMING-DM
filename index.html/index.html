@@ -1,73 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAMING DM | RIDERZ GHOST TEAM</title>
+<title>GAMING DM - Official</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#0a0503;color:#fff;font-family:Arial,sans-serif}
-a{text-decoration:none;color:#fff}
-.nav{position:sticky;top:0;background:#111;padding:15px;display:flex;justify-content:space-between;align-items:center}
-.nav b{color:#ff5a00;font-size:20px}
-.nav a{margin-left:12px;font-size:14px}
-.hero{text-align:center;padding:60px 20px;background:linear-gradient(180deg,#ff5a00,#1a0800)}
-.hero img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:4px solid #ffcc00}
-.hero h1{font-size:48px;margin-top:10px}
-.uid{background:#111;padding:10px 20px;display:inline-block;border-radius:20px;margin:15px 0;font-weight:bold}
-.btn{display:inline-block;background:#25D366;padding:14px 25px;border-radius:30px;font-weight:bold;margin:5px}
-.btn2{background:#ff5a00}
-.section{padding:35px 20px;max-width:900px;margin:auto}
-.section h2{color:#ffcc00;margin-bottom:15px;font-size:26px}
-.card{background:#1a1a1a;padding:20px;border-radius:15px;margin-bottom:15px}
-.stats{display:flex;gap:10px;text-align:center}
-.stat{flex:1;background:#1a1a1a;padding:15px;border-radius:12px}
-.stat b{font-size:24px;color:#ff5a00;display:block}
-.players{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.player{background:#1a1a1a;padding:15px;border-radius:15px;text-align:center}
-.player img{width:100px;height:100px;object-fit:cover;border-radius:50%;border:3px solid #ff5a00}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gallery img{width:100%;height:150px;object-fit:cover;border-radius:12px}
-input{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;background:#222;color:#fff}
-.footer{text-align:center;padding:20px;opacity:.5;font-size:13px}
-@media(max-width:600px){.players{grid-template-columns:1fr}.stats{flex-direction:column}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:linear-gradient(135deg,#0f0f1a,#1a0033,#001a1a);background-size:300% 300%;animation:bgMove 8s ease infinite;color:white;text-align:center;padding:15px}
+@keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card{background:#1a1a2e;max-width:400px;margin:20px auto;padding:25px;border-radius:20px;border:2px solid #ffcc00;animation:float 3s ease-in-out infinite;box-shadow:0 0 30px rgba(255,204,0,0.4)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.photo-wrap{width:140px;height:140px;margin:0 auto;border-radius:50%;padding:5px;background:conic-gradient(#ffcc00,#00ff88,#ff00ff,#ffcc00);animation:spin 3s linear infinite}
+@keyframes spin{100%{transform:rotate(360deg)}}
+.photo-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid #1a1a2e;animation:spinBack 3s linear infinite}
+@keyframes spinBack{100%{transform:rotate(-360deg)}}
+h1{color:#ffcc00;margin:15px 0 5px;font-size:32px;animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 5px #ffcc00}to{text-shadow:0 0 15px #ffcc00,0 0 30px #ff6600}}
+.sub{color:#00ff88;font-weight:bold;margin-bottom:15px}
+#myDetails{background:#222;padding:15px;border-radius:12px;text-align:left;margin:15px 0}
+#myDetails p{margin:6px 0}#myDetails b{color:#ffcc00}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:30px;text-decoration:none;font-weight:bold;font-size:17px;margin-top:12px;color:white}
+.copy-btn{background:#ffcc00;color:black}
+.wa{background:#25D366}
+.tiktok{background:#000;border:2px solid #ff0050}
+.diamond{background:linear-gradient(90deg,#00c6ff,#0072ff)}
+.like{background:linear-gradient(90deg,#ff416c,#ff4b2b)}
+.guild{background:linear-gradient(90deg,#7b2ff7,#f107a3)}
+.share{background:#333;border:2px solid #00ff88;color:#00ff88}
+.search-box{background:#1a1a2e;padding:20px;border-radius:15px;max-width:400px;margin:0 auto 20px;border:2px solid #00ff88}
+.search-box h2{color:#00ff88;margin-bottom:10px}
+input,select{width:100%;padding:12px;border-radius:10px;border:none;font-size:16px;text-align:center;margin-bottom:10px}
+.search-btn{width:100%;padding:12px;background:#00ff88;border:none;border-radius:10px;font-weight:bold;font-size:16px;margin-bottom:10px}
+.ban-btn{width:100%;padding:12px;background:#ff3333;color:white;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+#result,#banResult{display:none;background:#222;margin-top:15px;padding:15px;border-radius:10px;text-align:left}
+#result p{margin:6px 0}#result b{color:#ffcc00}
+.footer{color:#aaa;font-size:14px;margin-top:20px}
 </style>
 </head>
-<body><script>
+<body>
+
+<div class="card">
+<div class="photo-wrap"><img src="photo.jpg"></div>
+<h1>GAMING DM</h1>
+<p class="sub">👻 RIDERZ GHOST LEADER</p>
+<div id="myDetails">⏳ මගේ Live විස්තරේ ගන්නවා...</div>
+
+<button class="btn copy-btn" id="copyBtn" onclick="copyUID()">📋 මගේ UID එක Copy කරන්න</button>
+<a class="btn wa" href="https://wa.me/94775581666?text=Hi%20DM%20mama%20join%20wenna%20kamathi">📱 WhatsApp එකෙන් JOIN වෙන්න</a>
+<a class="btn tiktok" href="https://www.tiktok.com/@gaming__dm" target="_blank">🎵 TikTok එක Follow කරන්න</a>
+
+<a class="btn diamond" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Diamond%20ganna%20ona">💎 Diamond ගන්න</a>
+<a class="btn like" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Like%20ekak%20danna%20ona%20mage%20UID%20eka%3A%20">❤️ Like එකක් දාන්න</a>
+<a class="btn guild" href="https://wa.me/94775581666?text=Hi%20DM%20mata%20Guild%20ekata%20join%20wenna%20ona%20mage%20UID%20eka%3A%20">👻 Guild එකට Join වෙන්න</a>
+
+<button class="btn share" id="shareBtn" onclick="shareWeb()">🔗 Web එක Share කරන්න</button>
+</div>
+
+<div class="search-box">
+<h2>🔍 UID SEARCH</h2>
+<p style="font-size:13px;color:#aaa;margin-bottom:10px">Server එක තෝරලා UID එක දාන්න</p>
+<select id="regionSelect">
+<option value="SG">🌍 SG Server</option>
+<option value="IND">🇮🇳 IND Server</option>
+<option value="BD">🇧🇩 BD Server</option>
+<option value="BR">🇧🇷 BR Server</option>
+</select>
+<input type="number" id="uidInput" placeholder="Ex: 13719962381">
+<button class="search-btn" onclick="searchPlayer()">SEARCH PLAYER</button>
+<button class="ban-btn" onclick="checkBan()">🚫 BAN ද කියලා බලන්න</button>
+<div id="result"></div>
+<div id="banResult"></div>
+</div>
+
+<p class="footer">👁️ Web එකට ආපු ගාණ: <b id="visitorCount" style="color:#00ff88">...</b></p>
+<p class="footer">© GAMING DM Official</p>
+
+<script>
+const MY_UID="11651961016";
+const WA="94775581666";
+function copyUID(){navigator.clipboard.writeText(MY_UID).then(()=>{let b=document.getElementById('copyBtn');b.innerHTML="✅ Copy වුණා! "+MY_UID;b.style.background="#00ff88";setTimeout(()=>{b.innerHTML="📋 මගේ UID එක Copy කරන්න";b.style.background="#ffcc00";},2000);});}
+async function shareWeb(){
+  let btn=document.getElementById('shareBtn');
+  if(navigator.share){
+    try{await navigator.share({title:"GAMING DM Official",text:"👻 GAMING DM ගේ Web එක බලන්න! UID Search, Guild Join ඔක්කොම තියෙනවා 🔥",url:window.location.href});}catch(e){}
+  }else{
+    await navigator.clipboard.writeText(window.location.href);
+    btn.innerHTML="✅ Link එක Copy වුණා!";
+    setTimeout(()=>{btn.innerHTML="🔗 Web එක Share කරන්න";},2000);
+  }
+}
+function rankName(r){let x={1:"BRONZE",2:"SILVER",3:"GOLD",4:"PLATINUM",5:"DIAMOND",6:"HEROIC",7:"MASTER",8:"GRANDMASTER"};return x[r]||r||"-";}
+function formatDate(t){if(!t)return "-";return new Date(t>9999999999?t:t*1000).toLocaleDateString();}
+async function getPlayer(uid,region="SG"){
+  let r=await fetch(`https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${uid}&region=${region}`);
+  let data=await r.json();let p=data.player||data.data||data;let b=p.basicInfo||p;let g=p.clanBasicInfo||p.guildInfo||p.guild||p.clan||{};
+  return{name:b.nickname||"නොදනී",lv:b.level||"-",likes:b.liked||b.likes||"-",region:b.region||region,brRank:rankName(b.rank),brPoints:b.rankingPoints||"",csRank:rankName(b.csRank),csPoints:b.csRankingPoints||"",guild:g.clanName||g.name||"GUILD නෑ",guildLv:g.clanLevel||"-",created:formatDate(b.createAt),lastLogin:formatDate(b.lastLoginAt),raw:data};
+}
+function showPlayer(el,uid,d){
+  el.innerHTML=`<p style="text-align:center;font-size:20px;color:#ffcc00"><b>${d.name}</b></p><p><b>UID:</b> ${uid}</p><p><b>LV:</b> ${d.lv}</p><p><b>LIKES:</b> ❤️ ${d.likes}</p><p><b>SERVER:</b> ${d.region}</p><hr style="border-color:#333;margin:10px 0"><p><b>BR RANK:</b> ${d.brRank} ${d.brPoints?"("+d.brPoints+" pts)":""}</p><p><b>CS RANK:</b> ${d.csRank} ${d.csPoints?"("+d.csPoints+" pts)":""}</p><hr style="border-color:#333;margin:10px 0"><p><b>GUILD:</b> ${d.guild}</p><p><b>GUILD LV:</b> ${d.guildLv}</p><p><b>ACCOUNT හැදුවේ:</b> ${d.created}</p><p><b>LAST LOGIN:</b> ${d.lastLogin}</p>`;
+}
+window.onload=async function(){
+  try{let v=await fetch("https://api.counterapi.dev/v1/gaming-dm-official/visits/up");let vd=await v.json();document.getElementById('visitorCount').innerText=vd.count||vd.value||"1";}catch(e){document.getElementById('visitorCount').innerText="-";}
+  let box=document.getElementById('myDetails');
+  try{showPlayer(box,MY_UID,await getPlayer(MY_UID,"SG"));}
+  catch(e){try{showPlayer(box,MY_UID,await getPlayer(MY_UID,"SG"));}catch(e2){box.innerHTML=`<p><b>UID:</b> ${MY_UID}</p><p style="color:#ff5555">Live Server එක නිදි, ටිකකින් Refresh කරන්න</p>`;}}
+};
 async function searchPlayer(){
-let uid = document.getElementById('uidInput').value.trim();
-let res = document.getElementById('result');
-if(!uid){ res.style.display="block"; res.innerHTML="UID එක දාන්න බං!"; return; }
-res.style.display="block";
-res.innerHTML = "⏳ Live Data ගන්නවා... ටිකක් ඉන්න... (පළවෙනි පාර 30s යන්න පුළුවන්)";
-
-try{
-let api = `https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${uid}`;
-let r = await fetch(api);
-let data = await r.json();
-let p = data.player || data.data || data;
-
-let name = p.nickname || p.name || p.basicInfo?.nickname || "නොදනී";
-let lv = p.level || p.basicInfo?.level || p.accountInfo?.level || "-";
-let rank = p.csRank || p.rank || p.basicInfo?.rank || p.brRank || "-";
-let guild = p.guildName || p.clanName || p.guild?.name || p.clan?.name || "GUILD නෑ";
-let likes = p.likes || p.like || p.basicInfo?.likes || "-";
-let region = p.region || p.server || "SG";
-
-res.innerHTML = `<p><b>NAME:</b> ${name}</p><p><b>UID:</b> ${uid}</p><p><b>LV:</b> ${lv}</p><p><b>RANK:</b> ${rank}</p><p><b>GUILD:</b> ${guild}</p><p><b>LIKES:</b> ${likes}</p><p><b>SERVER:</b> ${region}</p><p style="font-size:12px;color:#aaa">LIVE API එකෙන් ගත්තේ ✅</p>`;
-} catch(e){
-res.innerHTML = `<p style="color:#ff5555">❌ Live API එක දැන් Off වෙලා. ටිකකින් ආයෙත් Try කරන්න.</p><p>PIYATH: 13719962381<br>SUDDA: 11888321772</p>`;
-}
-}
-</script>
-<div class="nav"><b>👻 RIDERZ GHOST</b><div><a href="#about">About</a><a href="#team">Team</a><a href="#join">Join</a></div></div>
-<div class="hero"><img src="photo.jpg" alt="GAMING DM"><h1>GAMING DM</h1><p>UTHEJA | RIDERZ GHOST TEAM 🔥</p><div class="uid">UID: 11651961016</div><br><a class="btn" href="https://wa.me/94700000000">💬 WhatsApp Me</a><a class="btn btn2" href="#join">🎮 Join My Team</a></div>
-<div class="section"><div class="stats"><div class="stat"><b>100+</b>Wins</div><div class="stat"><b>Heroic</b>Rank</div><div class="stat"><b>3</b>Players</div></div></div>
-<div class="section" id="about"><h2>🔥 ABOUT ME</h2><div class="card"><p>I'm <b>GAMING DM</b> - Real Name <b>UTHEJA</b> from Sri Lanka 🇱🇰</p><br><p>Free Fire Player | Rusher | Leader of RIDERZ GHOST TEAM</p><br><p>✅ Daily Custom Rooms<br>✅ Tournament Player<br>✅ 1v1 Challenge Open</p></div></div>
-<div class="section" id="team"><h2>👻 MY TEAM</h2><div class="players"><div class="player"><img src="photo.jpg"><h3>GAMING DM</h3><p>Leader / Rusher<br>UID: 11651961016</p></div><div class="player"><img src="player2.jpg"><h3>PLAYER 2</h3><p>Supporter<br>UID: 13719962381</p></div><div class="player"><img src="player3.jpg"><h3>PLAYER 3</h3><p>Sniper<br>UID: 11888321772</p></div></div></div>
-<div class="section"><h2>🏆 TOURNAMENTS</h2><div class="card"><h3>🔴 LIVE Custom Room - Every Night 8 PM</h3><p>Room ID & Password WhatsApp Group එකේ දානවා.</p><br><p>🥇 Prize: Weekly Top Player<br>🥈 Entry: FREE</p></div></div>
-<div class="section"><h2>📸 HIGHLIGHTS</h2><div class="gallery"><img src="photo.jpg"><img src="photo.jpg"><img src="photo.jpg"><img src="photo.jpg"></div></div>
-<div class="section" id="join"><h2>🎮 JOIN TEAM</h2><div class="card"><input placeholder="Your Gaming Name"><input placeholder="Your UID"><input placeholder="Your Rank"><a class="btn" href="https://wa.me/94716275504">Send on WhatsApp →</a></div></div>
-<div class="footer">© 2026 GAMING DM - RIDERZ GHOST TEAM</div>
-</body>
-</html>
+  let uid=document.getElementById('uidInput').value.trim();let region=document.getElementById('regionSelect').value;let res=document.getElementById('result');
+  if(!uid){res.style.display="block";res.innerHTML="UID එක දාන්න බං!";return;}
+  res.style.display="block";res.innerHTML="⏳ Live Data ගන්නවා... ටිකක් ඉන්න...";
+  try{let d=await getPlayer(uid,region);showPlayer(res,uid,d);res.innerHTML+=`<a href="https://wa.me/${WA}?text=Hi%20DM%20mage%20UID%20eka%20${uid}%20mama%20join%20wenna%20kam
