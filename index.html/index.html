@@ -63,11 +63,9 @@ textarea{height:90px;resize:none}
 #result,#banResult{display:none;background:rgba(0,0,0,0.5);margin-top:15px;padding:15px;border-radius:12px;text-align:left}
 #result p{margin:6px 0}#result b{color:#ffcc00}
 .footer{color:#aaa;font-size:14px;margin-top:20px}
-#aiPopup{position:fixed;bottom:0;right:0;width:100%;max-width:430px;height:100dvh;max-height:100dvh;background:#111118;padding:18px 16px 14px;z-index:997;display:none;flex-direction:column;text-align:left}
+#aiPopup{position:fixed;bottom:0;right:0;width:100%;max-width:430px;height:100dvh;max-height:100dvh;background:#111118;padding:18px 16px 14px;z-index:1002;display:none;flex-direction:column;text-align:left}
 #aiPopup.open{display:flex}
 .ai-head{display:flex;justify-content:space-between;align-items:center}
-.ai-orb{width:74px;height:74px;margin:34px auto 14px;border-radius:50%;background:conic-gradient(from 20deg,#ff5f9e,#ffb347,#7CFC9A,#37c8ff,#8a5cff,#ff5f9e);filter:blur(1px);box-shadow:0 0 45px rgba(120,90,255,.65);animation:orb 5s linear infinite}
-@keyframes orb{100%{transform:rotate(360deg)}}
 .ai-hello{text-align:center;font-size:27px;font-weight:bold}
 .ai-sub{text-align:center;color:#aaa;margin:7px 0 22px}
 #aiChat2{flex:1;overflow-y:auto;padding:4px 0;font-size:15px;line-height:1.5}
@@ -81,6 +79,7 @@ textarea{height:90px;resize:none}
 .ai-round{width:42px;height:42px;flex:0 0 42px;border:none;border-radius:50%;font-size:19px}
 .ai-send{background:linear-gradient(135deg,#37c8ff,#8a5cff);color:white}
 .ai-mic{background:transparent;color:white}
+#aiLogo{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;bottom:20px;right:15px;width:62px;height:62px;border-radius:50%;border:3px solid #00c6ff;background:white url('ai-photo.jpg') center/cover no-repeat;z-index:1001!important;box-shadow:0 0 22px rgba(0,198,255,.8);touch-action:none}
 </style>
 </head>
 <body>
@@ -103,11 +102,11 @@ textarea{height:90px;resize:none}
 <a href="#comment" style="display:inline-block;background:#333;color:white;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;margin:0 4px">💬 අදහස</a>
 </div>
 <canvas id="stars"></canvas>
-<div id="enterScreen"><img src="photo.jpg" alt="GAMING DM"><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p><button class="enter-btn" onclick="enterSite()">🚪 TAP TO ENTER</button><p style="color:#aaa;margin-top:15px;font-size:13px">🎵 Song එකත් එක්කම ඇතුල් වෙන්න</p></div>
+<div id="enterScreen"><img src="photo.jpg" onerror="this.onerror=null;this.src='ai-photo.jpg'" alt="GAMING DM"><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p><button class="enter-btn" onclick="enterSite()">🚪 TAP TO ENTER</button><p style="color:#aaa;margin-top:15px;font-size:13px">🎵 Song එකත් එක්කම ඇතුල් වෙන්න</p></div>
 <div id="bigPhoto" onclick="this.style.display='none'"><img id="bigImg"><p>❌ වහන්න මෙතන ඔබන්න</p></div>
 <div class="banner"><div class="fire">🔥 👻 🔥</div><h2>GAMING DM</h2><p>RIDERZ GHOST • OFFICIAL WEB</p><p style="color:#ffcc00;font-size:13px">⚡ BOOYAH • HEADSHOT • PRO PLAYER ⚡</p></div>
 <div class="card" id="home">
-<div class="photo-wrap"><img src="photo.jpg" alt="GAMING DM Free Fire"></div><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p>
+<div class="photo-wrap"><img src="photo.jpg" onerror="this.onerror=null;this.src='ai-photo.jpg'" alt="GAMING DM Free Fire"></div><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p>
 <div id="myDetails">⏳ මගේ Live විස්තරේ ගන්නවා...</div>
 <button class="btn copy-btn" id="copyBtn" onclick="copyUID()">📋 මගේ UID එක Copy කරන්න</button>
 <a class="btn wa" rel="noopener noreferrer" href="https://wa.me/94775581666?text=Hi%20DM%20mama%20join%20wenna%20kamathi">📱 WhatsApp එකෙන් JOIN වෙන්න</a>
@@ -156,11 +155,11 @@ textarea{height:90px;resize:none}
 <button class="ai-round ai-send" onclick="askAI2()">➤</button>
 </div>
 </div>
-<img src="ai-photo.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:30px auto 14px;border:3px solid #00c6ff;box-shadow:0 0 35px rgba(0,198,255,.6)">
+<button id="aiLogo" onclick="toggleAI()" aria-label="DM AI"></button>
 <script>
 if(window.top!==window.self){window.top.location=window.self.location;}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
-const GEMINI_KEY="AQ.Ab8RN6IxBSCiNYF9UuTP09IHNr7emNf-aRrGPKAzmb7EUVybZA";
+const GEMINI_KEY="AQ.Ab8RN6LNAIWSVzWYvwfZcR6ure7qiZPGbS8UWXD0X9r6tAdkaQ";
 const MY_UID="11651961016";const WA="94775581666";
 const API="https://auraffxserverinfocheckerapi.onrender.com";
 function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -252,7 +251,23 @@ let editImg=null;
 function loadEditPhoto(e){let file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert("Photo එකක්ම දාන්න බං!");return;}let reader=new FileReader();reader.onload=function(ev){editImg=new Image();editImg.onload=function(){applyFilter('none');};editImg.src=ev.target.result;};reader.readAsDataURL(file);}
 function applyFilter(filter){if(!editImg){alert("මුලින් Photo එකක් දාන්න බං!");return;}let canvas=document.getElementById('editCanvas');canvas.style.display="block";canvas.width=editImg.width;canvas.height=editImg.height;let ctx=canvas.getContext('2d');ctx.filter=filter;ctx.drawImage(editImg,0,0);}
 function downloadEdit(){let canvas=document.getElementById('editCanvas');if(canvas.style.display=="none"){alert("මුලින් Photo එකක් දාන්න බං!");return;}let a=document.createElement('a');a.download="gaming-dm-edit.png";a.href=canvas.toDataURL("image/png");a.click();}
-(function(){let logo=document.getElementById('aiLogo');let saved=localStorage.getItem('aiLogoPos');if(saved){let p=JSON.parse(saved);logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";}let dragging=false,moved=false,startX,startY,origX,origY;logo.addEventListener('touchstart',function(e){let t=e.touches[0];dragging=true;moved=false;startX=t.clientX;startY=t.clientY;let r=logo.getBoundingClientRect();origX=r.left;origY=r.top;},{passive:true});logo.addEventListener('touchmove',function(e){if(!dragging)return;let t=e.touches[0];let dx=t.clientX-startX,dy=t.clientY-startY;if(Math.abs(dx)>8||Math.abs(dy)>8)moved=true;if(moved){e.preventDefault();logo.style.left=(origX+dx)+"px";logo.style.top=(origY+dy)+"px";logo.style.right="auto";logo.style.bottom="auto";}},{passive:false});logo.addEventListener('touchend',function(e){dragging=false;if(moved){e.preventDefault();let r=logo.getBoundingClientRect();localStorage.setItem('aiLogoPos',JSON.stringify({x:r.left,y:r.top}));}});})();
+(function(){
+let logo=document.getElementById('aiLogo');
+localStorage.removeItem('aiLogoPos');
+function clamp(x,y){return{x:Math.max(5,Math.min(x,window.innerWidth-67)),y:Math.max(5,Math.min(y,window.innerHeight-67))};}
+try{
+let saved=JSON.parse(localStorage.getItem('aiLogoPosV3')||'null');
+if(saved&&isFinite(saved.x)&&isFinite(saved.y)){
+let p=clamp(saved.x,saved.y);
+logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";
+}
+}catch(e){localStorage.removeItem('aiLogoPosV3');}
+let dragging=false,moved=false,startX,startY,origX,origY;
+logo.addEventListener('touchstart',function(e){let t=e.touches[0];dragging=true;moved=false;startX=t.clientX;startY=t.clientY;let r=logo.getBoundingClientRect();origX=r.left;origY=r.top;},{passive:true});
+logo.addEventListener('touchmove',function(e){if(!dragging)return;let t=e.touches[0];let dx=t.clientX-startX,dy=t.clientY-startY;if(Math.abs(dx)>8||Math.abs(dy)>8)moved=true;if(moved){e.preventDefault();let p=clamp(origX+dx,origY+dy);logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";}},{passive:false});
+logo.addEventListener('touchend',function(e){dragging=false;if(moved){e.preventDefault();let r=logo.getBoundingClientRect();let p=clamp(r.left,r.top);logo.style.left=p.x+"px";logo.style.top=p.y+"px";localStorage.setItem('aiLogoPosV3',JSON.stringify(p));}});
+window.addEventListener('resize',function(){let r=logo.getBoundingClientRect();let p=clamp(r.left,r.top);logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";});
+})();
 async function loadNews(){let box=document.getElementById('ffNews');box.innerHTML="⏳ අලුත්ම News ගන්නවා...";try{let rss="https://news.google.com/rss/search?q=Garena+Free+Fire+update+event&hl=en&gl=US&ceid=US:en";let r=await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss));let data=await r.json();if(!data.items||data.items.length==0)throw new Error("no news");box.innerHTML="";data.items.slice(0,5).forEach(item=>{let a=document.createElement('a');a.href=item.link;a.target="_blank";a.rel="noopener noreferrer";a.style.cssText="display:block;background:#222;padding:13px;border-radius:12px;margin-bottom:10px;text-decoration:none;color:white;border-left:4px solid #ff3333";let b=document.createElement('b');b.style.fontSize="15px";b.textContent="📰 "+item.title;let span=document.createElement('span');span.style.cssText="color:#aaa;font-size:12px";span.textContent="📅 "+new Date(item.pubDate).toLocaleDateString()+" | ඔබලා සම්පූර්ණයෙන්ම බලන්න";a.appendChild(b);a.appendChild(document.createElement('br'));a.appendChild(span);box.appendChild(a);});}catch(e){box.innerHTML=`<p style="color:#ff5555;text-align:center">❌ News ගන්න බැරි වුණා.<br>ආයෙත් Refresh ඔබන්න.</p>`;}}
 const redeemCodes=["FFR4G3HM5YJN","F7F9A3B2K6G8","BR43FMAPYEZZ","H8YC4TN6VKQ9","6KWMFJVMQQYG"];
 function showCodes(){let box=document.getElementById('codeList');box.innerHTML=redeemCodes.map(code=>`<button onclick="navigator.clipboard.writeText('${code}');alert('✅ Copy වුණා: ${code}')" style="width:100%;padding:13px;background:#222;color:#00ff88;border:2px dashed #00ff88;border-radius:12px;font-size:16px;font-weight:bold;margin-bottom:10px;letter-spacing:1px">🎟️ ${code}</button>`).join('');}
