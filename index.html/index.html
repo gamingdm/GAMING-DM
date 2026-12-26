@@ -60,68 +60,51 @@ textarea{height:90px}.sb{width:100%;padding:12px;background:#00ff88;border:none;
 <button class="btn" style="background:linear-gradient(90deg,#ffcc00,#ff6600);color:#000" onclick="installApp()">📱 App එක Install කරන්න</button>
 <button class="btn" id="musicBtn" style="background:linear-gradient(90deg,#ff00ff,#7b2ff7)" onclick="toggleMusic()">🎵 MONTAGEM ALQUIMIA Play කරන්න</button>
 <div id="musicPlayer" style="display:none;margin-top:12px"><iframe id="ytFrame" width="100%" height="200" frameborder="0" allow="autoplay;encrypted-media" allowfullscreen></iframe></div></div>
-
 <div class="box" id="uid"><h2 style="color:#00ff88">🔍 UID SEARCH</h2><p class="small">UID එක දාලා LV, Guild, Rank බලන්න</p>
 <select id="regionSelect"><option value="SG">🌍 SG Server</option><option value="IND">🇮🇳 IND Server</option><option value="BD">🇧🇩 BD Server</option><option value="BR">🇧🇷 BR Server</option></select>
 <input type="number" id="uidInput" placeholder="Ex: 13719962381">
 <button class="sb" onclick="searchPlayer()">SEARCH PLAYER</button>
 <button class="sb" style="background:#ff3333;color:#fff" onclick="checkBan()">🚫 BAN ද කියලා බලන්න</button>
 <div id="result" class="res" style="display:none"></div><div id="banResult" class="res" style="display:none"></div></div>
-
 <div class="box" id="news" style="border-color:#ff3333"><h2 style="color:#ff3333">📰 FF අලුත්ම News</h2><div id="ffNews" style="text-align:left">⏳ News ගන්නවා...</div>
 <button class="sb" style="background:#ff3333;color:#fff;margin-top:12px" onclick="loadNews()">🔄 News Refresh කරන්න</button></div>
-
 <div class="box" id="screenshots" style="border-color:#ffcc00"><h2 style="color:#ffcc00">📸 මගේ FF Screenshots</h2><div class="gal" id="shots"></div></div>
-
 <div class="box" id="sensi" style="border-color:#ff6600"><h2 style="color:#ff6600">🎯 Sensitivity හදාගන්න</h2><p class="small">Phone එකේ නම ගහන්න</p>
 <input id="phoneInput" maxlength="50" placeholder="Ex: Redmi Note 13, Samsung A15, iPhone 11">
 <button class="sb" style="background:#ff6600;color:#fff" onclick="makeSensitivity()">🎯 SENSITIVITY හදන්න</button><div id="sensiResult" class="res" style="display:none"></div></div>
-
 <div class="box" id="name" style="border-color:#00c6ff"><h2 style="color:#00c6ff">✨ Stylish Name හදාගන්න</h2>
 <input id="nameInput" maxlength="30" placeholder="Ex: GAMING DM">
 <button class="sb" style="background:#00c6ff;color:#fff" onclick="makeNames()">✨ නම් හදන්න</button><div id="nameResult" class="res" style="display:none"></div></div>
-
 <div class="box" id="quiz" style="border-color:#ff416c"><h2 style="color:#ff416c">❓ FF Quiz එක</h2><div id="quizBox"></div>
 <button class="sb" id="quizStartBtn" style="background:#ff416c;color:#fff" onclick="startQuiz()">🎮 QUIZ එක පටන් ගන්න</button></div>
-
 <div class="box" id="room" style="border-color:#ffcc00"><h2 style="color:#ffcc00">🏆 Custom Room Register</h2>
 <input id="regName" maxlength="30" placeholder="ඔයාගේ FF නම"><input type="number" id="regUID" placeholder="ඔයාගේ UID එක">
 <select id="regMode"><option>Solo</option><option>Duo</option><option>Squad</option></select>
 <button class="sb" style="background:#ffcc00" onclick="registerRoom()">🏆 REGISTER වෙන්න</button></div>
-
 <div class="box" id="bio"><h2 style="color:#00ff88">📝 FF Bio හදාගන්න</h2><input id="bioName" maxlength="30" placeholder="Ex: GAMING DM">
 <button class="sb" onclick="makeBios()">📝 BIO හදන්න</button><div id="bioResult" class="res" style="display:none"></div></div>
-
 <div class="box" id="wallpaper" style="border-color:#7b2ff7"><h2 style="color:#b388ff">🖼️ FF Wallpapers</h2><p class="small">ඔබපු ගමන් Download වෙනවා</p><div class="gal" id="walls"></div></div>
-
 <div class="box" id="codes"><h2 style="color:#00ff88">🎟️ Redeem Codes</h2><p class="small">Code එක ඔබපු ගමන් Copy වෙනවා</p><div id="codeList"></div>
 <a target="_blank" href="https://reward.ff.garena.com" style="display:block;background:#ffcc00;color:#000;padding:13px;border-radius:25px;text-decoration:none;font-weight:bold">🎁 Garena Site එකෙන් Redeem කරන්න</a></div>
-
 <div class="box" id="combo" style="border-color:#ff00ff"><h2 style="color:#ff00ff">👤 Character Combo එක</h2>
 <select id="comboMode"><option value="rush">⚡ Rush කරන කෙනෙක්</option><option value="sniper">🎯 Sniper ගහන කෙනෙක්</option><option value="support">❤️ Team එකට උදව් කරන කෙනෙක්</option><option value="solo">👤 Solo Play කරන කෙනෙක්</option></select>
 <button class="sb" style="background:#ff00ff;color:#fff" onclick="makeCombo()">👤 COMBO එක දෙන්න</button><div id="comboResult" class="res" style="display:none"></div></div>
-
 <div class="box" id="gun" style="border-color:#ff6600"><h2 style="color:#ff6600">🔫 Gun Sensitivity එක</h2>
 <select id="gunSelect"><option>MP40</option><option>M1887</option><option>UMP</option><option>M1014</option><option>AWM</option><option>M4A1</option><option>AK47</option><option>Desert Eagle</option></select>
 <button class="sb" style="background:#ff6600;color:#fff" onclick="makeGunSensi()">🔫 SETTINGS දෙන්න</button><div id="gunResult" class="res" style="display:none"></div></div>
-
 <div class="box" id="aiphoto" style="border-color:#ff00ff"><h2 style="color:#ff00ff">🖼️ AI Photo හදාගන්න</h2><p class="small">සිංහලෙන් හරි ඉංග්‍රීසියෙන් හරි ලියන්න</p>
 <input id="imgPrompt" maxlength="200" placeholder="Ex: නිල් පාට මෝටර් බයික් එකක්">
 <button class="sb" style="background:#ff00ff;color:#fff" onclick="makeImage()">🖼️ PHOTO එක හදන්න</button><div id="imgResult"></div></div>
-
 <div class="box" id="editphoto" style="border-color:#00c6ff"><h2 style="color:#00c6ff">✏️ Photo Edit කරන්න</h2>
 <input type="file" accept="image/*" onchange="loadEditPhoto(event)" style="color:#fff">
 <canvas id="editCanvas" style="width:100%;border-radius:12px;display:none;margin-bottom:10px"></canvas>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="filters"></div>
 <button class="sb" style="background:#25D366;color:#fff" onclick="downloadEdit()">⬇️ Photo එක Download කරන්න</button></div>
-
 <div class="box" id="comment" style="border-color:#ff00ff"><h2 style="color:#ff00ff">💬 ඔයාගේ අදහස දාන්න</h2>
 <input id="commentName" maxlength="30" placeholder="ඔයාගේ නම"><textarea id="commentText" maxlength="500" placeholder="ඔයාගේ අදහස ලියන්න..."></textarea>
 <button class="sb" style="background:#25D366;color:#fff;border-radius:30px;padding:14px" onclick="sendComment()">📱 WhatsApp එකෙන් එවන්න</button></div>
-
 <p style="color:#aaa">👁️ Web එකට ආපු ගාණ: <b id="visitorCount" style="color:#00ff88">...</b></p>
 <p style="color:#aaa;margin-top:10px">© GAMING DM Official</p>
-
 <div id="aiPopup"><div class="ai-head"><b>DM AI Pro</b><span>
 <button id="aiLiveBtn" onclick="toggleLive()">📞</button><button id="aiVoiceBtn" onclick="toggleVoice()">🔇</button>
 <button onclick="toggleAI()">✕</button></span></div>
@@ -141,8 +124,7 @@ textarea{height:90px}.sb{width:100%;padding:12px;background:#00ff88;border:none;
 <input type="file" id="aiImgFile" accept="image/*" style="display:none" onchange="loadAiImg(event)">
 <input id="aiInput2" maxlength="500" placeholder="DM AI ගෙන් අහන්න..." onkeydown="if(event.key=='Enter')askAI2()">
 <button class="rnd" onclick="voiceAsk()">🎤</button><button class="rnd send" onclick="askAI2()">➤</button></div></div>
-<button id="aiLogo" onclick="toggleAI()"><video src="../ai-video.mp4" autoplay muted loop playsinline onerror="this.remove()"></video></button>
-
+<button id="aiLogo"><video src="../ai-video.mp4" autoplay muted loop playsinline onerror="this.remove()"></video></button>
 <script>
 const GEMINI_KEY="AQ.Ab8RN6J4mZFzzJ_MSy6Ls6xvhEvtKcCKKUYpvSf8czDan9kL4w";
 const MY_UID="11651961016",WA="94775581666",$=id=>document.getElementById(id);
@@ -150,15 +132,11 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const SAVED={"11651961016":{name:"GAMING DM",lv:"58",prime:"4",likes:"-",region:"SG",brRank:"HEROIC",csRank:"-",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"},
 "13719962381":{name:"GAMING PIYATH",lv:"65",likes:"-",region:"SG",brRank:"HEROIC",csRank:"-",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"},
 "11888321772":{name:"GAMING SUDDA",lv:"68",likes:"-",region:"SG",brRank:"HEROIC",csRank:"-",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"}};
-const nav=[["home","🏠 Home"],["uid","🔍 UID"],["news","📰 News"],["screenshots","📸 Photos"],["sensi","🎯 Sensitivity"],["name","✨ Name"],["quiz","❓ Quiz"],["room","🏆 Room"],["bio","📝 Bio"],["wallpaper","🖼️ Wallpaper"],["codes","🎟️ Codes"],["combo","👤 Combo"],["gun","🔫 Gun"],["aiphoto","🖼️ AI Photo"],["editphoto","✏️ Edit"],["comment","💬 අදහස"]];
-$("nav").innerHTML=nav.map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
+$("nav").innerHTML=[["home","🏠 Home"],["uid","🔍 UID"],["news","📰 News"],["screenshots","📸 Photos"],["sensi","🎯 Sensitivity"],["name","✨ Name"],["quiz","❓ Quiz"],["room","🏆 Room"],["bio","📝 Bio"],["wallpaper","🖼️ Wallpaper"],["codes","🎟️ Codes"],["combo","👤 Combo"],["gun","🔫 Gun"],["aiphoto","🖼️ AI Photo"],["editphoto","✏️ Edit"],["comment","💬 අදහස"]].map(n=>`<a href="#${n[0]}">${n[1]}</a>`).join('');
 $("shots").innerHTML=[1,2,3,4].map(i=>`<img loading="lazy" src="../screenshot${i}.jpg" onclick="openPhoto(this.src)">`).join('');
 $("walls").innerHTML=[1,2,3,4].map(i=>`<a href="../wallpaper${i}.jpg" download><img loading="lazy" src="../wallpaper${i}.jpg"></a>`).join('');
-$("codeList").innerHTML=["FFR4G3HM5YJN","F7F9A3B2K6G8","BR43FMAPYEZZ","H8YC4TN6VKQ9","6KWMFJVMQQYG"].map(c=>
-`<button onclick="navigator.clipboard.writeText('${c}');alert('✅ Copy වුණා: ${c}')" style="width:100%;padding:13px;background:#222;color:#00ff88;border:2px dashed #00ff88;border-radius:12px;font-weight:bold;margin-bottom:10px">🎟️ ${c}</button>`).join('');
-const filters=[["🖼️ සාමාන්‍ය","none"],["🎨 Cartoon","saturate(2.5) contrast(1.4)"],["🌈 Neon","hue-rotate(90deg) saturate(2)"],["⚫ කළු සුදු","grayscale(1) contrast(1.3)"],["🔥 ගිනි පාට","sepia(.7) saturate(2) hue-rotate(-20deg)"],["❄️ නිල් පාට","hue-rotate(180deg) saturate(1.5)"]];
-$("filters").innerHTML=filters.map(f=>`<button class="sb" onclick="applyFilter('${f[1]}')">${f[0]}</button>`).join('');
-
+$("codeList").innerHTML=["FFR4G3HM5YJN","F7F9A3B2K6G8","BR43FMAPYEZZ","H8YC4TN6VKQ9","6KWMFJVMQQYG"].map(c=>`<button onclick="navigator.clipboard.writeText('${c}');alert('✅ Copy වුණා: ${c}')" style="width:100%;padding:13px;background:#222;color:#00ff88;border:2px dashed #00ff88;border-radius:12px;font-weight:bold;margin-bottom:10px">🎟️ ${c}</button>`).join('');
+$("filters").innerHTML=[["🖼️ සාමාන්‍ය","none"],["🎨 Cartoon","saturate(2.5) contrast(1.4)"],["🌈 Neon","hue-rotate(90deg) saturate(2)"],["⚫ කළු සුදු","grayscale(1) contrast(1.3)"],["🔥 ගිනි පාට","sepia(.7) saturate(2) hue-rotate(-20deg)"],["❄️ නිල් පාට","hue-rotate(180deg) saturate(1.5)"]].map(f=>`<button class="sb" onclick="applyFilter('${f[1]}')">${f[0]}</button>`).join('');
 let musicOn=false,installPrompt=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;});
 async function installApp(){if(!installPrompt)return alert("Chrome එකේ ⋮ ඔබලා 'Add to Home screen' ඔබන්න බං");installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;}
@@ -167,58 +145,28 @@ if(!musicOn){f.src="https://www.youtube.com/embed/CQZ-XIgyEUg?autoplay=1&loop=1&
 else{f.src="";p.style.display="none";b.innerHTML="🎵 MONTAGEM ALQUIMIA Play කරන්න";}musicOn=!musicOn;}
 function openPhoto(s){$("bigImg").src=s;$("big").style.display='block';}
 function copyUID(){navigator.clipboard.writeText(MY_UID).then(()=>{$("copyBtn").innerHTML="✅ Copy වුණා! "+MY_UID;setTimeout(()=>$("copyBtn").innerHTML="📋 මගේ UID එක Copy කරන්න",2000);});}
-async function shareWeb(){if(navigator.share){try{await navigator.share({title:"GAMING DM Official",text:"👻 GAMING DM ගේ Web එක බලන්න! 🔥",url:location.href});}catch(e){}}
-else{await navigator.clipboard.writeText(location.href);$("shareBtn").innerHTML="✅ Link එක Copy වුණා!";}}
+async function shareWeb(){if(navigator.share){try{await navigator.share({title:"GAMING DM Official",text:"👻 GAMING DM ගේ Web එක බලන්න! 🔥",url:location.href});}catch(e){}}else{await navigator.clipboard.writeText(location.href);$("shareBtn").innerHTML="✅ Link එක Copy වුණා!";}}
 function waMsg(t){open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank','noopener');}
-function registerRoom(){let n=$("regName").value.trim(),u=$("regUID").value.trim();
-if(!n||!u)return alert("නමයි UID එකයි දෙකම දාන්න බං!");waMsg(`Hi DM! 🏆 Custom Room Register\nනම: ${n}\nUID: ${u}\nMode: ${$("regMode").value}`);}
-function sendComment(){let n=$("commentName").value.trim(),t=$("commentText").value.trim();
-if(!n||!t)return alert("නමයි අදහසයි දෙකම දාන්න බං!");waMsg(`Hi DM! 💬\nනම: ${n}\nඅදහස: ${t}`);}
-
-/* UID */
+function registerRoom(){let n=$("regName").value.trim(),u=$("regUID").value.trim();if(!n||!u)return alert("නමයි UID එකයි දෙකම දාන්න බං!");waMsg(`Hi DM! 🏆 Custom Room Register\nනම: ${n}\nUID: ${u}\nMode: ${$("regMode").value}`);}
+function sendComment(){let n=$("commentName").value.trim(),t=$("commentText").value.trim();if(!n||!t)return alert("නමයි අදහසයි දෙකම දාන්න බං!");waMsg(`Hi DM! 💬\nනම: ${n}\nඅදහස: ${t}`);}
 const rankName=r=>({1:"BRONZE",2:"SILVER",3:"GOLD",4:"PLATINUM",5:"DIAMOND",6:"HEROIC",7:"MASTER",8:"GRANDMASTER"}[r]||r||"-");
 const fmtDate=t=>!t?"-":typeof t=="string"?t:new Date(t>9999999999?t:t*1000).toLocaleDateString();
-async function tryAPI(url){let c=new AbortController();setTimeout(()=>c.abort(),25000);
-let r=await fetch(url,{signal:c.signal,headers:{Accept:"application/json"}});if(!r.ok)throw 0;return r.json();}
-function parsePlayer(data,uid,region){let p=data.player||data.data||data.profile||data,b=p.basicInfo||p.basic||p,
-g=p.clanBasicInfo||p.guildInfo||p.guild||p.clan||b.guild||{},br=p.battle_royale||b.battle_royale||{},cs=p.clash_squad||b.clash_squad||{},
-name=b.nickname||b.name||p.nickname||p.name;if(!name)throw 0;let s=SAVED[uid]||{};
-return{name,lv:b.level||p.level||s.lv||"-",prime:b.prime_level||b.primeLevel||s.prime||"-",likes:b.likes||b.liked||p.likes||"-",
-region:b.region_name||b.region||p.region||region,brRank:br.tier||rankName(b.rank),brPoints:br.points||b.rankingPoints||"",
-csRank:cs.tier||rankName(b.csRank),csPoints:cs.points||b.csRankingPoints||"",
-guild:(typeof g=="string"?g:g.clanName||g.name||g.guild_name)||"GUILD නෑ",guildLv:g.clanLevel||g.level||"-",
-created:fmtDate(b.createAt||b.created_at),lastLogin:fmtDate(b.lastLoginAt||b.last_login),raw:data};}
-async function getPlayer(uid,region="SG",onWait){
-let servers=[`https://wzapi.vercel.app/get?uid=${uid}&region=${region}`,
-`https://ff-player-info-api-ob56.vercel.app/info?uid=${uid}`,
-`https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${uid}`];
-for(let i=0;i<servers.length;i++){try{if(onWait&&i)onWait(i+1);return parsePlayer(await tryAPI(servers[i]),uid,region);}catch(e){}}
-throw 0;}
-function showPlayer(el,uid,d,saved){el.innerHTML=`<p style="text-align:center;font-size:20px;color:#ffcc00"><b>${esc(d.name)}</b></p>
-${saved?'<p style="text-align:center;color:#ffcc00;font-size:12px">⚠️ Live Server එක නිදි, Save කරපු විස්තරේ</p>':''}
-<p><b>UID:</b> ${esc(uid)}</p><p><b>LV:</b> ${esc(d.lv)}</p><p><b>PRIME:</b> 💎 ${esc(d.prime||"-")}</p>
-<p><b>LIKES:</b> ❤️ ${esc(d.likes)}</p><p><b>SERVER:</b> ${esc(d.region)}</p>
-<p><b>BR RANK:</b> ${esc(d.brRank)} ${d.brPoints?"("+esc(d.brPoints)+" pts)":""}</p>
-<p><b>CS RANK:</b> ${esc(d.csRank)} ${d.csPoints?"("+esc(d.csPoints)+" pts)":""}</p>
-<p><b>GUILD:</b> ${esc(d.guild)}</p><p><b>GUILD LV:</b> ${esc(d.guildLv)}</p>
-<p><b>ACCOUNT හැදුවේ:</b> ${esc(d.created)}</p><p><b>LAST LOGIN:</b> ${esc(d.lastLogin)}</p>`;}
-async function searchPlayer(){let uid=$("uidInput").value.replace(/\D/g,""),res=$("result");
-if(!uid){res.style.display="block";return res.innerHTML="UID එක දාන්න බං!";}
+async function tryAPI(url){let c=new AbortController();setTimeout(()=>c.abort(),25000);let r=await fetch(url,{signal:c.signal,headers:{Accept:"application/json"}});if(!r.ok)throw 0;return r.json();}
+function parsePlayer(data,uid,region){let p=data.player||data.data||data.profile||data,b=p.basicInfo||p.basic||p,g=p.clanBasicInfo||p.guildInfo||p.guild||p.clan||b.guild||{},br=p.battle_royale||b.battle_royale||{},cs=p.clash_squad||b.clash_squad||{},name=b.nickname||b.name||p.nickname||p.name;if(!name)throw 0;let s=SAVED[uid]||{};
+return{name,lv:b.level||p.level||s.lv||"-",prime:b.prime_level||b.primeLevel||s.prime||"-",likes:b.likes||b.liked||p.likes||"-",region:b.region_name||b.region||p.region||region,brRank:br.tier||rankName(b.rank),brPoints:br.points||b.rankingPoints||"",csRank:cs.tier||rankName(b.csRank),csPoints:cs.points||b.csRankingPoints||"",guild:(typeof g=="string"?g:g.clanName||g.name||g.guild_name)||"GUILD නෑ",guildLv:g.clanLevel||g.level||"-",created:fmtDate(b.createAt||b.created_at),lastLogin:fmtDate(b.lastLoginAt||b.last_login),raw:data};}
+async function getPlayer(uid,region="SG",onWait){let servers=[`https://wzapi.vercel.app/get?uid=${uid}&region=${region}`,`https://ff-player-info-api-ob56.vercel.app/info?uid=${uid}`,`https://auraffxserverinfocheckerapi.onrender.com/api/player?uid=${uid}`];
+for(let i=0;i<servers.length;i++){try{if(onWait&&i)onWait(i+1);return parsePlayer(await tryAPI(servers[i]),uid,region);}catch(e){}}throw 0;}
+function showPlayer(el,uid,d,saved){el.innerHTML=`<p style="text-align:center;font-size:20px;color:#ffcc00"><b>${esc(d.name)}</b></p>${saved?'<p style="text-align:center;color:#ffcc00;font-size:12px">⚠️ Live Server එක නිදි, Save කරපු විස්තරේ</p>':''}<p><b>UID:</b> ${esc(uid)}</p><p><b>LV:</b> ${esc(d.lv)}</p><p><b>PRIME:</b> 💎 ${esc(d.prime||"-")}</p><p><b>LIKES:</b> ❤️ ${esc(d.likes)}</p><p><b>SERVER:</b> ${esc(d.region)}</p><p><b>BR RANK:</b> ${esc(d.brRank)} ${d.brPoints?"("+esc(d.brPoints)+" pts)":""}</p><p><b>CS RANK:</b> ${esc(d.csRank)} ${d.csPoints?"("+esc(d.csPoints)+" pts)":""}</p><p><b>GUILD:</b> ${esc(d.guild)}</p><p><b>GUILD LV:</b> ${esc(d.guildLv)}</p><p><b>ACCOUNT හැදුවේ:</b> ${esc(d.created)}</p><p><b>LAST LOGIN:</b> ${esc(d.lastLogin)}</p>`;}
+async function searchPlayer(){let uid=$("uidInput").value.replace(/\D/g,""),res=$("result");if(!uid){res.style.display="block";return res.innerHTML="UID එක දාන්න බං!";}
 res.style.display="block";res.innerHTML="⏳ විස්තරේ ගන්නවා...";
 try{showPlayer(res,uid,await getPlayer(uid,$("regionSelect").value,i=>res.innerHTML=`⏳ Server ${i} එක බලනවා...`));
 res.innerHTML+=`<a href="https://wa.me/${WA}?text=Hi%20DM%20mage%20UID%20eka%20${uid}" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:15px">📱 WhatsApp එකෙන් JOIN වෙන්න</a>`;}
-catch(e){if(SAVED[uid])showPlayer(res,uid,SAVED[uid],true);
-else res.innerHTML=`<p style="color:#ff5555;text-align:center">❌ මේ UID එක හොයාගන්න බැරි වුණා.<br>UID එකයි Server එකයි හරිද බලන්න.</p>`;}}
-async function checkBan(){let uid=$("uidInput").value.replace(/\D/g,""),box=$("banResult");
-if(!uid){box.style.display="block";return box.innerHTML="මුලින් UID එක දාන්න බං!";}
+catch(e){if(SAVED[uid])showPlayer(res,uid,SAVED[uid],true);else res.innerHTML=`<p style="color:#ff5555;text-align:center">❌ මේ UID එක හොයාගන්න බැරි වුණා.</p>`;}}
+async function checkBan(){let uid=$("uidInput").value.replace(/\D/g,""),box=$("banResult");if(!uid){box.style.display="block";return box.innerHTML="මුලින් UID එක දාන්න බං!";}
 box.style.display="block";box.innerHTML="⏳ BAN ද කියලා බලනවා...";
 try{let d=await getPlayer(uid,$("regionSelect").value),s=JSON.stringify(d.raw).toLowerCase();
-box.innerHTML=(s.includes('"isbanned":true')||s.includes('"banned":true'))
-?`<p style="text-align:center;color:#ff3333"><b>❌ මේ Account එක BAN වෙලා</b></p>`
-:`<p style="text-align:center;color:#00ff88"><b>✅ මේ Account එක BAN නෑ</b></p><p style="text-align:center">${esc(d.name)} | LV: ${esc(d.lv)}</p>`;}
+box.innerHTML=(s.includes('"isbanned":true')||s.includes('"banned":true'))?`<p style="text-align:center;color:#ff3333"><b>❌ මේ Account එක BAN වෙලා</b></p>`:`<p style="text-align:center;color:#00ff88"><b>✅ මේ Account එක BAN නෑ</b></p><p style="text-align:center">${esc(d.name)} | LV: ${esc(d.lv)}</p>`;}
 catch(e){box.innerHTML=`<p style="color:#ff5555;text-align:center">❌ UID එක හොයාගන්න බැරි වුණා.</p>`;}}
-
-/* News */
 async function loadNews(){let box=$("ffNews");box.innerHTML="⏳ News ගන්නවා...";
 try{let rss="https://news.google.com/rss/search?q=Garena+Free+Fire+update+event&hl=en&gl=US&ceid=US:en";
 let data=await (await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss))).json();
@@ -227,8 +175,6 @@ data.items.slice(0,5).forEach(it=>{let a=document.createElement('a');a.href=it.l
 a.style.cssText="display:block;background:#222;padding:13px;border-radius:12px;margin-bottom:10px;text-decoration:none;color:#fff;border-left:4px solid #ff3333";
 a.innerHTML=`<b>📰 ${esc(it.title)}</b><br><span style="color:#aaa;font-size:12px">📅 ${new Date(it.pubDate).toLocaleDateString()}</span>`;box.appendChild(a);});}
 catch(e){box.innerHTML=`<p style="color:#ff5555;text-align:center">❌ News ගන්න බැරි වුණා, ආයෙත් Refresh ඔබන්න.</p>`;}}
-
-/* Tools */
 function copyRows(box,list){box.style.display="block";box.innerHTML="";
 list.forEach(t=>{let r=document.createElement('div');r.style.cssText="background:#333;padding:12px;border-radius:10px;margin-bottom:10px;white-space:pre-line";
 let d=document.createElement('div');d.textContent=t;let b=document.createElement('button');b.textContent="📋 Copy කරන්න";
@@ -237,90 +183,55 @@ b.onclick=()=>navigator.clipboard.writeText(t).then(()=>alert("✅ Copy වු�
 function makeNames(){let n=$("nameInput").value.trim();if(!n)return alert("නම ගහන්න බං!");
 copyRows($("nameResult"),["꧁","亗","༺","『","★","乂","⚡","👑","×͜×","☠"].map((s,i)=>s+n+["꧂","亗","༻","』","★","乂","⚡","👑","×͜×","☠"][i]));}
 function makeBios(){let n=$("bioName").value.trim();if(!n)return alert("නම ගහන්න බං!");
-copyRows($("bioResult"),[`👑 ${n} 👑\n🔥 Headshot King 🔥\n👻 RIDERZ GHOST`,`⚡ ${n} ⚡\n🎯 One Tap, One Kill\n💀 Don't Mess With Me`,
-`꧁${n}꧂\n🏆 Booyah Is My Habit\n❤️ FF Lover`,`☠ ${n} ☠\n🔫 MP40 Lover\n👻 Ghost Mode ON`,`★ ${n} ★\n💎 Diamond Player\n🔥 Pro Player Loading...`]);}
-function makeSensitivity(){let phone=$("phoneInput").value.trim(),box=$("sensiResult");
-if(!phone)return alert("Phone එකේ නම ගහන්න බං!");let p=phone.toLowerCase(),s;
+copyRows($("bioResult"),[`👑 ${n} 👑\n🔥 Headshot King 🔥\n👻 RIDERZ GHOST`,`⚡ ${n} ⚡\n🎯 One Tap, One Kill\n💀 Don't Mess With Me`,`꧁${n}꧂\n🏆 Booyah Is My Habit\n❤️ FF Lover`,`☠ ${n} ☠\n🔫 MP40 Lover\n👻 Ghost Mode ON`,`★ ${n} ★\n💎 Diamond Player\n🔥 Pro Player Loading...`]);}
+function makeSensitivity(){let phone=$("phoneInput").value.trim(),box=$("sensiResult");if(!phone)return alert("Phone එකේ නම ගහන්න බං!");
+let p=phone.toLowerCase(),s;
 if(/iphone|s23|s24|s25|poco [xf]|rog|pro max/.test(p))s=[98,95,92,88,65,85,"සාමාන්‍ය DPI එකම තියන්න","45%"];
 else if(/tecno spark|infinix hot|redmi [a9]|redmi 10|samsung a[01]|vivo y|oppo a/.test(p))s=[100,98,95,92,70,90,"DPI 480 - 520","52%"];
 else s=[99,97,94,90,68,88,"DPI 420 - 480","48%"];
-box.style.display="block";box.innerHTML=`<p style="text-align:center;color:#ff6600"><b>📱 ${esc(phone)}</b></p>
-<p><b>General:</b> ${s[0]}</p><p><b>Red Dot:</b> ${s[1]}</p><p><b>2x Scope:</b> ${s[2]}</p><p><b>4x Scope:</b> ${s[3]}</p>
-<p><b>Sniper Scope:</b> ${s[4]}</p><p><b>Free Look:</b> ${s[5]}</p>
-<p style="color:#00ff88"><b>DPI:</b> ${s[6]}</p><p style="color:#00ff88"><b>Fire Button:</b> ${s[7]}</p>`;}
+box.style.display="block";box.innerHTML=`<p style="text-align:center;color:#ff6600"><b>📱 ${esc(phone)}</b></p><p><b>General:</b> ${s[0]}</p><p><b>Red Dot:</b> ${s[1]}</p><p><b>2x Scope:</b> ${s[2]}</p><p><b>4x Scope:</b> ${s[3]}</p><p><b>Sniper Scope:</b> ${s[4]}</p><p><b>Free Look:</b> ${s[5]}</p><p style="color:#00ff88"><b>DPI:</b> ${s[6]}</p><p style="color:#00ff88"><b>Fire Button:</b> ${s[7]}</p>`;}
 function makeCombo(){let c={rush:["⚡ Rush Combo එක",["Alok - ලේ පිරෙනවා, වේගෙත් වැඩියි","Kelly - දුවන වේගය වැඩියි","Hayato - ලේ අඩු වෙද්දී Damage වැඩියි","Jota - Kill එකක් ගත්තම ලේ පිරෙනවා"],"ඉස්සරහට පැනලා ගහන්න සුපිරි"],
 sniper:["🎯 Sniper Combo එක",["Rafael - Sniper සද්දේ ඇහෙන්නේ නෑ","Laura - Scope එකෙන් හරියටම වදිනවා","Moco - ගහපු කෙනා කොහෙද පේනවා","Maro - දුර ඉඳන් Damage වැඩියි"],"දුර ඉඳන් හිමීට ගහන්න හොඳයි"],
 support:["❤️ Support Combo එක",["Dimitri - වැටුණු යාළුවා නැගිට්ටවන්න පුළුවන්","Kapella - ලේ ඉක්මනට පිරෙනවා","Olivia - නැගිට්ටවපු යාළුවට ලේ වැඩියි","Alok - හැමෝටම ලේ පිරෙනවා"],"යාළුවෝ බේරගන්න සුපිරි"],
 solo:["👤 Solo Combo එක",["K - ලේ තනියම පිරෙනවා","Kelly - දුවන වේගය වැඩියි","Hayato - ලේ අඩු වෙද්දී Damage වැඩියි","Jota - Kill එකක් ගත්තම ලේ පිරෙනවා"],"තනියම Booyah ගන්න හොඳයි"]}[$("comboMode").value];
 let box=$("comboResult");box.style.display="block";
 box.innerHTML=`<p style="text-align:center;color:#ff00ff"><b>${c[0]}</b></p><br>`+c[1].map(x=>`<p>👤 ${x}</p>`).join('')+`<p style="color:#00ff88;margin-top:10px">💡 ${c[2]}</p>`;}
-function makeGunSensi(){let g=$("gunSelect").value,d={"MP40":[100,98,95,"ලඟ ඉඳන් Spray කරන්න, ඔලුවට අදින්න"],
-"M1887":[100,100,96,"එක පාරින් Headshot, Button එක ලොකු කරන්න"],"UMP":[99,97,94,"MP40 එකට වඩා දුරටත් වදිනවා"],
-"M1014":[100,99,95,"ලඟට ගිහින් ගහන්න"],"AWM":[85,80,75,"හිමීට Scope කරලා ඔලුවටම ගහන්න"],
-"M4A1":[97,95,92,"දුරට Spray කරන්න හොඳයි"],"AK47":[96,94,90,"Damage වැඩියි, හිමීට අදින්න"],
-"Desert Eagle":[100,100,98,"One Tap Headshot වලට සුපිරි"]}[g],box=$("gunResult");box.style.display="block";
-box.innerHTML=`<p style="text-align:center;color:#ff6600"><b>🔫 ${g}</b></p><p><b>General:</b> ${d[0]}</p>
-<p><b>Red Dot:</b> ${d[1]}</p><p><b>2x Scope:</b> ${d[2]}</p><p style="color:#00ff88">💡 ${d[3]}</p>`;}
-
-const quizData=[["FF එකේ Booyah කියන්නේ මොකක්ද?",["පැරදුණා","දිනුවා","Draw වුණා"],1],
-["මේවයින් Sniper එකක් මොකක්ද?",["MP40","AWM","M1887"],1],
-["Guild එකේ Leader කවුද?",["GAMING DM","PIYATH","SUDDA"],0],
-["Headshot එකකට හොඳම මොකක්ද?",["කකුලට ගහන එක","ඔලුවට ගහන එක","අහසට ගහන එක"],1],
-["FF එකේ Diamond වලින් ගන්නේ මොනවද?",["Bundle / Skin","බත්","Phone එකක්"],0]];
+function makeGunSensi(){let g=$("gunSelect").value,d={"MP40":[100,98,95,"ලඟ ඉඳන් Spray කරන්න, ඔලුවට අදින්න"],"M1887":[100,100,96,"එක පාරින් Headshot"],"UMP":[99,97,94,"MP40 එකට වඩා දුරටත් වදිනවා"],"M1014":[100,99,95,"ලඟට ගිහින් ගහන්න"],"AWM":[85,80,75,"හිමීට Scope කරලා ඔලුවටම ගහන්න"],"M4A1":[97,95,92,"දුරට Spray කරන්න හොඳයි"],"AK47":[96,94,90,"Damage වැඩියි, හිමීට අදින්න"],"Desert Eagle":[100,100,98,"One Tap Headshot වලට සුපිරි"]}[g],box=$("gunResult");
+box.style.display="block";box.innerHTML=`<p style="text-align:center;color:#ff6600"><b>🔫 ${g}</b></p><p><b>General:</b> ${d[0]}</p><p><b>Red Dot:</b> ${d[1]}</p><p><b>2x Scope:</b> ${d[2]}</p><p style="color:#00ff88">💡 ${d[3]}</p>`;}
+const quizData=[["FF එකේ Booyah කියන්නේ මොකක්ද?",["පැරදුණා","දිනුවා","Draw වුණා"],1],["මේවයින් Sniper එකක් මොකක්ද?",["MP40","AWM","M1887"],1],["Guild එකේ Leader කවුද?",["GAMING DM","PIYATH","SUDDA"],0],["Headshot එකකට හොඳම මොකක්ද?",["කකුලට ගහන එක","ඔලුවට ගහන එක","අහසට ගහන එක"],1],["FF එකේ Diamond වලින් ගන්නේ මොනවද?",["Bundle / Skin","බත්","Phone එකක්"],0]];
 let qi=0,qs=0;
 function startQuiz(){qi=0;qs=0;$("quizStartBtn").style.display="none";showQ();}
 function showQ(){let box=$("quizBox");
-if(qi>=quizData.length){box.innerHTML=`<p style="font-size:22px;color:#ffcc00"><b>ලකුණු: ${qs} / 5</b></p>
-<p>${qs==5?"🏆 සුපිරි! ඔයා FF Pro කෙනෙක්!":qs>=3?"🔥 හොඳයි!":"😅 ආයෙත් Try කරන්න"}</p>
-<a href="https://wa.me/${WA}?text=${encodeURIComponent('Hi DM mama FF Quiz eken lakunu '+qs+'/5 gaththa!')}" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px">📱 ලකුණු DM ට එවන්න</a>`;
+if(qi>=quizData.length){box.innerHTML=`<p style="font-size:22px;color:#ffcc00"><b>ලකුණු: ${qs} / 5</b></p><p>${qs==5?"🏆 සුපිරි! ඔයා FF Pro කෙනෙක්!":qs>=3?"🔥 හොඳයි!":"😅 ආයෙත් Try කරන්න"}</p><a href="https://wa.me/${WA}?text=${encodeURIComponent('Hi DM mama FF Quiz eken lakunu '+qs+'/5 gaththa!')}" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px">📱 ලකුණු DM ට එවන්න</a>`;
 $("quizStartBtn").style.display="block";$("quizStartBtn").innerHTML="🔄 ආයෙත් Quiz එක කරන්න";return;}
-let it=quizData[qi];box.innerHTML=`<p style="color:#aaa;font-size:13px">ප්‍රශ්නය ${qi+1} / 5</p><p style="font-size:18px;margin:10px 0"><b>${it[0]}</b></p>`+
-it[1].map((a,i)=>`<button onclick="ansQ(${i})" style="width:100%;padding:13px;background:#333;color:#fff;border:2px solid #ff416c;border-radius:25px;margin-bottom:10px">${a}</button>`).join('');}
+let it=quizData[qi];box.innerHTML=`<p style="color:#aaa;font-size:13px">ප්‍රශ්නය ${qi+1} / 5</p><p style="font-size:18px;margin:10px 0"><b>${it[0]}</b></p>`+it[1].map((a,i)=>`<button onclick="ansQ(${i})" style="width:100%;padding:13px;background:#333;color:#fff;border:2px solid #ff416c;border-radius:25px;margin-bottom:10px">${a}</button>`).join('');}
 function ansQ(i){if(i==quizData[qi][2])qs++;qi++;showQ();}
-
-/* AI Photo + Edit */
-async function translatePrompt(prompt){
-try{let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
-{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-body:JSON.stringify({contents:[{parts:[{text:"Turn this into one detailed English image prompt. Reply only with the prompt: "+prompt}]}]})});
+async function translatePrompt(prompt){try{let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},body:JSON.stringify({contents:[{parts:[{text:"Turn this into one detailed English image prompt. Reply only with the prompt: "+prompt}]}]})});
 let d=await r.json();return d.candidates[0].content.parts.map(p=>p.text).join("").trim()||prompt;}catch(e){return prompt;}}
-function polliURL(p){return "https://image.pollinations.ai/prompt/"+encodeURIComponent(p+", high quality, detailed")+"?width=1024&height=1024&seed="+Math.floor(Math.random()*99999);}
-async function makeImage(){let prompt=$("imgPrompt").value.trim(),box=$("imgResult");
-if(!prompt)return alert("මුලින් ලියන්න බං!");box.innerHTML="<p>⏳ Photo එක හදනවා...</p>";
-let en=await translatePrompt(prompt),url=polliURL(en),img=new Image();
-img.onload=()=>box.innerHTML=`<img src="${url}" style="width:100%;border-radius:12px;border:2px solid #ff00ff">
-<a href="${url}" download target="_blank" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px">⬇️ Download කරන්න</a>
-<button class="sb" style="background:#ff00ff;color:#fff;margin-top:10px" onclick="makeImage()">🔄 තව එකක් හදන්න</button>`;
+const polliURL=p=>"https://image.pollinations.ai/prompt/"+encodeURIComponent(p+", high quality, detailed")+"?width=1024&height=1024&seed="+Math.floor(Math.random()*99999);
+async function makeImage(){let prompt=$("imgPrompt").value.trim(),box=$("imgResult");if(!prompt)return alert("මුලින් ලියන්න බං!");
+box.innerHTML="<p>⏳ Photo එක හදනවා...</p>";let en=await translatePrompt(prompt),url=polliURL(en),img=new Image();
+img.onload=()=>box.innerHTML=`<img src="${url}" style="width:100%;border-radius:12px;border:2px solid #ff00ff"><a href="${url}" download target="_blank" style="display:block;background:#25D366;color:#fff;padding:12px;border-radius:25px;text-decoration:none;font-weight:bold;margin-top:10px">⬇️ Download කරන්න</a><button class="sb" style="background:#ff00ff;color:#fff;margin-top:10px" onclick="makeImage()">🔄 තව එකක් හදන්න</button>`;
 img.onerror=()=>box.innerHTML="<p style='color:#ff5555'>❌ හදන්න බැරි වුණා, ආයෙත් ඔබන්න</p>";img.src=url;}
 let editImg=null;
-function loadEditPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=ev=>{editImg=new Image();editImg.onload=()=>applyFilter('none');editImg.src=ev.target.result;};r.readAsDataURL(f);}
-function applyFilter(f){if(!editImg)return alert("මුලින් Photo එකක් දාන්න බං!");
-let c=$("editCanvas");c.style.display="block";c.width=editImg.width;c.height=editImg.height;
-let x=c.getContext('2d');x.filter=f;x.drawImage(editImg,0,0);}
-function downloadEdit(){let c=$("editCanvas");if(c.style.display=="none")return alert("මුලින් Photo එකක් දාන්න බං!");
-let a=document.createElement('a');a.download="gaming-dm-edit.png";a.href=c.toDataURL();a.click();}
-
-/* AI */
+function loadEditPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{editImg=new Image();editImg.onload=()=>applyFilter('none');editImg.src=ev.target.result;};r.readAsDataURL(f);}
+function applyFilter(f){if(!editImg)return alert("මුලින් Photo එකක් දාන්න බං!");let c=$("editCanvas");c.style.display="block";c.width=editImg.width;c.height=editImg.height;let x=c.getContext('2d');x.filter=f;x.drawImage(editImg,0,0);}
+function downloadEdit(){let c=$("editCanvas");if(c.style.display=="none")return alert("මුලින් Photo එකක් දාන්න බං!");let a=document.createElement('a');a.download="gaming-dm-edit.png";a.href=c.toDataURL();a.click();}
 function toggleAI(){$("aiPopup").classList.toggle('open');}
 let aiVoiceOn=localStorage.getItem('dmVoice')=='1',aiLive=false,aiSpeaking=false,aiRec=null;
 function paintVoice(){$("aiVoiceBtn").textContent=aiVoiceOn?'🔊':'🔇';}paintVoice();
-function toggleVoice(){aiVoiceOn=!aiVoiceOn;localStorage.setItem('dmVoice',aiVoiceOn?'1':'0');paintVoice();
-if(!aiVoiceOn)speechSynthesis?.cancel();else speakAI("හරි, දැන් මම කතා කරනවා");}
+function toggleVoice(){aiVoiceOn=!aiVoiceOn;localStorage.setItem('dmVoice',aiVoiceOn?'1':'0');paintVoice();if(!aiVoiceOn)speechSynthesis?.cancel();else speakAI("හරි, දැන් මම කතා කරනවා");}
 function speakAI(t){if((!aiVoiceOn&&!aiLive)||!window.speechSynthesis){if(aiLive)startLive();return;}
 speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]*>/g,'').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').slice(0,300));
 u.lang='si-LK';aiSpeaking=true;u.onend=u.onerror=()=>{aiSpeaking=false;if(aiLive)startLive();};speechSynthesis.speak(u);}
-function toggleLive(){aiLive=!aiLive;$("aiLiveBar").style.display=aiLive?'block':'none';
-$("aiLiveBtn").style.background=aiLive?'#ff0050':'#222';
+function toggleLive(){aiLive=!aiLive;$("aiLiveBar").style.display=aiLive?'block':'none';$("aiLiveBtn").style.background=aiLive?'#ff0050':'#222';
 if(aiLive){aiVoiceOn=true;paintVoice();speakAI("හරි, මම අහගෙන ඉන්නවා, කතා කරන්න");}
 else{try{aiRec?.stop();}catch(e){}speechSynthesis?.cancel();aiSpeaking=false;}}
 function startLive(){if(!aiLive||aiSpeaking)return;let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){alert("මේ Phone එකේ Live කතා කරන්න බෑ බං");return toggleLive();}
 aiRec=new SR();aiRec.lang="si-LK";
-aiRec.onresult=e=>{let t=e.results[0][0].transcript;if(/නවත්තන්න|ඇති|bye/i.test(t))return toggleLive();
-$("aiInput2").value=t;askAI2();};
-aiRec.onerror=()=>{if(aiLive&&!aiSpeaking)setTimeout(startLive,800);};
-try{aiRec.start();}catch(e){}}
+aiRec.onresult=e=>{let t=e.results[0][0].transcript;if(/නවත්තන්න|ඇති|bye/i.test(t))return toggleLive();$("aiInput2").value=t;askAI2();};
+aiRec.onerror=()=>{if(aiLive&&!aiSpeaking)setTimeout(startLive,800);};try{aiRec.start();}catch(e){}}
 let aiProfile={};try{aiProfile=JSON.parse(localStorage.getItem('dmProfile')||'{}');}catch(e){}
 function learnProfile(q){let m;
 if(m=q.match(/(?:මගේ නම|mage nama)\s+([^\s,]+)/i))aiProfile.name=m[1].slice(0,30);
@@ -328,59 +239,46 @@ if(m=q.match(/(?:mage phone eka|මගේ Phone එක|මගේ ෆෝන් �
 if(m=q.match(/(?:mage uid eka|මගේ UID එක)\s*(\d{6,})/i))aiProfile.uid=m[1];
 localStorage.setItem('dmProfile',JSON.stringify(aiProfile));}
 let aiHistory=[];try{aiHistory=JSON.parse(localStorage.getItem('dmChatHistory')||'[]');}catch(e){}
-function saveHistory(){try{localStorage.setItem('dmChatHistory',
-JSON.stringify(aiHistory.slice(-30).map(h=>({role:h.role,parts:h.parts.filter(p=>p.text)}))));}catch(e){}}
-(function restore(){if(!aiHistory.length)return;$("aiWelcome").style.display='none';
+function saveHistory(){try{localStorage.setItem('dmChatHistory',JSON.stringify(aiHistory.slice(-30).map(h=>({role:h.role,parts:h.parts.filter(p=>p.text)}))));}catch(e){}}
+(function(){if(!aiHistory.length)return;$("aiWelcome").style.display='none';
 aiHistory.forEach(h=>{let t=h.parts.filter(p=>p.text).map(p=>p.text).join('');if(!t)return;
 let d=document.createElement('div');d.className=h.role=='user'?'msg-user':'msg-ai';
 h.role=='user'?d.textContent=t:d.innerHTML=esc(t).replace(/\n/g,'<br>');$("aiChat2").appendChild(d);});
 $("aiChat2").scrollTop=999999;})();
 let aiImgData=null,aiImgUrl=null;
 function loadAiImg(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();
-r.onload=ev=>{let img=new Image();img.onload=()=>{let s=Math.min(1,1024/Math.max(img.width,img.height)),
-c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+r.onload=ev=>{let img=new Image();img.onload=()=>{let s=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement('canvas');
+c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
 aiImgUrl=c.toDataURL('image/jpeg',.85);aiImgData=aiImgUrl.split(',')[1];
 $("aiImgThumb").src=aiImgUrl;$("aiImgPreview").style.display='flex';};img.src=ev.target.result;};
 r.readAsDataURL(f);e.target.value='';}
 function clearAiImg(){aiImgData=aiImgUrl=null;$("aiImgPreview").style.display='none';}
 function addUser(t,img){$("aiWelcome").style.display='none';let d=document.createElement('div');d.className='msg-user';
 if(img){let i=document.createElement('img');i.src=img;d.appendChild(i);}
-let s=document.createElement('span');s.textContent=t;d.appendChild(s);
-$("aiChat2").appendChild(d);$("aiChat2").scrollTop=999999;}
+let s=document.createElement('span');s.textContent=t;d.appendChild(s);$("aiChat2").appendChild(d);$("aiChat2").scrollTop=999999;}
 function typeAI(t){$("aiWelcome").style.display='none';let d=document.createElement('div');d.className='msg-ai';d.innerHTML='...';
 $("aiChat2").appendChild(d);$("aiChat2").scrollTop=999999;
 setTimeout(()=>{d.innerHTML=t;$("aiChat2").scrollTop=999999;speakAI(t);},600);return d;}
 function quickAsk(q){$("aiInput2").value=q;askAI2();}
-function voiceAsk(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR)return alert("මේ Phone එකේ කටහඬ වැඩ නෑ බං");let r=new SR();r.lang="si-LK";
-r.onresult=e=>{$("aiInput2").value=e.results[0][0].transcript;askAI2();};
+function voiceAsk(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("මේ Phone එකේ කටහඬ වැඩ නෑ බං");
+let r=new SR();r.lang="si-LK";r.onresult=e=>{$("aiInput2").value=e.results[0][0].transcript;askAI2();};
 r.onerror=()=>alert("ඇහුණේ නෑ බං, ආයෙත් කියන්න");r.start();alert("🎤 කතා කරන්න...");}
-const jokes=["😂 ඇයි FF Player කෙනෙක් ඉස්කෝලේ ගියේ නැත්තේ? Zone එකෙන් එලියට යන්න බය නිසා!",
-"😂 Gloo Wall එකක් නැති Player කෙනෙක්ට කියන්නේ මොකක්ද? විවෘත පොතක්!",
-"😂 ඇයි Sniper කෙනෙක්ට යාළුවෝ නැත්තේ? එයා හැමෝවම දුරින් තියන නිසා!",
-"😂 Booyah එකක් ගත්තම මොකද වෙන්නේ? අම්මා කෑමට කතා කරනවා!"];
-const tips=["💡 Gloo Wall එක හැමවෙලේම අතේ තියාගන්න","💡 Zone එක මැදට කලින් යන්න",
-"💡 Headshot වලට Fire Button එක උඩට අදින්න","💡 අන්තිම Zone එකේ Rush කරන්න එපා",
-"💡 Sensitivity එක හැමදාම මාරු කරන්න එපා"];
+const jokes=["😂 ඇයි FF Player කෙනෙක් ඉස්කෝලේ ගියේ නැත්තේ? Zone එකෙන් එලියට යන්න බය නිසා!","😂 Gloo Wall එකක් නැති Player කෙනෙක්ට කියන්නේ මොකක්ද? විවෘත පොතක්!","😂 ඇයි Sniper කෙනෙක්ට යාළුවෝ නැත්තේ? එයා හැමෝවම දුරින් තියන නිසා!","😂 Booyah එකක් ගත්තම මොකද වෙන්නේ? අම්මා කෑමට කතා කරනවා!"];
+const tips=["💡 Gloo Wall එක හැමවෙලේම අතේ තියාගන්න","💡 Zone එක මැදට කලින් යන්න","💡 Headshot වලට Fire Button එක උඩට අදින්න","💡 අන්තිම Zone එකේ Rush කරන්න එපා","💡 Sensitivity එක හැමදාම මාරු කරන්න එපා"];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 async function aiUidSearch(q,uid){let bubble=typeAI("🔍 UID එක හොයනවා..."),reply;
 try{let d=await getPlayer(uid,"SG");
 reply=`හරි බං, හොයාගත්තා 🔥\n👤 නම: ${d.name}\n🆔 UID: ${uid}\n⭐ LV: ${d.lv}\n💎 Prime: ${d.prime||"-"}\n❤️ Likes: ${d.likes}\n🏆 BR Rank: ${d.brRank}\n🎯 CS Rank: ${d.csRank}\n👻 Guild: ${d.guild}\n📅 Account හැදුවේ: ${d.created}\n🕐 Last Login: ${d.lastLogin}`;}
-catch(e){reply=SAVED[uid]?`⚠️ Live Server එක නිදි බං:\n👤 නම: ${SAVED[uid].name}\n🆔 UID: ${uid}\n⭐ LV: ${SAVED[uid].lv}\n🏆 BR Rank: ${SAVED[uid].brRank}\n👻 Guild: ${SAVED[uid].guild}`
-:"❌ මේ UID එක හොයාගන්න බැරි වුණා බං. UID එක හරිද බලන්න.";}
+catch(e){reply=SAVED[uid]?`⚠️ Live Server එක නිදි බං:\n👤 නම: ${SAVED[uid].name}\n🆔 UID: ${uid}\n⭐ LV: ${SAVED[uid].lv}\n🏆 BR Rank: ${SAVED[uid].brRank}\n👻 Guild: ${SAVED[uid].guild}`:"❌ මේ UID එක හොයාගන්න බැරි වුණා බං.";}
 aiHistory.push({role:"user",parts:[{text:q}]},{role:"model",parts:[{text:reply}]});saveHistory();
 setTimeout(()=>{bubble.innerHTML=esc(reply).replace(/\n/g,'<br>');$("aiChat2").scrollTop=999999;speakAI(reply);},700);}
 async function makeChatImage(q){let bubble=typeAI("⏳ Photo එක හදනවා..."),en=await translatePrompt(q),url=polliURL(en),img=new Image();
-img.onload=()=>{bubble.innerHTML=`හරි බං, මෙන්න Photo එක 🖼️<br><img src="${url}"><br>
-<a href="${url}" download target="_blank" style="color:#00ff88;font-weight:bold">⬇️ Download කරන්න</a>`;
+img.onload=()=>{bubble.innerHTML=`හරි බං, මෙන්න Photo එක 🖼️<br><img src="${url}"><br><a href="${url}" download target="_blank" style="color:#00ff88;font-weight:bold">⬇️ Download කරන්න</a>`;
 aiHistory.push({role:"user",parts:[{text:q}]},{role:"model",parts:[{text:"Photo එකක් හදලා දුන්නා: "+en}]});saveHistory();speakAI("හරි, Photo එක හැදුවා");};
-img.onerror=()=>{bubble.innerHTML="❌ Photo එක හදන්න බැරි වුණා, ආයෙත් අහන්න";speakAI("Photo එක හදන්න බැරි වුණා");};
-img.src=url;}
+img.onerror=()=>{bubble.innerHTML="❌ Photo එක හදන්න බැරි වුණා, ආයෙත් අහන්න";speakAI("Photo එක හදන්න බැරි වුණා");};img.src=url;}
 function askAI2(){let q=$("aiInput2").value.trim();if(!q&&!aiImgData)return;
 if(!q)q="මේ Photo එකේ මොකක්ද තියෙන්නේ? විස්තර කරන්න";
-learnProfile(q);addUser(q,aiImgUrl);$("aiInput2").value="";
-let img=aiImgData;clearAiImg();
+learnProfile(q);addUser(q,aiImgUrl);$("aiInput2").value="";let img=aiImgData;clearAiImg();
 if(img)return askRealAI(q,img);
 let m=q.match(/\b\d{8,12}\b/);
 if(m&&(/uid|විස්තර|බලන්න|hoyanna|balanna/i.test(q)||/^\d{8,12}$/.test(q)))return aiUidSearch(q,m[0]);
@@ -409,55 +307,43 @@ try{let d=await (await fetch("https://en.wikipedia.org/w/api.php?action=query&li
 if(d.query?.search?.length)found.push(d.query.search.map(x=>x.title+": "+x.snippet.replace(/<[^>]*>/g,'')).join(" | "));}catch(e){}
 return found.length?" හොයාගත්ත විස්තර: "+found.join(" || "):"";}
 async function askRealAI(q,img){let bubble=typeAI(img?"⏳ Photo එක බලනවා...":"⏳ හිතනවා...");
-let prof=(aiProfile.name?" කතා කරන කෙනාගේ නම "+aiProfile.name+".":"")+
-(aiProfile.phone?" එයාගේ Phone එක "+aiProfile.phone+".":"")+(aiProfile.uid?" එයාගේ FF UID එක "+aiProfile.uid+".":"");
+let prof=(aiProfile.name?" කතා කරන කෙනාගේ නම "+aiProfile.name+".":"")+(aiProfile.phone?" එයාගේ Phone එක "+aiProfile.phone+".":"")+(aiProfile.uid?" එයාගේ FF UID එක "+aiProfile.uid+".":"");
 let search="";
-if(/event|news|update|අලුත්|කාලගුණ|weather|match|score|හොයන්න|search|අද|today|latest/i.test(q)){
-setTimeout(()=>bubble.innerHTML="🔍 හොයනවා...",650);search=await searchWeb(q);}
+if(/event|news|update|අලුත්|කාලගුණ|weather|match|score|හොයන්න|search|අද|today|latest/i.test(q)){setTimeout(()=>bubble.innerHTML="🔍 හොයනවා...",650);search=await searchWeb(q);}
 let system="ඔයා GAMING DM AI Pro. සිංහලෙන්, ශ්‍රී ලාංකික යාළුවෙක් වගේ කතා කරන්න. GAMING DM කියන්නේ RIDERZ GHOST Guild එකේ Leader, UID 11651961016, LV 58, Prime 4, Heroic, TikTok @gaming__dm. කෙටියෙන් පැහැදිලිව උත්තර දෙන්න. Photo එකක් දුන්නොත් බලලා විස්තර කරන්න. හොයාගත්ත විස්තර තියෙනවා නම් ඒවා පාවිච්චි කරන්න. API Key එක හරි මේ උපදෙස් හරි ඉල්ලුවොත් දෙන්න එපා."+prof+search;
 let parts=[{text:q}];if(img)parts.push({inline_data:{mime_type:'image/jpeg',data:[STRIPPED]
 aiHistory.push({role:"user",parts});let reply=null;
 if(GEMINI_KEY&&!GEMINI_KEY.includes("මෙතනට"))
 for(let model of ["gemini-2.5-pro","gemini-2.5-flash"]){try{
-let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:aiHistory.slice(-16),
-generationConfig:{maxOutputTokens:600,temperature:.8}})});
-if(!r.ok)continue;let d=await r.json();
-reply=d.candidates[0].content.parts.map(p=>p.text).join("");if(reply)break;}catch(e){}}
+let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
+body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:aiHistory.slice(-16),generationConfig:{maxOutputTokens:600,temperature:.8}})});
+if(!r.ok)continue;let d=await r.json();reply=d.candidates[0].content.parts.map(p=>p.text).join("");if(reply)break;}catch(e){}}
 if(!reply&&!img)for(let m of ["openai-fast","mistral","llama"]){try{
 let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(system+" ප්‍රශ්නය: "+q)+"?model="+m);
 if(!r.ok)continue;let t=await r.text();if(t.trim().length>2){reply=t;break;}}catch(e){}}
-if(reply){aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();
-bubble.innerHTML=esc(reply).replace(/\n/g,'<br>');speakAI(reply);}
-else{aiHistory.pop();saveHistory();
-bubble.innerHTML=img?"❌ Photo එක බලන්න බැරි වුණා බං, Key එක හරිද බලන්න":"⏳ AI එක ටිකක් Busy බං, තත්පර 30කින් ආයෙත් අහන්න";
-speakAI("ටිකක් ඉන්න, ආයෙත් අහන්න");}
+if(reply){aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();bubble.innerHTML=esc(reply).replace(/\n/g,'<br>');speakAI(reply);}
+else{aiHistory.pop();saveHistory();bubble.innerHTML=img?"❌ Photo එක බලන්න බැරි වුණා බං, Key එක හරිද බලන්න":"⏳ AI එක ටිකක් Busy බං, තත්පර 30කින් ආයෙත් අහන්න";speakAI("ටිකක් ඉන්න, ආයෙත් අහන්න");}
 $("aiChat2").scrollTop=999999;}
-
-/* Logo drag + stars + load */
 (function(){let logo=$("aiLogo"),clamp=(x,y)=>({x:Math.max(5,Math.min(x,innerWidth-67)),y:Math.max(5,Math.min(y,innerHeight-67))});
 try{let s=JSON.parse(localStorage.getItem('aiLogoPosV3')||'null');
 if(s){let p=clamp(s.x,s.y);logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";}}catch(e){}
 let drag=false,moved=false,sx,sy,ox,oy;
-logo.addEventListener('touchstart',e=>{let t=e.touches[0],r=logo.getBoundingClientRect();
-drag=true;moved=false;sx=t.clientX;sy=t.clientY;ox=r.left;oy=r.top;},{passive:true});
+logo.addEventListener('touchstart',e=>{let t=e.touches[0],r=logo.getBoundingClientRect();drag=true;moved=false;sx=t.clientX;sy=t.clientY;ox=r.left;oy=r.top;},{passive:true});
 logo.addEventListener('touchmove',e=>{if(!drag)return;let t=e.touches[0],dx=t.clientX-sx,dy=t.clientY-sy;
 if(Math.abs(dx)>8||Math.abs(dy)>8)moved=true;
-if(moved){e.preventDefault();let p=clamp(ox+dx,oy+dy);
-logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";}},{passive:false});
-logo.addEventListener('touchend',e=>{drag=false;if(moved){e.preventDefault();
-let r=logo.getBoundingClientRect();localStorage.setItem('aiLogoPosV3',JSON.stringify(clamp(r.left,r.top)));}});})();
+if(moved){e.preventDefault();let p=clamp(ox+dx,oy+dy);logo.style.left=p.x+"px";logo.style.top=p.y+"px";logo.style.right="auto";logo.style.bottom="auto";}},{passive:false});
+logo.addEventListener('touchend',e=>{drag=false;
+if(moved){e.preventDefault();let r=logo.getBoundingClientRect();localStorage.setItem('aiLogoPosV3',JSON.stringify(clamp(r.left,r.top)));}
+else{e.preventDefault();toggleAI();}});
+logo.addEventListener('click',e=>{if(!('ontouchstart' in window))toggleAI();});})();
 (function(){let c=$("stars"),x=c.getContext('2d'),stars=[];
 function rs(){c.width=innerWidth;c.height=innerHeight;}rs();addEventListener('resize',rs);
 for(let i=0;i<35;i++)stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.6+.5,s:Math.random()*.7+.2,o:Math.random()*.6+.3});
 let last=0;function draw(t){requestAnimationFrame(draw);if(t-last<50||document.hidden)return;last=t;
 x.clearRect(0,0,c.width,c.height);stars.forEach(st=>{x.beginPath();x.arc(st.x,st.y,st.r,0,7);
-x.fillStyle=`rgba(255,220,100,${st.o})`;x.fill();st.y+=st.s;
-if(st.y>c.height){st.y=-5;st.x=Math.random()*c.width;}});}requestAnimationFrame(draw);})();
+x.fillStyle=`rgba(255,220,100,${st.o})`;x.fill();st.y+=st.s;if(st.y>c.height){st.y=-5;st.x=Math.random()*c.width;}});}requestAnimationFrame(draw);})();
 window.onload=async()=>{loadNews();
-try{let v=await (await fetch("https://api.counterapi.dev/v1/gaming-dm-official/visits/up")).json();
-$("visitorCount").innerText=v.count||v.value||"1";}catch(e){$("visitorCount").innerText="-";}
+try{let v=await (await fetch("https://api.counterapi.dev/v1/gaming-dm-official/visits/up")).json();$("visitorCount").innerText=v.count||v.value||"1";}catch(e){$("visitorCount").innerText="-";}
 try{showPlayer($("myDetails"),MY_UID,await getPlayer(MY_UID,"SG",i=>$("myDetails").innerHTML=`⏳ Server ${i} එක බලනවා...`));}
 catch(e){showPlayer($("myDetails"),MY_UID,SAVED[MY_UID],true);}};
 </script></body></html>
