@@ -108,7 +108,7 @@ textarea{height:90px}.sb{width:100%;padding:12px;background:#00ff88;border:none;
 <p style="color:#aaa">👁️ Web එකට ආපු ගාණ: <b id="visitorCount" style="color:#00ff88">...</b></p>
 <p style="color:#aaa;margin-top:10px">© GAMING DM Official</p>
 <div id="aiPopup"><div class="ai-head"><b>DM AI Pro</b><span>
-<button id="aiLiveBtn" onclick="toggleLive()">📞</button><button id="aiVoiceBtn" onclick="toggleVoice()">🔇</button>
+<button onclick="clearChat()">🗑️</button><button id="aiLiveBtn" onclick="toggleLive()">📞</button><button id="aiVoiceBtn" onclick="toggleVoice()">🔇</button>
 <button onclick="toggleAI()">✕</button></span></div>
 <div id="aiWelcome"><img src="../ai-photo.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:30px auto 14px;border:3px solid #00c6ff">
 <p style="text-align:center;font-size:27px;font-weight:bold">Hi, මම DM AI 👋</p>
@@ -277,6 +277,8 @@ let s=document.createElement('span');s.textContent=t;d.appendChild(s);$("aiChat2
 function typeAI(t){$("aiWelcome").style.display='none';let d=document.createElement('div');d.className='msg-ai';d.innerHTML='...';
 $("aiChat2").appendChild(d);$("aiChat2").scrollTop=999999;
 setTimeout(()=>{d.innerHTML=t;$("aiChat2").scrollTop=999999;speakAI(t);},600);return d;}
+function clearChat(){if(!confirm("Chat eka okkoma makannada bn?"))return;
+aiHistory=[];saveHistory();$("aiChat2").innerHTML="";$("aiWelcome").style.display='block';}
 function quickAsk(q){$("aiInput2").value=q;askAI2();}
 function voiceAsk(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("මේ Phone එකේ කටහඬ වැඩ නෑ බං");
 let r=new SR();r.lang="si-LK";r.onresult=e=>{$("aiInput2").value=e.results[0][0].transcript;askAI2();};
@@ -357,9 +359,9 @@ let parts=[{text:q}];
 if(photoData){let inline={mime_type:'image/jpeg'};inline.data=photoData;parts.push({inline_data:inline});}
 aiHistory.push({role:"user",parts});let reply=null;
 if(GEMINI_KEY&&!GEMINI_KEY.includes("මෙතනට"))
-for(let model of ["gemini-flash-latest","gemini-2.5-flash","gemini-2.0-flash"])
+for(let model of ["gemini-pro-latest","gemini-2.5-pro","gemini-flash-latest","gemini-2.5-flash"]){try{
 let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY},
-body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:aiHistory.slice(-16),generationConfig:{maxOutputTokens:600,temperature:.8}})});
+body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:aiHistory.slice(-16),generationConfig:{maxOutputTokens:1000,temperature:.8}})});
 if(!r.ok)continue;let d=await r.json();reply=d.candidates[0].content.parts.map(p=>p.text).join("");if(reply)break;}catch(e){}}
 if(!reply&&!photoData)for(let m of ["openai-fast","mistral","llama"]){try{
 let r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(system+" ප්‍රශ්නය: "+q)+"?model="+m);
