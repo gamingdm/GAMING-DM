@@ -154,8 +154,8 @@ v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||2)/2);};
 v.onseeked=()=>{let c=document.createElement("canvas"),s=Math.min(1,1024/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*s;c.height=v.videoHeight*s;c.getContext("2d").drawImage(v,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85).split(",")[1]);};}
 else{let img=new Image(),r=new FileReader();r.onload=()=>{img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,1024/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85).split(",")[1]);};img.src=r.result;};r.readAsDataURL(f);}});
 let prompt="You are checking if this image (or video frame) is AI-generated or real. Look very carefully at: hands and fingers, eyes, teeth, ears, hair edges, skin texture, text and logos, background objects, shadows and lighting, reflections. Do NOT guess wildly. If the evidence is weak or mixed, say you are not sure. Answer in Sinhala script, short and clear, exactly like this:\nපළවෙනි පේළිය: 🤖 මේක AI එකක් / 📸 මේක ඇත්ත Photo එකක් / 🤔 හරියටම කියන්න බෑ\nදෙවෙනි පේළිය: Sure ගාණ: XX%\nඊට පස්සේ හේතු 2-3ක්, එකක් එක පේළියේ, • දාලා. User ට තේරෙන සරල වචන වලින් කියන්න. 100% කියන්න එපා, වැඩිම 95%යි.",err="";
-for(let model of ["gemini-2.5-flash","gemini-2.0-flash"]){try{
-let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=`+GEMINI_KEY,{method:"POST",headers:{"Content-Type":"application/json"},
+for(let model of ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"]){try{
+let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY.trim()},
 body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:"image/jpeg",data}}]}],generationConfig:{temperature:.2,maxOutputTokens:500}})});
 if(!r.ok){err=r.status;continue;}let d=await r.json(),t=d.candidates[0].content.parts.map(p=>p.text).join("").trim();if(!t)continue;
 stopLoading();box.innerHTML=esc(t).replace(/\n/g,"<br>")+`<p style="color:#aaa;font-size:12px;margin-top:10px">⚠️ මේක 100% හරිම නෙවෙයි බං, සමහර AI Photo ඇත්ත වගේම තියනවා</p>`;return;}catch(ex){err=ex.message;}}
@@ -352,8 +352,8 @@ let parts=[{text:q}];
 if(photoData){let inline={mime_type:'image/jpeg'};inline.data=photoData;parts.push({inline_data:inline});}
 aiHistory.push({role:"user",parts});let reply=null;
 if(GEMINI_KEY&&!GEMINI_KEY.includes("මෙතනට"))
-for(let model of ["gemini-2.5-flash","gemini-2.0-flash"]){try{
-let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=`+GEMINI_KEY,{method:"POST",headers:{"Content-Type":"application/json"},
+for(let model of ["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"]){try{
+let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY.trim()},
 body:JSON.stringify({system_instruction:{parts:[{text:system}]},contents:aiHistory.slice(-16),generationConfig:{maxOutputTokens:1200,temperature:.8}})});
 if(!r.ok)continue;let d=await r.json();reply=d.candidates[0].content.parts.map(p=>p.text).join("");if(reply)break;}catch(e){}}
 if(!reply&&!photoData&&GROQ_KEY&&!GROQ_KEY.includes("මෙතනට"))for(let model of ["llama-3.3-70b-versatile","llama-3.1-8b-instant"]){try{
