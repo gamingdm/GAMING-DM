@@ -13,9 +13,12 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 .sb{width:100%;padding:12px;background:#00ff88;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-bottom:10px;position:relative;z-index:5;touch-action:manipulation}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:12px;border:2px solid #ffcc00}
 #big{display:none;position:fixed;inset:0;background:#000f;z-index:998;padding:20px}#big img{width:100%;max-height:85%;object-fit:contain;margin-top:30px}
-.load{text-align:center;padding:18px 5px}.spin{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;border:6px solid #333;border-top-color:#00ff88;border-right-color:#ffcc00;border-bottom-color:#ff00ff;animation:sp .8s linear infinite}
-.loadtxt{font-weight:bold;color:#00ff88}.barwrap{height:10px;background:#222;border-radius:10px;overflow:hidden;margin:14px 0 8px}
-.barfill{height:100%;width:40%;border-radius:10px;background:linear-gradient(90deg,#00ff88,#ffcc00,#ff00ff);animation:slide 1.2s ease-in-out infinite}@keyframes slide{0%{margin-left:-40%}100%{margin-left:100%}}
+.dots{display:inline-flex;gap:5px;padding:10px 2px}.dots i{width:9px;height:9px;border-radius:50%;background:#aaa;animation:dot 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+.skel{padding:6px 2px}.skel i{display:block;height:14px;border-radius:8px;margin:12px 0;background:linear-gradient(90deg,#222 25%,#3a3a4d 50%,#222 75%);background-size:200% 100%;animation:shim 1.2s infinite}
+.skel i:nth-child(1){width:45%}.skel i:nth-child(2){width:90%}.skel i:nth-child(3){width:75%}.skel i:nth-child(4){width:85%}.skel i:nth-child(5){width:60%}
+@keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
 #aiPopup{position:fixed;bottom:0;right:0;width:100%;max-width:430px;height:100dvh;background:#111118;padding:18px 16px 14px;z-index:9999;display:none;flex-direction:column;text-align:left;overflow:hidden}
 #aiPopup.open{display:flex}.ai-head{display:flex;justify-content:space-between;align-items:center}.ai-head button{background:#222;color:#fff;border:none;width:36px;height:36px;border-radius:50%;margin-left:6px}
 #aiWelcome{overflow-y:auto}#aiChat2{flex:1;overflow-y:auto;font-size:15px;line-height:1.5}.msg-ai{padding:8px 2px;margin-bottom:8px}
@@ -25,12 +28,12 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 .bar{display:flex;align-items:center;gap:4px;background:#22222f;border:1px solid #38384a;border-radius:32px;padding:6px 6px 6px 10px}
 #aiInput2{flex:1;background:transparent;border:none;color:#fff;text-align:left;margin:0;outline:none;min-width:0}
 .rnd{width:42px;height:42px;flex:0 0 42px;border:none;border-radius:50%;font-size:19px;background:transparent;color:#fff}.send{background:linear-gradient(135deg,#37c8ff,#8a5cff)}
-#aiLogo{position:fixed;bottom:38px;right:15px;width:62px;height:62px;border-radius:50%;border:3px solid #00c6ff;background:#fff url('../ai-photo.jpg') center/cover;z-index:1001;box-shadow:0 0 22px #00c6ffcc;touch-action:none;padding:0}
+#aiLogo{position:fixed;bottom:38px;right:15px;width:62px;height:62px;border-radius:50%;border:3px solid #00c6ff;background:#fff url('ai-photo.jpg') center/cover;z-index:1001;box-shadow:0 0 22px #00c6ffcc;touch-action:none;padding:0}
 #aiLogo::after{content:"DM AI";position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:20px;white-space:nowrap}
 #aiLogo video{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}</style></head><body>
 <div id="nav"></div><div id="big" onclick="this.style.display='none'"><img id="bigImg"><p>❌ වහන්න මෙතන ඔබන්න</p></div>
 <div class="banner"><div style="font-size:28px">🔥 👻 🔥</div><h2>GAMING DM</h2><p><b>RIDERZ GHOST • OFFICIAL WEB</b></p></div>
-<div class="card" id="home"><div class="pw"><img src="../photo.jpg" onerror="this.src='../ai-photo.jpg'"></div><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p><div id="myDetails"></div>
+<div class="card" id="home"><div class="pw"><img src="photo.jpg" onerror="this.src='ai-photo.jpg'"></div><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p><div id="myDetails"></div>
 <button class="btn" id="copyBtn" style="background:#ffcc00;color:#000" onclick="copyUID()">📋 මගේ UID එක Copy කරන්න</button>
 <a class="btn" style="background:#25D366" href="https://wa.me/94775581666?text=Hi%20DM%20join%20wenna%20kamathi">📱 WhatsApp එකෙන් JOIN වෙන්න</a>
 <a class="btn" style="background:#000;border:2px solid #ff0050" target="_blank" href="https://www.tiktok.com/@gaming__dm">🎵 TikTok Follow කරන්න</a>
@@ -60,21 +63,25 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 <div class="box" id="comment" style="border-color:#ff00ff"><h2 style="color:#ff00ff">💬 අදහස දාන්න</h2><input id="commentName" placeholder="නම"><textarea id="commentText" placeholder="අදහස"></textarea><button class="sb" style="background:#25D366;color:#fff" onclick="sendComment()">📱 WhatsApp එවන්න</button></div>
 <p style="color:#aaa">👁️ ආපු ගාණ: <b id="visitorCount">...</b></p><p style="color:#aaa">© GAMING DM Official</p>
 <div id="aiPopup"><div class="ai-head"><b>DM AI Pro</b><span><button onclick="clearChat()">🗑️</button><button id="aiVoiceBtn" onclick="toggleVoice()">🔇</button><button onclick="toggleAI()">✕</button></span></div>
-<div id="aiWelcome"><img src="../ai-photo.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:30px auto 14px;border:3px solid #00c6ff">
+<div id="aiWelcome"><img src="ai-photo.jpg" style="width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:30px auto 14px;border:3px solid #00c6ff">
 <p style="text-align:center;font-size:27px;font-weight:bold">Hi, මම DM AI 👋</p><p style="text-align:center;color:#aaa">අද මොකක්ද කරගන්න ඕන?</p>
 <div class="sug"><button onclick="quickAsk('අද Free Fire අලුත්ම Event එක මොකක්ද?')">📰 FF Event</button><button onclick="quickAsk('නිල් බයික් එකක Photo එකක් හදන්න')">🖼️ Photo හදන්න</button>
 <button onclick="document.getElementById('aiImgFile').click()">🎬 Photo වීඩියෝ කරන්න</button><button onclick="quickAsk('Mokadda karanne')">💬 Mokadda karanne</button></div></div>
 <div id="aiChat2"></div><div id="aiImgPreview"><img id="aiImgThumb"><span style="flex:1;font-size:13px;color:#aaa">Photo ලෑස්තියි, වීඩියෝ / cartoon කියන්න</span><button onclick="clearAiImg()">✕</button></div>
 <div class="bar"><button class="rnd" onclick="document.getElementById('aiImgFile').click()">📷</button><input type="file" id="aiImgFile" accept="image/*" style="display:none" onchange="loadAiImg(event)">
 <input id="aiInput2" maxlength="500" placeholder="DM AI ගෙන් අහන්න..." onkeydown="if(event.key=='Enter')askAI2()"><button class="rnd" onclick="voiceAsk()">🎤</button><button class="rnd send" onclick="askAI2()">➤</button></div></div>
-<button id="aiLogo"><video src="../ai-video.mp4" autoplay muted loop playsinline onerror="this.remove()"></video></button>
+<button id="aiLogo"><video src="ai-video.mp4" autoplay muted loop playsinline onerror="this.remove()"></video></button>
 <script>
 const GEMINI_KEY="AQ.Ab8RN6IQPtwINeL8BUYk4esjAEgypI9eNYCpRkxcX6jzHsQ6Vg",GROQ_KEY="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",OPENROUTER_KEY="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";
+const GOOGLE_KEY="AIzaSyAWbsMazCni9xY9CrJHjXiRmpuX1FxzBYw",GOOGLE_CX="359e34d400e3f43f1";
 const MY_UID="11651961016",WA="94775581666",$=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SAVED={"11651961016":{name:"GAMING DM",lv:"58",prime:"4",likes:"-",server:"SG",brRank:"HEROIC",csRank:"-",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"}};
-const loadingHTML=()=>'<div class="load"><div class="spin"></div><div class="loadtxt">⏳ ටිකක් ඉන්න බං...</div><div class="barwrap"><div class="barfill"></div></div></div>';
+const loadingHTML=()=>'<div class="skel"><i></i><i></i><i></i><i></i><i></i></div>';
 const startLoading=el=>el.innerHTML=loadingHTML();function toggleAI(){$("aiPopup").classList.toggle("open")}
+const EXAMPLES_SI="උදාහරණ: මොකද කරන්නේ=එල බං, මම ඉන්නවා, ඔයා මොකද කරන්නේ? කොහොමද=මම හොඳින් බං, ඔයා කොහොමද? හා=එල බං නෑ=හරි බං, කමක් නෑ හයි=හයි බං, කොහොමද? උඹ කවුද=මම DM AI බං ගේම් ගහමුද=හා බං ගහමු, මම රෙඩි මට ඩයමන්ඩ් ඕන=එල බං, උඩ ඩයමන්ඩ් බටන් එක ඔබන්නකෝ බායි=බායි බං, පරිස්සමින් ඉන්න ස්තුතියි=එල බං, කමක් නෑ මට උදව් කරන්න=හරි බං, මොකක්ද වෙන්න ඕන? මේක හරිද=ඔව් බං, ඒක හරි මේක වැරදිද=ඔව් බං, පොඩ්ඩක් වැරදියි, හදමු මට තේරෙන්නේ නෑ=කමක් නෑ බං, මම සරලව කියන්නම් අද මොකක්ද අලුත්=බං, අද අලුත් එක මේකයි ලෝකේ උසම ගොඩනැගිල්ල මොකක්ද=බං, ලෝකේ උසම ගොඩනැගිල්ල බර්ජ් කලීෆා එක, ඩුබායි වල තියෙන්නේ ශ්‍රී ලංකාවේ අගනුවර මොකක්ද=බං, ශ්‍රී ජයවර්ධනපුර කෝට්ටේ තමයි අගනුවර, කොළඹ තමයි ලොකුම නගරය මට බඩගිනියි=එල බං, මොනවද කන්න හිතෙන්නේ? මට නිදිමතයි=හරි බං, ටිකක් නිදාගන්නකෝ ඔයාට ආදරෙයි=එල බං, මාත් යාළුවෙක් වගේ ඉන්නම් ඔයා කොහෙද ඉන්නේ=මම මෙතන ඉන්නවා බං, ඔයා කොහෙද? මට කම්මැලියි=එල බං, ගේම් එකක් ගහමුද? මම දිනුවා=එල බං, සුපිරි නේ මම පැරදුණා=කමක් නෑ බං, ආයෙත් ගහමු මේක මොකක්ද=බං, මේක තමයි ඒක මේක කොහොමද කරන්නේ=හරි බං, මම පියවරෙන් පියවර කියන්නම් ඉක්මනට කියන්න=හරි බං, කෙටියෙන් කියන්නම් හෙමින් කියන්න=හරි බං, හෙමින් කියන්නම් ඔයා දන්නවද=ඔව් බං, මම දන්නවා ඔයා දන්නේ නැද්ද=නෑ බං, ඒක මම දන්නේ නෑ, හොයලා කියන්නම් මට සල්ලි නෑ=අයියෝ බං, මොකක්ද වුණේ? අද වැස්සද=බං, එහෙම වෙන්න පුළුවන්, බලලා කියන්නම් මම ඉස්කෝලේ යනවා=එල බං, පරිස්සමින් යන්න මම ගෙදර ආවා=එල බං, දැන් මොකද කරන්නේ? කෑවද=මම කන්නේ නෑ බං, ඔයා කෑවද? මොනවද කෑවේ=එල බං, රසද? හිනා වෙන්න=හා හා බං, එල නේ මට තරහයි=කමක් නෑ බං, මොකක්ද වුණේ කියන්නකෝ මම සතුටින්=එල බං, මාත් සතුටුයි ඔයා හොඳයි=ස්තුතියි බං, ඔයත් හොඳයි. ";
+const EXAMPLES_EN="Examples: Mokadda karanne=Ela bn, mama innawa, oya mokadda karanne? Kohomada=Mama hodin bn, oya kohomada? Ha=Ela bn Na=Hari bn, kamak na Hi=Hi bn, kohomada? Uba kawda=Mama DM AI bn Game gahamu da=Ha bn gahamu, mama ready Mata diamond ona=Ela bn, uda Diamond button eka obannako Bye=Bye bn, parissamin inna Thank you=Ela bn, kamak na Mata udaw karanna=Hari bn, mokakda wenna ona? Meka harida=Ow bn, eka hari Meka waradida=Ow bn, poddak waradi, hadamu Mata therenne na=Kamak na bn, mama saralawa kiyannam Ada mokakda aluth=Bn, ada aluth eka mekai Loke usama godanagilla mokakda=Bn, loke usama godanagilla Burj Khalifa eka, Dubai wala thiyenne Sri Lankawe aganuwara mokakda=Bn, Sri Jayawardenepura Kotte thamai aganuwara, Colombo thamai lokuma nagaraya Mata badaginiyi=Ela bn, monawada kanna hithenne? Mata nidimathayi=Hari bn, tikak nidagannako Oyata adarei=Ela bn, math yaluwek wage innam Oya koheda inne=Mama methana innawa bn, oya koheda? Mata kammeliyi=Ela bn, game ekak gahamu da? Mama dinuwa=Ela bn, supiri ne Mama paraduna=Kamak na bn, ayeth gahamu Meka mokakda=Bn, meka thamai eka Meka kohomada karanne=Hari bn, mama piyawaren piyawara kiyannam Ikmanata kiyanna=Hari bn, ketiyen kiyannam Hemin kiyanna=Hari bn, hemin kiyannam Oya dannawada=Ow bn, mama dannawa Oya danne nadda=Na bn, eka mama danne na, hoyala kiyannam Mata salli na=Aiyo bn, mokakda une? Ada wassada=Bn, ehema wenna puluwan, balala kiyannam Mama iskole yanawa=Ela bn, parissamin yanna Mama gedara awa=Ela bn, dan mokada karanne? Kawada=Mama kanne na bn, oya kawada? Monawada kawe=Ela bn, rasada? Hina wenna=Ha ha bn, ela ne Mata tharahayi=Kamak na bn, mokakda une kiyannako Mama sathutin=Ela bn, math sathutuyi Oya hondai=Thank you bn, oyath hondai. ";
+function makeSystem(singlish,info){return (singlish?"Reply ONLY in real Sri Lankan Singlish, short, like a friend. Use bn, ela. NEVER reply in English. "+EXAMPLES_EN:"සිංහල අකුරෙන්, යාළුවෙක් කතා කරන විදිහටම කෙටියෙන් ලියන්න. බං, එල, හරි වගේ වචන දාන්න. English දාන්න එපා. අකුරු කඩන්න එපා. "+EXAMPLES_SI)+"You are DM AI. Answer directly first, then ask one short question. Never mention Free Fire unless asked. GAMING DM UID 11651961016."+(info||"")}
 let logo=$("aiLogo"),dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0;
 try{let pos=JSON.parse(localStorage.getItem("dmLogoPos")||"null");if(pos){logo.style.left=pos.x+"px";logo.style.top=pos.y+"px";logo.style.right="auto";logo.style.bottom="auto"}}catch(e){}
 logo.addEventListener("pointerdown",e=>{dragging=true;moved=false;sx=e.clientX;sy=e.clientY;let r=logo.getBoundingClientRect();ox=r.left;oy=r.top;logo.setPointerCapture(e.pointerId)});
@@ -82,8 +89,8 @@ logo.addEventListener("pointermove",e=>{if(!dragging)return;let dx=e.clientX-sx,
 if(moved){logo.style.left=Math.max(0,Math.min(innerWidth-62,ox+dx))+"px";logo.style.top=Math.max(0,Math.min(innerHeight-84,oy+dy))+"px";logo.style.right="auto";logo.style.bottom="auto"}});
 logo.addEventListener("pointerup",()=>{dragging=false;if(moved){let r=logo.getBoundingClientRect();localStorage.setItem("dmLogoPos",JSON.stringify({x:r.left,y:r.top}))}else toggleAI()});
 $("nav").innerHTML=[["home","🏠 Home"],["uid","🔍 UID"],["news","📰 News"],["sensi","🎯 Sensi"],["name","✨ Name"],["quiz","❓ Quiz"],["bio","📝 Bio"],["codes","🎟️ Codes"],["aiphoto","🖼️ AI Photo"],["game","🎮 Game"],["leader","🏆 Leaderboard"],["songs","🎵 Songs"],["frame","🖼️ Frame"],["diamond","💎 Diamond"]].map(n=>'<a href="#'+n[0]+'">'+n[1]+'</a>').join("");
-$("shots").innerHTML=[1,2,3,4].map(i=>'<img src="../screenshot'+i+'.jpg" onclick="openPhoto(this.src)">').join("");
-$("walls").innerHTML=[1,2,3,4].map(i=>'<a href="../wallpaper'+i+'.jpg" download><img src="../wallpaper'+i+'.jpg"></a>').join("");
+$("shots").innerHTML=[1,2,3,4].map(i=>'<img src="screenshot'+i+'.jpg" onclick="openPhoto(this.src)">').join("");
+$("walls").innerHTML=[1,2,3,4].map(i=>'<a href="wallpaper'+i+'.jpg" download><img src="wallpaper'+i+'.jpg"></a>').join("");
 $("codeList").innerHTML=["FFR4G3HM5YJN","F7F9A3B2K6G8","BR43FMAPYEZZ"].map(c=>'<button onclick="navigator.clipboard.writeText(\''+c+'\')" style="width:100%;padding:13px;background:#222;color:#00ff88;border:2px dashed #00ff88;border-radius:12px;margin-bottom:10px">🎟️ '+c+'</button>').join("");
 let musicOn=false;function toggleMusic(){musicOn=!musicOn;$("ytFrame").src=musicOn?"https://www.youtube.com/embed/CQZ-XIgyEUg?autoplay=1":"";$("musicPlayer").style.display=musicOn?"block":"none"}
 function openPhoto(s){$("bigImg").src=s;$("big").style.display="block"}
@@ -143,7 +150,14 @@ box.innerHTML=d.items.slice(0,5).map(i=>'<a href="'+i.link+'" target="_blank" st
 function copyRows(box,list){box.style.display="block";box.innerHTML=list.map(t=>'<div style="background:#333;padding:12px;border-radius:10px;margin-bottom:8px;white-space:pre-line">'+esc(t)+'</div>').join("")}
 function makeNames(){let n=$("nameInput").value;copyRows($("nameResult"),["꧁"+n+"꧂","★"+n+"★","👑"+n+"👑"])}
 function makeBios(){let n=$("bioName").value;copyRows($("bioResult"),["👑 "+n+" 👑\n🔥 Headshot King\n👻 RIDERZ GHOST"])}
-function makeSensitivity(){let b=$("sensiResult");b.style.display="block";b.innerHTML="General 99, Red Dot 97, 2x 94, 4x 90, Sniper 68"}
+function makeSensitivity(){let phone=$("phoneInput").value.trim().toLowerCase(),b=$("sensiResult");b.style.display="block";
+if(!phone){b.innerHTML="Phone eke nama danna bn";return}
+let hash=0;for(let c of phone)hash=(hash*31+c.charCodeAt(0))%100;
+let base=/iphone|ipad/.test(phone)?92:/samsung|galaxy/.test(phone)?96:/redmi|xiaomi|poco/.test(phone)?98:/realme|oppo|vivo/.test(phone)?97:/infinix|tecno/.test(phone)?99:95;
+let g=Math.min(100,base+(hash%5)-2),r=Math.max(85,g-2-(hash%3)),x2=Math.max(80,r-3-(hash%4)),x4=Math.max(75,x2-4-(hash%4));
+let sn=Math.max(55,68+(hash%11)-5),fl=Math.max(75,88+(hash%9)-4);
+b.innerHTML="<p><b>"+esc($("phoneInput").value)+"</b></p><p><b>General:</b> "+g+"</p><p><b>Red Dot:</b> "+r+"</p>"+
+"<p><b>2x Scope:</b> "+x2+"</p><p><b>4x Scope:</b> "+x4+"</p><p><b>Sniper Scope:</b> "+sn+"</p><p><b>Free Look:</b> "+fl+"</p>"}
 const quizData=[["Booyah කියන්නේ?",["පැරදුණා","දිනුවා"],1],["Sniper එක?",["MP40","AWM"],1],["Guild Leader?",["GAMING DM","PIYATH"],0]];let qi=0,qs=0;
 function startQuiz(){qi=0;qs=0;showQ()}
 function showQ(){if(qi>=3){$("quizBox").innerHTML="ලකුණු "+qs+"/3";return}let it=quizData[qi];
@@ -169,7 +183,7 @@ function toggleVoice(){aiVoiceOn=!aiVoiceOn;$("aiVoiceBtn").textContent=aiVoiceO
 function speakAI(t){if(!aiVoiceOn||!window.speechSynthesis)return;speechSynthesis.cancel();
 let u=new SpeechSynthesisUtterance(String(t).replace(/<[^>]*>/g,"").slice(0,300));u.lang="si-LK";speechSynthesis.speak(u)}
 let aiProfile={},fixes=[],aiCache={};
-try{aiProfile=JSON.parse(localStorage.getItem("dmProfile")||"{}");fixes=JSON.parse(localStorage.getItem("dmFixes")||"[]");aiCache=JSON.parse(localStorage.getItem("dmCache")||"{}")}catch(e){}
+try{aiProfile=JSON.parse(localStorage.getItem("dmProfile")||"{}");fixes=JSON.parse(localStorage.getItem("dmFixes")||"[]")}catch(e){}
 function learnProfile(q){let m;if(m=q.match(/(?:මගේ නම|mage nama)\s+(\S+)/i))aiProfile.name=m[1];
 if(m=q.match(/(?:mage uid eka|මගේ UID එක)\s*(\d+)/i))aiProfile.uid=m[1];
 if(m=q.match(/(?:mama inne|මම ඉන්නේ)\s+(\S+)/i))aiProfile.gama=m[1];
@@ -181,9 +195,10 @@ let aiImgData=null,aiImgUrl=null;
 async function loadAiImg(e){aiImgData=await fileToData(e.target.files[0]);aiImgUrl="data:image/jpeg;base64,"+aiImgData;$("aiImgThumb").src=aiImgUrl;$("aiImgPreview").style.display="flex"}
 function clearAiImg(){aiImgData=null;aiImgUrl=null;$("aiImgPreview").style.display="none"}
 function addUser(t,img){$("aiWelcome").style.display="none";let d=document.createElement("div");d.className="msg-user";d.innerHTML=(img?'<img src="'+img+'">':"")+esc(t);$("aiChat2").appendChild(d)}
-function typeAI(t){$("aiWelcome").style.display="none";let d=document.createElement("div");d.className="msg-ai";d.innerHTML=loadingHTML();$("aiChat2").appendChild(d);
-setTimeout(()=>{d.innerHTML=t;speakAI(t)},500);return d}
-function clearChat(){aiHistory=[];saveHistory();$("aiChat2").innerHTML="";$("aiWelcome").style.display="block"}
+function typeAI(t){$("aiWelcome").style.display="none";let d=document.createElement("div");d.className="msg-ai";
+d.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';$("aiChat2").appendChild(d);$("aiChat2").scrollTop=99999;
+if(t&&!/⏳|🔍/.test(t))setTimeout(()=>{d.innerHTML=t;speakAI(t)},500);return d}
+function clearChat(){aiHistory=[];aiCache={};localStorage.removeItem("dmCache");saveHistory();$("aiChat2").innerHTML="";$("aiWelcome").style.display="block"}
 function quickAsk(q){$("aiInput2").value=q;askAI2()}
 function voiceAsk(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;let r=new SR();r.lang="si-LK";
 r.onresult=e=>{$("aiInput2").value=e.results[0][0].transcript;askAI2()};r.start()}
@@ -217,22 +232,16 @@ if(!reply)reply=await chatAPI("https://api.groq.com/openai/v1/chat/completions",
 if(!reply&&OPENROUTER_KEY.indexOf("මෙතනට")<0)for(let m of["deepseek/deepseek-chat-v3-0324:free","qwen/qwen3-235b-a22b:free","meta-llama/llama-3.3-70b-instruct:free"]){
 reply=await chatAPI("https://openrouter.ai/api/v1/chat/completions",OPENROUTER_KEY,m,system,q);if(reply)break}
 if(!reply)reply=await polliAI(system,q);return reply}
-async function askRealAI(q,photo){let key=q.toLowerCase().trim();
-if(!photo&&aiCache[key]){typeAI(esc(aiCache[key]).replace(/\n/g,"<br>"));return}
-let bubble=typeAI("⏳ හිතනවා...");
+async function askRealAI(q,photo){
+let bubble=typeAI("⏳");
 let singlish=/^[a-z0-9 ,.!?']+$/i.test(q);
-let ex="Mokadda karanne=Ela bn, mama innawa, oya mokadda karanne? Kohomada=Mama hodin bn, oya kohomada? Ha=Ela bn Na=Hari bn, kamak na Hi=Hi bn, kohomada? Game gahamu da=Ha bn gahamu, mama ready Mata diamond ona=Ela bn, uda Diamond button eka obannako Uba kawda=Mama DM AI bn";
-let system=(singlish?"Reply ONLY in real Sri Lankan Singlish. Examples: "+ex+". NEVER invent words. ":"සිංහල අකුරෙන් කතා කරන විදිහට ලියන්න. බං, එල වගේ වචන දාන්න. ")+
-"You are DM AI, short friendly reply. GAMING DM UID 11651961016. Profile: "+JSON.stringify(aiProfile)+" Corrections: "+fixes.join(" | ");
+let system=makeSystem(singlish," Profile: "+JSON.stringify(aiProfile)+" Corrections: "+fixes.join(" | "));
 let parts=[{text:q}];if(photo){let inline={mime_type:"image/jpeg"};inline.data=photo;parts.push({inline_data:inline})}
 aiHistory.push({role:"user",parts});
 let reply=photo?await gemini(aiHistory.slice(-16),system):await fastAI(system,q);
-if(reply){aiCache[key]=reply;localStorage.setItem("dmCache",JSON.stringify(aiCache));
-aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();
+if(reply){aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();
 bubble.innerHTML=esc(reply).replace(/\n/g,"<br>");speakAI(reply)}else bubble.innerHTML="⏳ Busy බං, ආයෙත් අහන්න"}
 // ===== GOOGLE SEARCH UPGRADE =====
-const GOOGLE_KEY="AIzaSyAWbsMazCni9xY9CrJHjXiRmpuX1FxzBYw";
-const GOOGLE_CX="359e34d400e3f43f1";
 let lastSources=[];
 async function searchWeb(q){
 lastSources=[];let found=[];
@@ -250,15 +259,15 @@ if(d.AbstractText)found.push(d.AbstractText);
 if(d.RelatedTopics&&d.RelatedTopics.length)found.push(d.RelatedTopics.slice(0,3).map(t=>t.Text).filter(Boolean).join(" | "))}catch(e){}
 try{let d=await(await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=3")).json();
 if(d.query&&d.query.search.length)found.push(d.query.search.map(x=>x.title+": "+x.snippet.replace(/<[^>]*>/g,"")).join(" | "))}catch(e){}
-return found.length?" Google eken hoyagaththa wisthara: "+found.join(" || ")+" Me wisthara walin witharak uththara denna, boru hadanna epa.":""}
+return found.length?" Google eken hoyagaththa wisthara: "+found.join(" || ")+" If search info is not about the question, ignore it and answer from your knowledge.":""}
 let oldAskRealAI=askRealAI;
 askRealAI=async function(q,photo){
 let needSearch=/event|news|update|අලුත්|අද|today|latest|කවුද|මොකක්ද|කීයක්|මිල|price|කොහෙද|කවද්ද|ai|free fire|ff|match|score|weather|කාලගුණ|\?/i.test(q);
 if(!photo&&needSearch&&!localReply(q)){
-let bubble=typeAI("🔍 Google eken hoyanawa...");
+let bubble=typeAI("🔍");
 let info=await searchWeb(q);
 let singlish=/^[a-z0-9 ,.!?']+$/i.test(q);
-let system=(singlish?"Reply ONLY in real Sri Lankan Singlish, short, like a friend. Use bn, ela. ":"සිංහල අකුරෙන් කතා කරන විදිහට කෙටියෙන් ලියන්න. බං, එල දාන්න. ")+"You are DM AI."+info;
+let system=makeSystem(singlish,info);
 aiHistory.push({role:"user",parts:[{text:q}]});
 let reply=await fastAI(system,q);
 if(reply){aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();
