@@ -30,7 +30,11 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 .rnd{width:42px;height:42px;flex:0 0 42px;border:none;border-radius:50%;font-size:19px;background:transparent;color:#fff}.send{background:linear-gradient(135deg,#37c8ff,#8a5cff)}
 #aiLogo{position:fixed;bottom:38px;right:15px;width:62px;height:62px;border-radius:50%;border:3px solid #00c6ff;background:#fff url('ai-photo.jpg') center/cover;z-index:1001;box-shadow:0 0 22px #00c6ffcc;touch-action:none;padding:0}
 #aiLogo::after{content:"DM AI";position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff;font-size:12px;font-weight:bold;padding:3px 10px;border-radius:20px;white-space:nowrap}
-#aiLogo video{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}</style></head><body>
+#aiLogo video{width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#1d1d28;border:1px solid #38384a;color:#fff;padding:8px 13px;border-radius:22px;text-decoration:none;font-size:14px}
+.chip img{width:16px;height:16px;border-radius:50%;border:none;margin:0}
+.searching{background:#22222f;border-radius:16px;padding:13px 15px;color:#ddd}</style></head><body>
 <div id="nav"></div><div id="big" onclick="this.style.display='none'"><img id="bigImg"><p>❌ වහන්න මෙතන ඔබන්න</p></div>
 <div class="banner"><div style="font-size:28px">🔥 👻 🔥</div><h2>GAMING DM</h2><p><b>RIDERZ GHOST • OFFICIAL WEB</b></p></div>
 <div class="card" id="home"><div class="pw"><img src="photo.jpg" onerror="this.src='ai-photo.jpg'"></div><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p><div id="myDetails"></div>
@@ -134,7 +138,7 @@ async function gemini(parts,system){for(let model of["gemini-2.5-flash","gemini-
 let body=system?{system_instruction:{parts:[{text:system}]},contents:parts}:{contents:[{parts}]};
 let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",
 headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY.trim()},body:JSON.stringify(body)});
-if(!r.ok)continue;let d=await r.json(),t=d.candidates[0].content.parts.map(p=>p.text).join("");if(t)return t}catch(e){}}return null}
+if(!r.ok){alert(model+" error "+r.status);continue}let d=await r.json(),t=d.candidates[0].content.parts.map(p=>p.text).join("");if(t)return t}catch(e){}}return null}
 function fileToData(f){return new Promise(ok=>{let img=new Image(),r=new FileReader();
 r.onload=()=>{img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,1024/Math.max(img.width,img.height));
 c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85).split(",")[1])};img.src=r.result};r.readAsDataURL(f)})}
@@ -217,7 +221,7 @@ function askAI2(){let q=$("aiInput2").value.trim()||"මේ Photo එක මො�
 let img=aiImgData,url=aiImgUrl;clearAiImg();
 if(img&&/video|වීඩියෝ/i.test(q)){makeVideo(url);return}
 if(img&&/cartoon|edit/i.test(q)){editChatPhoto(url);return}
-if(/(photo|පින්තූර).*(හද)/i.test(q)){typeAI('හරි බං 🖼️<br><img src="'+polliURL(q)+'">');return}
+if(/(photo|wallpaper|පින්තූර|වෝල්පේපර්).*(හද|hadanna|make)/i.test(q)){typeAI('හරි බං 🖼️<br><img src="'+polliURL(q)+'">');return}
 askRealAI(q,img)}
 async function chatAPI(url,key,model,system,q){try{let r=await fetch(url,{method:"POST",
 headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
@@ -262,17 +266,24 @@ if(d.query&&d.query.search.length)found.push(d.query.search.map(x=>x.title+": "+
 return found.length?" Google eken hoyagaththa wisthara: "+found.join(" || ")+" If search info is not about the question, ignore it and answer from your knowledge.":""}
 let oldAskRealAI=askRealAI;
 askRealAI=async function(q,photo){
-let needSearch=/event|news|update|අලුත්|අද|today|latest|කවුද|මොකක්ද|කීයක්|මිල|price|කොහෙද|කවද්ද|ai|free fire|ff|match|score|weather|කාලගුණ|\?/i.test(q);
+let needSearch=/event|news|update|අලුත්|අද|today|latest|කවුද|මොකක්ද|කීයක්|මිල|price|කොහෙද|කවද්ද|free fire|ff|screenshot|match|score|weather|කාලගුණ/i.test(q);
 if(!photo&&needSearch&&!localReply(q)){
-let bubble=typeAI("🔍");
-let info=await searchWeb(q);
+let label=q.toLowerCase()
+.replace(/\bff\b/g,"Free Fire")
+.replace(/\bada\b/g,"today").replace(/\baluth\b/g,"latest")
+.replace(/\bmila\b/g,"price").replace(/\bkoheda\b/g,"where")
+.replace(/\b(mata|ona|kiyanna|mokakda|kawda|hadanna|denna|balanna|eka|eke|gana)\b/g,"")
+.replace(/\s+\d+\s*$/,"").replace(/\s+/g," ").trim();
+label=label.charAt(0).toUpperCase()+label.slice(1);
+let bubble=typeAI("🔍");bubble.innerHTML='<div class="searching">Searching '+esc(label.slice(0,60))+'</div>';
+let info=await searchWeb(label);
 let singlish=/^[a-z0-9 ,.!?']+$/i.test(q);
 let system=makeSystem(singlish,info);
 aiHistory.push({role:"user",parts:[{text:q}]});
 let reply=await fastAI(system,q);
 if(reply){aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();
 let src="";
-if(lastSources.length)src="<br><br>🔗 <b>Google Sources:</b><br>"+lastSources.slice(0,3).map(s=>'<a href="'+s.link+'" target="_blank" style="color:#00c6ff">'+esc(s.title.slice(0,60))+'</a>').join("<br>");
+if(lastSources.length){let seen={};src='<div class="chips">'+lastSources.filter(s=>{try{let h=new URL(s.link).hostname.replace("www.","");if(seen[h])return false;seen[h]=1;s.host=h;return true}catch(e){return false}}).slice(0,8).map(s=>'<a class="chip" href="'+s.link+'" target="_blank"><img src="https://www.google.com/s2/favicons?domain='+s.host+'">'+s.host+'</a>').join("")+'</div>'}
 bubble.innerHTML=esc(reply).replace(/\n/g,"<br>")+src;speakAI(reply);
 }else bubble.innerHTML="❌ Google eken hoyaganna bari una bn";
 return}
