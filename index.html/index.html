@@ -13,9 +13,6 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 .sb{width:100%;padding:12px;background:#00ff88;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-bottom:10px;position:relative;z-index:5;touch-action:manipulation}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gal img{width:100%;height:110px;object-fit:cover;border-radius:12px;border:2px solid #ffcc00}
 #big{display:none;position:fixed;inset:0;background:#000f;z-index:998;padding:20px}#big img{width:100%;max-height:85%;object-fit:contain;margin-top:30px}
-.dots{display:inline-flex;gap:5px;padding:10px 2px}.dots i{width:9px;height:9px;border-radius:50%;background:#aaa;animation:dot 1s infinite}
-.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes dot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px);opacity:1}}
 .skel{padding:6px 2px}.skel i{display:block;height:14px;border-radius:8px;margin:12px 0;background:linear-gradient(90deg,#222 25%,#3a3a4d 50%,#222 75%);background-size:200% 100%;animation:shim 1.2s infinite}
 .skel i:nth-child(1){width:45%}.skel i:nth-child(2){width:90%}.skel i:nth-child(3){width:75%}.skel i:nth-child(4){width:85%}.skel i:nth-child(5){width:60%}
 @keyframes shim{0%{background-position:200% 0}100%{background-position:-200% 0}}
@@ -34,7 +31,10 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .chip{display:inline-flex;align-items:center;gap:7px;background:#1d1d28;border:1px solid #38384a;color:#fff;padding:8px 13px;border-radius:22px;text-decoration:none;font-size:14px}
 .chip img{width:16px;height:16px;border-radius:50%;border:none;margin:0}
-.searching{background:#22222f;border-radius:16px;padding:13px 15px;color:#ddd}</style></head><body>
+.status{background:#22222f;border-radius:16px;padding:13px 15px;color:#ddd}
+.acc{background:#0008;border-radius:15px;margin-top:10px;text-align:left}
+.acc summary{padding:14px;font-weight:bold;color:#ffcc00;cursor:pointer;list-style:none}
+.acc>*:not(summary){margin:0 12px 12px;width:calc(100% - 24px)}</style></head><body>
 <div id="nav"></div><div id="big" onclick="this.style.display='none'"><img id="bigImg"><p>❌ වහන්න මෙතන ඔබන්න</p></div>
 <div class="banner"><div style="font-size:28px">🔥 👻 🔥</div><h2>GAMING DM</h2><p><b>RIDERZ GHOST • OFFICIAL WEB</b></p></div>
 <div class="card" id="home"><div class="pw"><img src="photo.jpg" onerror="this.src='ai-photo.jpg'"></div><h1>GAMING DM</h1><p class="sub">👻 RIDERZ GHOST LEADER</p><div id="myDetails"></div>
@@ -48,7 +48,13 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 <div id="musicPlayer" style="display:none;margin-top:12px"><iframe id="ytFrame" width="100%" height="200" frameborder="0" allowfullscreen></iframe></div></div>
 <div class="box" id="uid"><h2 style="color:#00ff88">🔍 UID SEARCH</h2><select id="regionSelect"><option value="SG">🌍 SG</option><option value="IND">🇮🇳 IND</option><option value="BD">🇧🇩 BD</option><option value="BR">🇧🇷 BR</option></select>
 <input type="number" id="uidInput" placeholder="Ex: 13719962381"><button class="sb" onclick="searchPlayer()">SEARCH PLAYER</button>
-<button class="sb" style="background:#ff3333;color:#fff" onclick="checkBan()">🚫 BAN ද බලන්න</button><div id="result" class="res" style="display:none"></div><div id="banResult" class="res" style="display:none"></div></div>
+<button class="sb" style="background:#ff3333;color:#fff" onclick="checkBan()">🚫 BAN ද බලන්න</button><div id="result" class="res" style="display:none"></div><div id="banResult" class="res" style="display:none"></div>
+<details class="acc"><summary>🔎 Nama dala hoyanna</summary><input id="nameSearch" placeholder="Player ge nama"><button class="sb" onclick="searchByName()">HOYANNA</button><div id="nameSearchResult" class="res" style="display:none"></div></details>
+<details class="acc"><summary>📊 Stats (K/D, Headshot)</summary><button class="sb" onclick="loadExtra('stats','statsResult')">UID EKE STATS BALANNA</button><div id="statsResult" class="res" style="display:none"></div></details>
+<details class="acc"><summary>👕 Outfit / Wishlist</summary><button class="sb" onclick="loadExtra('outfit','outfitResult')">OUTFIT BALANNA</button><button class="sb" onclick="loadExtra('wishlist','outfitResult')">WISHLIST BALANNA</button><div id="outfitResult" class="res" style="display:none"></div></details>
+<details class="acc"><summary>👻 Guild hoyanna</summary><input id="clanId" placeholder="Guild ID eka"><button class="sb" onclick="searchClan()">HOYANNA</button><div id="clanResult" class="res" style="display:none"></div></details>
+<details class="acc"><summary>🏆 Leaderboard</summary><button class="sb" onclick="loadLeaderboard(1)">BR TOP</button><button class="sb" onclick="loadLeaderboard(2)">CS TOP</button><div id="lbResult" class="res" style="display:none"></div></details>
+<details class="acc"><summary>🎖️ Heroic History</summary><button class="sb" onclick="loadExtra('heroic_history','heroicResult')">UID EKE HISTORY BALANNA</button><div id="heroicResult" class="res" style="display:none"></div></details></div>
 <div class="box" id="aidetect"><h2 style="color:#00ff88">🤖 AI ද නැද්ද බලන්න</h2><input type="file" accept="image/*" onchange="checkAI(event)" style="color:#fff"><div id="detectResult" class="res" style="display:none"></div></div>
 <div class="box" id="news" style="border-color:#ff3333"><h2 style="color:#ff3333">📰 FF News</h2><div id="ffNews"></div><button class="sb" style="background:#ff3333;color:#fff" onclick="loadNews()">🔄 Refresh</button></div>
 <div class="box" id="screenshots" style="border-color:#ffcc00"><h2 style="color:#ffcc00">📸 Screenshots</h2><div class="gal" id="shots"></div></div>
@@ -76,8 +82,9 @@ input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px soli
 <input id="aiInput2" maxlength="500" placeholder="DM AI ගෙන් අහන්න..." onkeydown="if(event.key=='Enter')askAI2()"><button class="rnd" onclick="voiceAsk()">🎤</button><button class="rnd send" onclick="askAI2()">➤</button></div></div>
 <button id="aiLogo"><video src="ai-video.mp4" autoplay muted loop playsinline onerror="this.remove()"></video></button>
 <script>
-const GEMINI_KEY="AQ.Ab8RN6IQPtwINeL8BUYk4esjAEgypI9eNYCpRkxcX6jzHsQ6Vg",GROQ_KEY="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",OPENROUTER_KEY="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";
+const GEMINI_KEY="AQ.Ab8RN6JOQtEayQTdsYgF6IcJgnWtD4nZibiVgvn2lsq6g9e8jQ",GROQ_KEY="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",OPENROUTER_KEY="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";
 const GOOGLE_KEY="AIzaSyAWbsMazCni9xY9CrJHjXiRmpuX1FxzBYw",GOOGLE_CX="359e34d400e3f43f1";
+const HL_KEY="hl_live_P6FzaCovOVEkWQsgSUz3z_GL6-WWXCH3IVvM1rhajOA.fd07b0ba968b13c03e7e9f606ab80ea5f0d5bcd2e68aec21e5eb1814000e3a46";
 const MY_UID="11651961016",WA="94775581666",$=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SAVED={"11651961016":{name:"GAMING DM",lv:"58",prime:"4",likes:"-",server:"SG",brRank:"HEROIC",csRank:"-",guild:"RIDERZ GHOST",guildLv:"-",created:"-",lastLogin:"-"}};
@@ -121,8 +128,12 @@ character:f("characterName","character_name","characterId","character_id","selec
 pet:f("petName","pet_name","petId","pet_id")||"-",photoId:f("headPic","avatarId","avatar_id","profilePic","profile_pic")||"-",
 bannerId:f("bannerId","banner_id","banner")||"-",created:dt(b.createAt||b.created_at||f("createAt","created_at")),lastLogin:dt(b.lastLoginAt||b.last_login||f("lastLoginAt","last_login"))}}
 async function getPlayer(uid,region){region=region||"SG";
-let servers=["https://wzapi.vercel.app/get_all?uid="+uid+"&region="+region,"https://wzapi.vercel.app/get?uid="+uid+"&region="+region,
-"https://ff-player-info-api-ob56.vercel.app/info?uid="+uid,"https://auraffxserverinfocheckerapi.onrender.com/api/player?uid="+uid];
+if(HL_KEY.indexOf("මෙතනට")<0){try{
+let r=await fetch("https://apis.hlgamingofficial.com/apis/games/modules/freefire/accounts/information/accountInfo?uid="+uid+"&region="+region,{headers:{"X-API-KEY":HL_KEY.trim()}});
+if(r.ok){let d=await r.json();return parsePlayer(d.data||d,uid,region)}}catch(e){}}
+let servers=["https://wzapi.vercel.app/get_all?uid="+uid+"&region="+region,
+"https://wzapi.vercel.app/get?uid="+uid+"&region="+region,
+"https://freefire-api-six.vercel.app/get_player_personal_show?server="+region.toLowerCase()+"&uid="+uid];
 for(let u of servers){try{return parsePlayer(await tryAPI(u),uid,region)}catch(e){}}throw 0}
 function showPlayer(el,uid,d){el.innerHTML='<p style="text-align:center;color:#ffcc00;font-size:20px"><b>'+esc(d.name)+'</b></p>'+
 [["UID",uid],["LV",d.lv],["PRIME","💎 "+(d.prime||"-")],["LIKES","❤️ "+d.likes],["SERVER",d.server||"-"],["BR RANK",d.brRank],["CS RANK",d.csRank||"-"],
@@ -130,23 +141,47 @@ function showPlayer(el,uid,d){el.innerHTML='<p style="text-align:center;color:#f
 ["BADGE",d.badge||"-"],["BOOYAH PASS",d.booyah||"-"],["SEASON",d.season||"-"],["CHARACTER",d.character||"-"],["PET",d.pet||"-"],
 ["PROFILE PHOTO ID",d.photoId||"-"],["BANNER ID",d.bannerId||"-"],["ACCOUNT හැදුවේ",d.created||"-"],["LAST LOGIN",d.lastLogin||"-"]]
 .map(r=>'<p><b>'+r[0]+':</b> '+esc(r[1])+'</p>').join("")}
-async function searchPlayer(){let uid=$("uidInput").value,res=$("result");res.style.display="block";startLoading(res);
+async function searchPlayer(){let uid=$("uidInput").value,res=$("result");res.style.display="block";res.innerHTML='<div class="status">Searching UID '+esc(uid)+'</div>';
 try{showPlayer(res,uid,await getPlayer(uid,$("regionSelect").value))}catch(e){SAVED[uid]?showPlayer(res,uid,SAVED[uid]):res.innerHTML="❌ හොයාගන්න බෑ"}}
-async function checkBan(){let box=$("banResult");box.style.display="block";startLoading(box);
-try{let d=await getPlayer($("uidInput").value,$("regionSelect").value);box.innerHTML="✅ BAN නෑ "+esc(d.name)}catch(e){box.innerHTML="❌ හොයාගන්න බෑ"}}
+async function checkBan(){let box=$("banResult");box.style.display="block";box.innerHTML='<div class="status">Checking ban...</div>';
+try{let d=await tryAPI("https://wzapi.vercel.app/check_ban?uid="+$("uidInput").value);
+let banned=JSON.stringify(d).toLowerCase().includes('"banned":true')||JSON.stringify(d).toLowerCase().includes("is_banned\":true");
+box.innerHTML=banned?"🚫 BAN වෙලා":"✅ BAN නෑ"}catch(e){box.innerHTML="❌ බලන්න බෑ"}}
+function showJSON(el,d){el.style.display="block";
+let rows=[];(function walk(o,k){if(rows.length>25)return;
+if(o&&typeof o=="object")Object.entries(o).slice(0,15).forEach(([a,v])=>walk(v,a));
+else if(o!==null&&o!=="")rows.push([k,o])})(d,"");
+el.innerHTML=rows.map(r=>'<p><b>'+esc(r[0])+':</b> '+esc(r[1])+'</p>').join("")||"Wisthara na bn"}
+async function loadExtra(path,id){let box=$(id),uid=$("uidInput").value;
+if(!uid){box.style.display="block";box.innerHTML="Mulimma uda UID eka danna bn";return}
+box.innerHTML='<div class="status">Searching '+path+'...</div>';box.style.display="block";
+try{showJSON(box,await tryAPI("https://wzapi.vercel.app/"+path+"?uid="+uid+"&region="+$("regionSelect").value))}
+catch(e){box.innerHTML="❌ Hoyaganna ba bn"}}
+async function searchByName(){let box=$("nameSearchResult");box.style.display="block";
+box.innerHTML='<div class="status">Searching '+esc($("nameSearch").value)+'</div>';
+try{showJSON(box,await tryAPI("https://wzapi.vercel.app/search?name="+encodeURIComponent($("nameSearch").value)+"&region="+$("regionSelect").value))}
+catch(e){box.innerHTML="❌ Hoyaganna ba bn"}}
+async function searchClan(){let box=$("clanResult");box.style.display="block";
+box.innerHTML='<div class="status">Searching guild...</div>';
+try{showJSON(box,await tryAPI("https://wzapi.vercel.app/clan?clan_id="+$("clanId").value+"&region="+$("regionSelect").value))}
+catch(e){box.innerHTML="❌ Hoyaganna ba bn"}}
+async function loadLeaderboard(type){let box=$("lbResult");box.style.display="block";
+box.innerHTML='<div class="status">Searching leaderboard...</div>';
+try{showJSON(box,await tryAPI("https://wzapi.vercel.app/leaderboard?type="+type+"&region="+$("regionSelect").value))}
+catch(e){box.innerHTML="❌ Hoyaganna ba bn"}}
 async function gemini(parts,system){for(let model of["gemini-2.5-flash","gemini-2.0-flash","gemini-flash-latest"]){try{
 let body=system?{system_instruction:{parts:[{text:system}]},contents:parts}:{contents:[{parts}]};
 let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",
 headers:{"Content-Type":"application/json","x-goog-api-key":GEMINI_KEY.trim()},body:JSON.stringify(body)});
-if(!r.ok){alert(model+" error "+r.status);continue}let d=await r.json(),t=d.candidates[0].content.parts.map(p=>p.text).join("");if(t)return t}catch(e){}}return null}
+if(!r.ok)continue;let d=await r.json(),t=d.candidates[0].content.parts.map(p=>p.text).join("");if(t)return t}catch(e){}}return null}
 function fileToData(f){return new Promise(ok=>{let img=new Image(),r=new FileReader();
 r.onload=()=>{img.onload=()=>{let c=document.createElement("canvas"),s=Math.min(1,1024/Math.max(img.width,img.height));
 c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85).split(",")[1])};img.src=r.result};r.readAsDataURL(f)})}
-async function checkAI(e){let box=$("detectResult");box.style.display="block";startLoading(box);let imgData=await fileToData(e.target.files[0]);
+async function checkAI(e){let box=$("detectResult");box.style.display="block";box.innerHTML='<div class="status">Checking photo...</div>';let imgData=await fileToData(e.target.files[0]);
 let inline={mime_type:"image/jpeg"};inline.data=imgData;
 let t=await gemini([{text:"AI ද ඇත්තද? සිංහලෙන්, Sure ගාණත් එක්ක"},{inline_data:inline}]);
 box.innerHTML=t?esc(t).replace(/\n/g,"<br>"):"❌ බලන්න බෑ"}
-async function loadNews(){let box=$("ffNews");startLoading(box);try{
+async function loadNews(){let box=$("ffNews");box.innerHTML='<div class="status">Searching Free Fire news</div>';try{
 let url="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://news.google.com/rss/search?q=Garena+Free+Fire&hl=en&gl=US&ceid=US:en");
 let d=await(await fetch(url)).json();
 box.innerHTML=d.items.slice(0,5).map(i=>'<a href="'+i.link+'" target="_blank" style="display:block;background:#222;padding:12px;border-radius:12px;margin-bottom:8px;color:#fff;text-decoration:none">📰 '+esc(i.title)+'</a>').join("");
@@ -168,7 +203,7 @@ function showQ(){if(qi>=3){$("quizBox").innerHTML="ලකුණු "+qs+"/3";ret
 $("quizBox").innerHTML="<p><b>"+it[0]+"</b></p>"+it[1].map((a,i)=>'<button class="sb" onclick="ansQ('+i+')">'+a+'</button>').join("")}
 function ansQ(i){if(i==quizData[qi][2])qs++;qi++;showQ()}
 const polliURL=p=>"https://image.pollinations.ai/prompt/"+encodeURIComponent(p)+"?width=1024&height=1024&seed="+Math.floor(Math.random()*99999);
-function makeImage(){$("imgResult").innerHTML='<img src="'+polliURL($("imgPrompt").value)+'" style="width:100%;border-radius:12px">'}
+function makeImage(){let q=$("imgPrompt").value;$("imgResult").innerHTML='<div class="status">Generating '+esc(q.slice(0,60))+'</div><img src="'+polliURL(q)+'" style="width:100%;border-radius:12px" onload="this.previousSibling.remove()">'}
 let tapN=0,tapEnd=0;function tapGame(){let now=Date.now();
 if(now>tapEnd){tapN=0;tapEnd=now+10000;setTimeout(()=>{$("tapTime").textContent="🏆 "+tapN;$("leadPoints").value=tapN},10000)}tapN++;$("tapScore").textContent=tapN}
 let leaders=[];try{leaders=JSON.parse(localStorage.getItem("dmLeaders")||"[]")}catch(e){}
@@ -176,7 +211,7 @@ function showLeaders(){$("leadList").innerHTML=leaders.map((l,i)=>"<p>"+(i+1)+".
 function addLeader(){leaders.push([$("leadName").value,+$("leadPoints").value]);leaders.sort((a,b)=>b[1]-a[1]);leaders=leaders.slice(0,10);
 localStorage.setItem("dmLeaders",JSON.stringify(leaders));showLeaders()}
 $("songBtns").innerHTML=["MONTAGEM ALQUIMIA","Phonk Song"].map(s=>'<button class="sb" style="background:#ff00ff;color:#fff" onclick="playBoxSong(\''+s+'\')">🎵 '+s+'</button>').join("");
-function playBoxSong(s){$("songPlayer").innerHTML='<iframe width="100%" height="200" src="https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(s)+'" allowfullscreen></iframe>'}
+function playBoxSong(s){$("songPlayer").innerHTML='<div class="status">Loading '+esc(s)+'</div><iframe width="100%" height="200" src="https://www.youtube.com/embed?listType=search&list='+encodeURIComponent(s)+'" allowfullscreen></iframe>'}
 function makeFrame(e){let img=new Image(),r=new FileReader();r.onload=ev=>{img.onload=()=>{let c=$("frameCanvas");c.style.display="block";c.width=800;c.height=800;
 let x=c.getContext("2d");x.drawImage(img,0,0,800,800);x.lineWidth=28;x.strokeStyle="#ffcc00";x.strokeRect(14,14,772,772);
 x.fillStyle="rgba(0,0,0,.75)";x.fillRect(0,690,800,110);x.font="bold 54px sans-serif";x.textAlign="center";x.fillStyle="#ffcc00";x.fillText("👻 GAMING DM 🔥",400,762)};img.src=ev.target.result};r.readAsDataURL(e.target.files[0])}
@@ -199,16 +234,17 @@ let aiImgData=null,aiImgUrl=null;
 async function loadAiImg(e){aiImgData=await fileToData(e.target.files[0]);aiImgUrl="data:image/jpeg;base64,"+aiImgData;$("aiImgThumb").src=aiImgUrl;$("aiImgPreview").style.display="flex"}
 function clearAiImg(){aiImgData=null;aiImgUrl=null;$("aiImgPreview").style.display="none"}
 function addUser(t,img){$("aiWelcome").style.display="none";let d=document.createElement("div");d.className="msg-user";d.innerHTML=(img?'<img src="'+img+'">':"")+esc(t);$("aiChat2").appendChild(d)}
+function setStatus(b,t){b.innerHTML='<div class="status">'+esc(t)+'</div>';$("aiChat2").scrollTop=99999}
 function typeAI(t){$("aiWelcome").style.display="none";let d=document.createElement("div");d.className="msg-ai";
-d.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';$("aiChat2").appendChild(d);$("aiChat2").scrollTop=99999;
-if(t&&!/⏳|🔍/.test(t))setTimeout(()=>{d.innerHTML=t;speakAI(t)},500);return d}
+setStatus(d,t||"Hithanawa...");$("aiChat2").appendChild(d);$("aiChat2").scrollTop=99999;
+if(t&&!/Hithanawa|Searching|Generating|Checking|Loading|liyanawa|balannawa/i.test(t))setTimeout(()=>{d.innerHTML=t;speakAI(t)},500);return d}
 function clearChat(){aiHistory=[];aiCache={};localStorage.removeItem("dmCache");saveHistory();$("aiChat2").innerHTML="";$("aiWelcome").style.display="block"}
 function quickAsk(q){$("aiInput2").value=q;askAI2()}
 function voiceAsk(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;let r=new SR();r.lang="si-LK";
 r.onresult=e=>{$("aiInput2").value=e.results[0][0].transcript;askAI2()};r.start()}
-function editChatPhoto(src){let b=typeAI("⏳"),img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=img.width;c.height=img.height;
+function editChatPhoto(src){let b=typeAI("Generating cartoon photo..."),img=new Image();img.onload=()=>{let c=document.createElement("canvas");c.width=img.width;c.height=img.height;
 let x=c.getContext("2d");x.filter="saturate(2.5) contrast(1.4)";x.drawImage(img,0,0);b.innerHTML='එල බං 🔥<br><img src="'+c.toDataURL()+'">'};img.src=src}
-async function makeVideo(src){let b=typeAI("⏳ වීඩියෝ...");try{let img=new Image();await new Promise(ok=>{img.onload=ok;img.src=src});
+async function makeVideo(src){let b=typeAI("Generating video...");try{let img=new Image();await new Promise(ok=>{img.onload=ok;img.src=src});
 let c=document.createElement("canvas");c.width=720;c.height=720;let x=c.getContext("2d");
 let rec=new MediaRecorder(c.captureStream(30),{mimeType:"video/webm"}),ch=[];rec.ondataavailable=e=>ch.push(e.data);
 let done=new Promise(ok=>rec.onstop=ok);rec.start();let st=performance.now();
@@ -217,11 +253,23 @@ x.font="bold 52px sans-serif";x.textAlign="center";x.fillStyle="#ffcc00";x.fillT
 t<1?requestAnimationFrame(draw):rec.stop()}requestAnimationFrame(draw);await done;
 let url=URL.createObjectURL(new Blob(ch,{type:"video/webm"}));
 b.innerHTML='එල බං 🔥<br><video src="'+url+'" autoplay loop muted controls></video>'}catch(e){b.innerHTML="❌ වීඩියෝ බෑ"}}
+function makeLabel(q){let label=q.toLowerCase()
+.replace(/\bff\b/g,"Free Fire").replace(/free fire/g,"Free Fire")
+.replace(/\bada\b/g,"today").replace(/අද/g,"today")
+.replace(/\baluth(ma)?\b/g,"latest").replace(/අලුත්ම|අලුත්/g,"latest")
+.replace(/\bmila\b/g,"price").replace(/මිල/g,"price")
+.replace(/\bkoheda\b/g,"where").replace(/කොහෙද/g,"where")
+.replace(/\b(mata|ona|kiyanna|mokakda|kawda|hadanna|denna|balanna|eka|eke|gana|photo|wallpaper)\b/g,"")
+.replace(/මට|ඕන|කියන්න|මොකක්ද|කවුද|හදන්න|දෙන්න|බලන්න|එක|එකේ|ගැන|එකක්/g,"")
+.replace(/\s+\d+\s*$/,"").replace(/\s+/g," ").trim();
+return label?label.charAt(0).toUpperCase()+label.slice(1):"Free Fire"}
 function askAI2(){let q=$("aiInput2").value.trim()||"මේ Photo එක මොකක්ද?";learnProfile(q);addUser(q,aiImgUrl);$("aiInput2").value="";
 let img=aiImgData,url=aiImgUrl;clearAiImg();
 if(img&&/video|වීඩියෝ/i.test(q)){makeVideo(url);return}
 if(img&&/cartoon|edit/i.test(q)){editChatPhoto(url);return}
-if(/(photo|wallpaper|පින්තූර|වෝල්පේපර්).*(හද|hadanna|make)/i.test(q)){typeAI('හරි බං 🖼️<br><img src="'+polliURL(q)+'">');return}
+if(/(photo|wallpaper|logo|පින්තූර|වෝල්පේපර්).*(හද|hadanna|make|5k)/i.test(q)||/logo\s*\d*k/i.test(q)){
+let b=typeAI("Generating "+makeLabel(q).toLowerCase()+" options");
+b.innerHTML='හරි බං 🖼️<br><img src="'+polliURL(q)+'" onload="this.parentNode.firstChild.textContent=\'එල බං 🔥\'">';return}
 askRealAI(q,img)}
 async function chatAPI(url,key,model,system,q){try{let r=await fetch(url,{method:"POST",
 headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},
@@ -231,52 +279,49 @@ async function polliAI(system,q){try{let r=await fetch("https://text.pollination
 if(!r.ok)return null;let t=await r.text();return t&&t.length>2?t:null}catch(e){return null}}
 function localReply(q){return null}
 async function fastAI(system,q){
-let reply=await gemini(aiHistory.slice(-16),system);
+let reply=await gemini(aiHistory.slice(-6),system);
 if(!reply)reply=await chatAPI("https://api.groq.com/openai/v1/chat/completions",GROQ_KEY,"qwen/qwen3.6-27b",system,q);
 if(!reply&&OPENROUTER_KEY.indexOf("මෙතනට")<0)for(let m of["deepseek/deepseek-chat-v3-0324:free","qwen/qwen3-235b-a22b:free","meta-llama/llama-3.3-70b-instruct:free"]){
 reply=await chatAPI("https://openrouter.ai/api/v1/chat/completions",OPENROUTER_KEY,m,system,q);if(reply)break}
 if(!reply)reply=await polliAI(system,q);return reply}
 async function askRealAI(q,photo){
-let bubble=typeAI("⏳");
+let bubble=typeAI(photo?"Photo eka balannawa...":"Hithanawa...");
 let singlish=/^[a-z0-9 ,.!?']+$/i.test(q);
 let system=makeSystem(singlish," Profile: "+JSON.stringify(aiProfile)+" Corrections: "+fixes.join(" | "));
 let parts=[{text:q}];if(photo){let inline={mime_type:"image/jpeg"};inline.data=photo;parts.push({inline_data:inline})}
 aiHistory.push({role:"user",parts});
-let reply=photo?await gemini(aiHistory.slice(-16),system):await fastAI(system,q);
+setTimeout(()=>setStatus(bubble,"Uththare liyanawa..."),1200);
+let reply=photo?await gemini(aiHistory.slice(-6),system):await fastAI(system,q);
 if(reply){aiHistory.push({role:"model",parts:[{text:reply}]});saveHistory();
 bubble.innerHTML=esc(reply).replace(/\n/g,"<br>");speakAI(reply)}else bubble.innerHTML="⏳ Busy බං, ආයෙත් අහන්න"}
 // ===== GOOGLE SEARCH UPGRADE =====
 let lastSources=[];
 async function searchWeb(q){
-lastSources=[];let found=[];
-if(GOOGLE_KEY.indexOf("මෙතනට")<0&&GOOGLE_CX.indexOf("මෙතනට")<0){try{
+lastSources=[];let found=[],jobs=[];
+if(GOOGLE_KEY.indexOf("මෙතනට")<0&&GOOGLE_CX.indexOf("මෙතනට")<0)jobs.push((async()=>{try{
 let url="https://www.googleapis.com/customsearch/v1?key="+GOOGLE_KEY+"&cx="+GOOGLE_CX+"&q="+encodeURIComponent(q);
 let d=await(await fetch(url)).json();
 if(d.items)d.items.slice(0,4).forEach(i=>{found.push(i.title+": "+i.snippet);lastSources.push({title:i.title,link:i.link})});
-}catch(e){}}
-try{let rss="https://news.google.com/rss/search?q="+encodeURIComponent(q)+"&hl=en&gl=US&ceid=US:en";
+}catch(e){}})());
+jobs.push((async()=>{try{let rss="https://news.google.com/rss/search?q="+encodeURIComponent(q)+"&hl=en&gl=US&ceid=US:en";
 let d=await(await fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(rss))).json();
 if(d.items&&d.items.length){found.push("Google News: "+d.items.slice(0,4).map(i=>i.title).join(" | "));
-d.items.slice(0,3).forEach(i=>lastSources.push({title:i.title,link:i.link}))}}catch(e){}
-try{let d=await(await fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1")).json();
+d.items.slice(0,3).forEach(i=>lastSources.push({title:i.title,link:i.link}))}}catch(e){}})());
+jobs.push((async()=>{try{let d=await(await fetch("https://api.duckduckgo.com/?q="+encodeURIComponent(q)+"&format=json&no_html=1")).json();
 if(d.AbstractText)found.push(d.AbstractText);
-if(d.RelatedTopics&&d.RelatedTopics.length)found.push(d.RelatedTopics.slice(0,3).map(t=>t.Text).filter(Boolean).join(" | "))}catch(e){}
-try{let d=await(await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=3")).json();
-if(d.query&&d.query.search.length)found.push(d.query.search.map(x=>x.title+": "+x.snippet.replace(/<[^>]*>/g,"")).join(" | "))}catch(e){}
+if(d.RelatedTopics&&d.RelatedTopics.length)found.push(d.RelatedTopics.slice(0,3).map(t=>t.Text).filter(Boolean).join(" | "))}catch(e){}})());
+jobs.push((async()=>{try{let d=await(await fetch("https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="+encodeURIComponent(q)+"&format=json&origin=*&srlimit=3")).json();
+if(d.query&&d.query.search.length)found.push(d.query.search.map(x=>x.title+": "+x.snippet.replace(/<[^>]*>/g,"")).join(" | "))}catch(e){}})());
+await Promise.all(jobs);
 return found.length?" Google eken hoyagaththa wisthara: "+found.join(" || ")+" If search info is not about the question, ignore it and answer from your knowledge.":""}
 let oldAskRealAI=askRealAI;
 askRealAI=async function(q,photo){
 let needSearch=/event|news|update|අලුත්|අද|today|latest|කවුද|මොකක්ද|කීයක්|මිල|price|කොහෙද|කවද්ද|free fire|ff|screenshot|match|score|weather|කාලගුණ/i.test(q);
 if(!photo&&needSearch&&!localReply(q)){
-let label=q.toLowerCase()
-.replace(/\bff\b/g,"Free Fire")
-.replace(/\bada\b/g,"today").replace(/\baluth\b/g,"latest")
-.replace(/\bmila\b/g,"price").replace(/\bkoheda\b/g,"where")
-.replace(/\b(mata|ona|kiyanna|mokakda|kawda|hadanna|denna|balanna|eka|eke|gana)\b/g,"")
-.replace(/\s+\d+\s*$/,"").replace(/\s+/g," ").trim();
-label=label.charAt(0).toUpperCase()+label.slice(1);
-let bubble=typeAI("🔍");bubble.innerHTML='<div class="searching">Searching '+esc(label.slice(0,60))+'</div>';
+let label=makeLabel(q);
+let bubble=typeAI("Searching "+label.slice(0,60));
 let info=await searchWeb(label);
+setStatus(bubble,"Uththare liyanawa...");
 let singlish=/^[a-z0-9 ,.!?']+$/i.test(q);
 let system=makeSystem(singlish,info);
 aiHistory.push({role:"user",parts:[{text:q}]});
